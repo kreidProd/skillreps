@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Scaffold a new skill and register it in plugin.json.
+#   bin/new-skill my-skill-name
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+NAME="${1:-}"
+
+if [[ -z "$NAME" ]]; then
+  echo "usage: bin/new-skill <kebab-case-name>" >&2
+  exit 1
+fi
+if [[ ! "$NAME" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+  echo "error: name must be kebab-case (lowercase, digits, hyphens)" >&2
+  exit 1
+fi
+
+DIR="$ROOT/skills/$NAME"
+if [[ -e "$DIR" ]]; then
+  echo "error: skills/$NAME already exists" >&2
+  exit 1
+fi
+
+mkdir -p "$DIR"
+cat > "$DIR/SKILL.md" <<EOF
+---
+name: $NAME
+description: One line — what this does AND when Claude should reach for it. This is the only text Claude sees when deciding whether to load the skill, so make the trigger conditions explicit.
+---
+
+# $NAME
+
+## When to use this
+
+<!-- Concrete situations. Be specific enough that Claude doesn't fire it wrongly. -->
+
+## Steps
+
+1.
+2.
+
+## Notes
+
+<!-- Gotchas, edge cases, things that have burned you before. -->
+EOF
+
+"$ROOT/bin/sync-manifest"
+echo
+echo "Created skills/$NAME/SKILL.md"
+echo "Edit it, then: bin/publish \"add $NAME\""

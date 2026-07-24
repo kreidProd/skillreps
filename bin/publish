@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Sync manifest, commit, push, and refresh the local plugin install.
+#   bin/publish "add code-review-checklist"
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+MSG="${1:-update skills}"
+
+"$ROOT/bin/sync-manifest"
+
+if git diff --quiet && git diff --cached --quiet && [[ -z "$(git status --porcelain)" ]]; then
+  echo "nothing to publish — working tree clean"
+  exit 0
+fi
+
+git add -A
+git commit -m "$MSG"
+git push
+
+echo
+echo "Pushed. Refreshing local install…"
+claude plugin marketplace update kreidprod
+echo "Restart Claude Code to pick up the change."

@@ -35,22 +35,42 @@ skillreps/
 
 Skills are flat (not bucketed). Categorize later by moving folders and regenerating `plugin.json` paths if it becomes useful.
 
-## Adding a skill
+## This repo is the only source of truth
 
-1. `mkdir skills/my-new-skill` and write `SKILL.md` with frontmatter:
-   ```markdown
-   ---
-   name: my-new-skill
-   description: What it does and when Claude should use it.
-   ---
+Skills are consumed via the plugin install, **not** from `~/.claude/skills/`.
+The installed copy lives at `~/.claude/plugins/marketplaces/kreidprod/` and is
+managed by the plugin system — **never edit it directly, it is overwritten on
+every update.** All edits happen here, then get published.
 
-   Instructions...
-   ```
-2. Add `"./skills/my-new-skill"` to the `skills` array in `.claude-plugin/plugin.json`
-3. Commit + push
-4. Consumers get it on next plugin update
+## Authoring workflow
 
-## Updating on a machine
+```bash
+bin/new-skill my-skill-name     # scaffold skills/<name>/SKILL.md + register it
+$EDITOR skills/my-skill-name/SKILL.md
+bin/publish "add my-skill-name" # sync manifest, commit, push, refresh install
+```
+
+Then restart Claude Code. Editing an existing skill is the same minus step one.
+
+### Drafting without publishing
+
+To iterate on a skill before it's ready to push, drop it in `~/.claude/skills/<name>/`
+— that path still loads and takes effect immediately, no restart needed. Move the
+folder into `skills/` here and run `bin/publish` once it's good.
+
+### Scripts
+
+| Script | Does |
+|---|---|
+| `bin/new-skill <name>` | Scaffolds `SKILL.md` with frontmatter, syncs the manifest |
+| `bin/sync-manifest` | Regenerates `plugin.json`'s `skills` array from what's on disk; warns about dirs missing `SKILL.md` |
+| `bin/publish [msg]` | sync-manifest → commit → push → `claude plugin marketplace update kreidprod` |
+
+`plugin.json` is **generated** — never hand-edit the `skills` array. A skill
+folder without a `SKILL.md` is silently invisible to Claude, which is exactly
+the failure `sync-manifest` exists to catch.
+
+## Updating on another machine
 
 ```
 /plugin marketplace update kreidprod
