@@ -1,0 +1,21 @@
+{
+  "name": "kreidprod",
+  "owner": {
+    "name": "Kendall Reid"
+  },
+  "description": "Kendall Reid's private skill marketplace.",
+  "plugins": [
+    {
+      "name": "kreid-skills",
+      "source": "./",
+      "description": "Kendall's personal skill library (81 skills) \u2014 marketing, engineering, security, data, and workflow automation.",
+      "category": "productivity",
+      "keywords": [
+        "skills",
+        "marketing",
+        "engineering",
+        "automation"
+      ]
+    }
+  ]
+}
