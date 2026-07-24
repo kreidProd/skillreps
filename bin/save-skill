@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Save a SKILL.md drafted in a Claude chat into this repo.
+
+  pbpaste | bin/save-skill          # from clipboard (usual case)
+  bin/save-skill < draft.md         # from a file
+
+Reads SKILL.md content on stdin, validates the frontmatter, derives the folder
+name from the frontmatter `name:`, writes it, and syncs the manifest.
+Strips a wrapping ```markdown fence if you copied one along with the content.
+"""
+import pathlib
+import re
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+body = sys.stdin.read().strip()
+if not body:
+    sys.exit("error: nothing on stdin. Try:  pbpaste | bin/save-skill")
+
+# Copying from a chat UI often drags along the surrounding code fence.
+if body.startswith("```"):
+    body = re.sub(r"^```[a-z]*\n", "", body)
+    body = re.sub(r"\n```$", "", body).strip()
+
+if not body.startswith("---"):
+    sys.exit("error: content must start with YAML frontmatter (---)\n"
+             f"got: {body[:60]!r}")
+
+match = re.match(r"^---\n(.*?)\n---\n", body, re.DOTALL)
+if not match:
+    sys.exit("error: frontmatter block is not closed with a second ---")
+
+front = match.group(1)
+name_match = re.search(r"^name:\s*(.+?)\s*$", front, re.MULTILINE)
+desc_match = re.search(r"^description:\s*(.+?)\s*$", front, re.MULTILINE)
+if not name_match:
+    sys.exit("error: frontmatter has no `name:` field")
+if not desc_match:
+    sys.exit("error: frontmatter has no `description:` field — Claude uses this "
+             "to decide when to load the skill, so it is required")
+
+name = name_match.group(1).strip().strip("\"'")
+if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
+    sys.exit(f"error: name {name!r} must be kebab-case (lowercase, digits, hyphens)")
+
+target = ROOT / "skills" / name
+skill_md = target / "SKILL.md"
+if skill_md.exists():
+    existing = skill_md.read_text()
+    if existing.strip() == body:
+        print(f"skills/{name}/SKILL.md already identical — nothing to do")
+        sys.exit(0)
+    reply = input(f"skills/{name}/SKILL.md exists ({len(existing)} bytes). Overwrite? [y/N] ")
+    if reply.strip().lower() not in ("y", "yes"):
+        sys.exit("aborted")
+
+target.mkdir(parents=True, exist_ok=True)
+skill_md.write_text(body + "\n")
+print(f"wrote skills/{name}/SKILL.md ({len(body)} bytes)")
+
+subprocess.run([str(ROOT / "bin" / "sync-manifest")], check=True)
+print(f'\nReview it, then:  bin/publish "add {name}"')

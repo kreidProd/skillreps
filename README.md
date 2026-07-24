@@ -52,6 +52,22 @@ bin/publish "add my-skill-name" # sync manifest, commit, push, refresh install
 
 Then restart Claude Code. Editing an existing skill is the same minus step one.
 
+### Skill drafted in a Claude chat (web / Desktop)
+
+Chat has no filesystem access, so copy the `SKILL.md` block and pipe it in — the
+folder name comes from the frontmatter `name:`, so there's nothing to type twice:
+
+```bash
+pbpaste | bin/save-skill
+bin/publish "add <name>"
+```
+
+`save-skill` strips a wrapping ``` fence, rejects content missing `name:` or
+`description:`, and prompts before overwriting an existing skill.
+
+In **Claude Code**, skip all of this — paste the skill into the session and ask
+Claude to file it.
+
 ### Drafting without publishing
 
 To iterate on a skill before it's ready to push, drop it in `~/.claude/skills/<name>/`
@@ -63,6 +79,7 @@ folder into `skills/` here and run `bin/publish` once it's good.
 | Script | Does |
 |---|---|
 | `bin/new-skill <name>` | Scaffolds `SKILL.md` with frontmatter, syncs the manifest |
+| `bin/save-skill` | Lands a chat-drafted `SKILL.md` from stdin/clipboard; validates frontmatter |
 | `bin/sync-manifest` | Regenerates `plugin.json`'s `skills` array from what's on disk; warns about dirs missing `SKILL.md` |
 | `bin/publish [msg]` | sync-manifest → commit → push → `claude plugin marketplace update kreidprod` |
 
