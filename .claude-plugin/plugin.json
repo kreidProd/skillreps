@@ -48,6 +48,7 @@
     "./skills/edge-deployment",
     "./skills/edge-rendering",
     "./skills/entity-memory-management",
+    "./skills/error-triage-loop",
     "./skills/executing-plans",
     "./skills/geospatial-analysis",
     "./skills/git-worktrees",
