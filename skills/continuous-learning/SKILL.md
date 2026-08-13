@@ -2,6 +2,7 @@
 name: continuous-learning
 description: >-
   Continuous Learning enables agents to automatically extract successful patterns from completed sessions and codify them into reusable skills, rules, and prompt refinements.
+version: 1.0.0
 ---
 
 # Continuous Learning

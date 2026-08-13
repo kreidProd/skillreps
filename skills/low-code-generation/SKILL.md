@@ -2,6 +2,7 @@
 name: low-code-generation
 description: >-
   Low-Code Generation uses AI to produce forms, tables, dashboards, and workflow UIs from natural language descriptions or schema definitions.
+version: 1.0.0
 ---
 
 # Low-Code Generation

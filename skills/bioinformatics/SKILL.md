@@ -2,6 +2,7 @@
 name: bioinformatics
 description: >-
   Bioinformatics provides computational biology workflows for sequence analysis, protein structure prediction, single-cell RNA-seq with Scanpy, gene regulatory network inference, and pathway enrichment analysis.
+version: 1.0.0
 ---
 
 # Bioinformatics

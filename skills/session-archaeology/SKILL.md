@@ -2,6 +2,7 @@
 name: session-archaeology
 description: >-
   Session Archaeology is the systematic excavation and analysis of past agent sessions to extract reusable patterns, identify recurring failure modes, and derive new skills from operational history.
+version: 1.0.0
 ---
 
 # Session Archaeology

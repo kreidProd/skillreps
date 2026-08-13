@@ -2,6 +2,7 @@
 name: shopping-ads
 description: >-
   The Shopping Ads skill delivers end-to-end management of Google Shopping campaigns and Merchant Center product feeds.
+version: 1.0.0
 ---
 
 # Shopping Ads

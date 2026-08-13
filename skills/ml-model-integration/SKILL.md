@@ -2,6 +2,7 @@
 name: ml-model-integration
 description: >-
   ML Model Integration provides workflows for discovering, evaluating, and deploying machine learning models from HuggingFace Hub.
+version: 1.0.0
 ---
 
 # ML Model Integration

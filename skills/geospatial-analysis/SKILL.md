@@ -2,6 +2,7 @@
 name: geospatial-analysis
 description: >-
   Geospatial Analysis provides workflows for satellite imagery processing, GIS operations with GeoPandas, spatial statistics, and Earth observation data analysis.
+version: 1.0.0
 ---
 
 # Geospatial Analysis

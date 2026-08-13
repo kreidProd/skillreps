@@ -2,6 +2,7 @@
 name: google-ads-audit
 description: >-
   The Google Ads Account Audit skill executes a comprehensive, pattern-driven analysis of any Google Ads account using a proprietary 1,000-pattern knowledge base.
+version: 1.0.0
 ---
 
 # Google Ads Account Audit

@@ -2,6 +2,7 @@
 name: web-design-guidelines
 description: >-
   Web Design Guidelines encodes 100+ rules covering accessibility, focus states, forms, animation, typography, images, performance, navigation, dark mode, touch targets, and internationalization.
+version: 1.0.0
 ---
 
 # Web Design Guidelines

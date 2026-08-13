@@ -2,6 +2,7 @@
 name: multi-model-routing
 description: >-
   Multi-Model Routing is the intelligent dispatch of agent tasks to the optimal model provider based on task characteristics, cost constraints, latency requirements, and availability.
+version: 1.0.0
 ---
 
 # Multi-Model Routing

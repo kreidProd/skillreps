@@ -2,6 +2,7 @@
 name: subagent-driven-development
 description: >-
   Subagent-Driven Development dispatches each discrete task to a fresh subagent with a clean context window, then subjects the output to a two-stage review before merging.
+version: 1.0.0
 ---
 
 # Subagent-Driven Development

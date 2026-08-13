@@ -2,6 +2,7 @@
 name: programmatic-video
 description: >-
   Programmatic Video enables React-based video rendering with Remotion, where every frame is a React component and every animation is expressed in code.
+version: 1.0.0
 ---
 
 # Programmatic Video

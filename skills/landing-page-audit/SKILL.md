@@ -2,6 +2,7 @@
 name: landing-page-audit
 description: >-
   The Landing Page Audit skill performs comprehensive evaluations of post-click experiences, combining technical performance analysis with conversion rate optimization (CRO) assessment.
+version: 1.0.0
 ---
 
 # Landing Page Audit

@@ -2,6 +2,7 @@
 name: audience-targeting
 description: >-
   The Audience Targeting skill orchestrates Google Ads' full audience ecosystem to reach the right users at every stage of the conversion funnel.
+version: 1.0.0
 ---
 
 # Audience Targeting

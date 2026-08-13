@@ -2,6 +2,7 @@
 name: composition-patterns
 description: >-
   Composition Patterns teaches agents to build flexible, maintainable React components using compound components, state lifting, internal composition, and the elimination of boolean prop proliferation.
+version: 1.0.0
 ---
 
 # Composition Patterns

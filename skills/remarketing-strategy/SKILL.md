@@ -2,6 +2,7 @@
 name: remarketing-strategy
 description: >-
   The Remarketing Strategy skill designs and implements cross-channel remarketing architectures that re-engage users at every stage of the conversion funnel.
+version: 1.0.0
 ---
 
 # Remarketing Strategy

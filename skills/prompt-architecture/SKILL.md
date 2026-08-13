@@ -2,6 +2,7 @@
 name: prompt-architecture
 description: >-
   Prompt Architecture is the structural engineering of agent instructions.
+version: 1.0.0
 ---
 
 # Prompt Architecture

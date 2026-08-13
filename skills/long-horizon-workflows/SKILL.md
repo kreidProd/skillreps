@@ -2,6 +2,7 @@
 name: long-horizon-workflows
 description: >-
   Long-Horizon Workflows enable AI agents to execute multi-hour, multi-phase autonomous pipelines that far exceed the scope of a single conversation turn.
+version: 1.0.0
 ---
 
 # Long-Horizon Workflows

@@ -2,6 +2,7 @@
 name: test-driven-development
 description: >-
   Test-Driven Development enforces the RED-GREEN-REFACTOR discipline on every code change an agent produces.
+version: 1.0.0
 ---
 
 # Test-Driven Development

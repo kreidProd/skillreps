@@ -2,6 +2,7 @@
 name: machine-learning
 description: >-
   Machine Learning provides end-to-end ML pipeline construction with PyTorch and scikit-learn, covering model selection, training, evaluation, interpretability, hyperparameter tuning, and experiment tracking.
+version: 1.0.0
 ---
 
 # Machine Learning

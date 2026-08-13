@@ -2,6 +2,7 @@
 name: knowledge-base-injection
 description: >-
   Knowledge Base Injection is the technique of dynamically injecting domain expertise into an agent's context at the moment it is most relevant, using TF-IDF pattern matching and semantic scoring.
+version: 1.0.0
 ---
 
 # Knowledge Base Injection

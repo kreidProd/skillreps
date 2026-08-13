@@ -2,6 +2,7 @@
 name: codeql-semgrep
 description: >-
   CodeQL & Semgrep integrates production-grade static analysis into agent workflows for deep vulnerability detection, custom rule authoring, and automated code review enforcement.
+version: 1.0.0
 ---
 
 # CodeQL & Semgrep

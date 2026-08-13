@@ -2,6 +2,7 @@
 name: code-review
 description: >-
   Code Review enforces a structured pre-merge quality gate with a checklist-driven evaluation, severity-classified findings, and mandatory resolution tracking.
+version: 1.0.0
 ---
 
 # Code Review

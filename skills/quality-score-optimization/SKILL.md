@@ -2,6 +2,7 @@
 name: quality-score-optimization
 description: >-
   The Quality Score Optimization skill provides a systematic framework for diagnosing, tracking, and improving Quality Score across every keyword in a Google Ads account.
+version: 1.0.0
 ---
 
 # Quality Score Optimization

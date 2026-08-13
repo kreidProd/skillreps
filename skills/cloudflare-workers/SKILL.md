@@ -2,6 +2,7 @@
 name: cloudflare-workers
 description: >-
   Cloudflare Workers provides comprehensive guidance for building edge-first applications using Durable Objects, KV, R2, D1, AI bindings, and Vectorize.
+version: 1.0.0
 ---
 
 # Cloudflare Workers

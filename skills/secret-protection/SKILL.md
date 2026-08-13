@@ -2,6 +2,7 @@
 name: secret-protection
 description: >-
   Secret Protection prevents credential leaks across the development lifecycle through `.env` scanning, pre-commit hooks, secret rotation policies, and runtime detection.
+version: 1.0.0
 ---
 
 # Secret Protection

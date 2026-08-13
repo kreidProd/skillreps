@@ -2,6 +2,7 @@
 name: cognitive-scaffolding
 description: >-
   Cognitive Scaffolding structures an agent's context window using principles from cognitive science — primacy effects, recency bias, chunking, and attention allocation.
+version: 1.0.0
 ---
 
 # Cognitive Scaffolding

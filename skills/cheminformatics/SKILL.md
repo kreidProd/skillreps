@@ -2,6 +2,7 @@
 name: cheminformatics
 description: >-
   Cheminformatics provides computational chemistry workflows using RDKit for molecular property prediction, virtual screening, ADMET analysis, molecular docking preparation, and chemical space exploration.
+version: 1.0.0
 ---
 
 # Cheminformatics

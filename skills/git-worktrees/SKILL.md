@@ -2,6 +2,7 @@
 name: git-worktrees
 description: >-
   Git Worktrees enables parallel development by maintaining multiple checked-out branches simultaneously in separate directories.
+version: 1.0.0
 ---
 
 # Git Worktrees

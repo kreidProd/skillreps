@@ -2,6 +2,7 @@
 name: conversion-tracking
 description: >-
   The Conversion Tracking skill provides end-to-end management of Google Ads conversion measurement infrastructure.
+version: 1.0.0
 ---
 
 # Conversion Tracking

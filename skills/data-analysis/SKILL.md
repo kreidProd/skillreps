@@ -2,6 +2,7 @@
 name: data-analysis
 description: >-
   Data Analysis provides a structured framework for statistical analysis using pandas, numpy, and scipy, with visualization through matplotlib, seaborn, and plotly.
+version: 1.0.0
 ---
 
 # Data Analysis

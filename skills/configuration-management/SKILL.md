@@ -2,6 +2,7 @@
 name: configuration-management
 description: >-
   Configuration Management implements dynamic configuration with hot-reload capability, inspired by Nacos configuration management patterns.
+version: 1.0.0
 ---
 
 # Configuration Management

@@ -2,6 +2,7 @@
 name: context-engineering
 description: >-
   Context Engineering is the discipline of maximizing agent output quality while minimizing token expenditure.
+version: 1.0.0
 ---
 
 # Context Engineering

@@ -2,6 +2,7 @@
 name: react-native-guidelines
 description: >-
   React Native Guidelines codifies 16 rules across 7 sections—Performance, Layout, Animation, Images, State, Architecture, and Platform—that prevent the most common pitfalls in cross-platform mobile development.
+version: 1.0.0
 ---
 
 # React Native Guidelines

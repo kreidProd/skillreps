@@ -2,6 +2,7 @@
 name: edge-rendering
 description: >-
   Edge Rendering generates and serves dynamic pages at the network edge, eliminating origin round-trips for content that varies by city, service, or user segment.
+version: 1.0.0
 ---
 
 # Edge Rendering

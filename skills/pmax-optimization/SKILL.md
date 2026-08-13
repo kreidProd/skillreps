@@ -2,6 +2,7 @@
 name: pmax-optimization
 description: >-
   The Performance Max Optimization skill provides expert-level management of Google's most automated campaign type.
+version: 1.0.0
 ---
 
 # Performance Max Optimization

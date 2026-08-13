@@ -2,6 +2,7 @@
 name: service-discovery
 description: >-
   Service Discovery implements dynamic service registry, health check monitoring, and intelligent load balancing patterns inspired by Nacos for cloud-native applications.
+version: 1.0.0
 ---
 
 # Service Discovery

@@ -2,6 +2,7 @@
 name: parallel-agent-orchestration
 description: >-
   Parallel Agent Orchestration is the discipline of dispatching, coordinating, and aggregating results from multiple concurrent subagents to dramatically accelerate complex tasks.
+version: 1.0.0
 ---
 
 # Parallel Agent Orchestration

@@ -2,6 +2,7 @@
 name: token-optimization
 description: >-
   Token Optimization is the systematic reduction of token expenditure across agent operations without sacrificing output quality.
+version: 1.0.0
 ---
 
 # Token Optimization

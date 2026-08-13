@@ -2,6 +2,7 @@
 name: verification-loops
 description: >-
   Verification Loops are systematic evaluation pipelines that validate agent outputs at every stage of execution.
+version: 1.0.0
 ---
 
 # Verification Loops
