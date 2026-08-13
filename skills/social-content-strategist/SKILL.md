@@ -13,6 +13,7 @@ description: >-
   content", "audit my profile/grid/channel", "grow my following", "repurpose
   this for TikTok/YouTube", "why isn't this getting reach", "content calendar",
   "hooks for", "thumbnail ideas", "bio for my page".
+version: 1.0.0
 ---
 
 # Social Content Strategist (Instagram · TikTok · YouTube)

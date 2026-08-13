@@ -2,6 +2,7 @@
 name: assistant-presets
 description: >-
   Assistant Presets provides a framework for creating, testing, and deploying specialized AI assistant configurations for domain-specific tasks.
+version: 1.0.0
 ---
 
 # Assistant Presets

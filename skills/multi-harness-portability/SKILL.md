@@ -2,6 +2,7 @@
 name: multi-harness-portability
 description: >-
   Multi-Harness Portability is the engineering discipline of writing agent skills, prompts, and configurations that work across every major AI coding harness — Claude Code, Cursor, Codex, Gemini CLI, OpenCode, and beyond.
+version: 1.0.0
 ---
 
 # Multi-Harness Portability

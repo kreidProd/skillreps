@@ -2,6 +2,7 @@
 name: adversarial-resilience
 description: >-
   Adversarial Resilience is the practice of hardening AI agents against deliberate attacks — prompt injection, data exfiltration, sandbox escape, and unauthorized capability escalation.
+version: 1.0.0
 ---
 
 # Adversarial Resilience

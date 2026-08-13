@@ -2,6 +2,7 @@
 name: memory-persistence
 description: >-
   Memory Persistence enables AI agents to maintain knowledge across sessions, transforming stateless inference calls into stateful, continuously improving systems.
+version: 1.0.0
 ---
 
 # Memory Persistence

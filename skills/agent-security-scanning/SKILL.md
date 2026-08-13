@@ -2,6 +2,7 @@
 name: agent-security-scanning
 description: >-
   Agent Security Scanning detects vulnerabilities in AI-generated code before it reaches production.
+version: 1.0.0
 ---
 
 # Agent Security Scanning

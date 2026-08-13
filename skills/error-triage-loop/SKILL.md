@@ -2,6 +2,7 @@
 name: error-triage-loop
 description: >-
   Production error telemetry with an agentic triage loop — client reporter, scrubbing RPC, append-only events table, nightly SQL rollup into clusters, quota-capped daily agent, issue tracker + chat digest. Use when setting up production error visibility, error triage automation, "bugs from real usage not complaints", or an agent that files issues from logs.
+version: 1.0.0
 ---
 
 # error-triage-loop
