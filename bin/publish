@@ -10,10 +10,26 @@ MSG="${1:-update skills}"
 
 "$ROOT/bin/sync-manifest"
 
+
 if git diff --quiet && git diff --cached --quiet && [[ -z "$(git status --porcelain)" ]]; then
   echo "nothing to publish — working tree clean"
   exit 0
 fi
+
+# Bump the patch version — the installed plugin only re-pulls on a version
+# change; without this `claude plugin update` reports "already at latest"
+# and never sees newly added skills.
+NEW_VERSION="$(python3 - <<'EOF'
+import json, pathlib
+p = pathlib.Path(".claude-plugin/plugin.json")
+d = json.loads(p.read_text())
+major, minor, patch = (int(n) for n in d["version"].split("."))
+d["version"] = f"{major}.{minor}.{patch + 1}"
+p.write_text(json.dumps(d, indent=2) + "\n")
+print(d["version"])
+EOF
+)"
+echo "version -> $NEW_VERSION"
 
 git add -A
 git commit -m "$MSG"

@@ -26,6 +26,7 @@ cat > "$DIR/SKILL.md" <<EOF
 ---
 name: $NAME
 description: One line — what this does AND when Claude should reach for it. This is the only text Claude sees when deciding whether to load the skill, so make the trigger conditions explicit.
+version: 1.0.0
 ---
 
 # $NAME
