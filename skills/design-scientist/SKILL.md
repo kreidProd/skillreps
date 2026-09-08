@@ -46,6 +46,8 @@ One loop, four phases: **UNDERSTAND → DESIGN/ADVISE → AUDIT → LOG**. Never
 
 The `better-*` skills own the craft rules. Load the owning skill and apply it; **never re-derive its rules from memory, and never override them here.**
 
+They ship as a plugin, so the invocation name carries its plugin prefix — currently `interfaces:better-accessibility`, `interfaces:better-colors`, and so on. The table below names them bare because the prefix changes with how they're installed; take the exact name from the available-skills list rather than typing one from this file.
+
 | Domain | Owner |
 |---|---|
 | Accessibility — semantics, ARIA, focus, keyboard, forms, screen readers, hit areas, motion/zoom | `better-accessibility` |
