@@ -68,6 +68,7 @@ The loop the owners don't run — brand ingestion, the grill, visualize-before-l
 - `references/test-battery.md` — pass/fail criteria + severity tiers behind the grades. **Read before every audit.**
 - `references/ux-laws.md` — named principles for critique; dark patterns to refuse
 - `references/platform-conventions.md` — Web vs. iOS HIG vs. Android Material idioms
+- `references/motion.md` — motion rules (zero bounce, press feedback, loading that shows less), the 8-criterion motion rubric, and the before/after recording method. **Read before judging or building anything that moves.**
 - `references/handoff-spec.md` — mockup→Claude Code handoff template and faithfulness tactics
 - `scripts/contrast_check.py` — deterministic WCAG math. **Run it; never eyeball ratios.**
 
