@@ -1,25 +1,43 @@
 ---
 name: linear-sprint-cleanup
-description: Clean up Siloh Linear sprint milestones — slot Done issues into the sprint their GitHub PR merged in, and move open issues out of past sprints. Use when Kendall asks for "linear cleanup", "move issues forward", "match PRs to sprints/milestones", "fix the sprint board", or similar. Sprints are Phase 2 project milestones, not Linear cycles.
-version: 1.0.0
+description: Clean up Siloh Linear sprint milestones — slot Done issues into the sprint their GitHub PR merged in, move open issues out of past sprints, and close open issues whose PRs are all merged. Use when Kendall asks for "linear cleanup", "move issues forward", "match PRs to sprints/milestones", "fix the sprint board", "close merged PRs → Done", "which issues have no sprint", "move issues to done by PR merge date", or similar. Sprints are Phase N project milestones (all quarters), not Linear cycles.
+version: 1.2.0
 ---
 
 # linear-sprint-cleanup
 
-"Sprint N" = a milestone in the Linear project **Phase 2 — Q3 2026: Retention & First
-Revenue**, not a cycle. The multi-linear MCP can't read or set milestones, so everything
+"Sprint N" = a milestone in a Linear project named "Phase N — Q… 20XX: …", not a cycle.
+The default project is the one containing today's sprint (auto-detected; `--project` overrides). The multi-linear MCP can't read or set milestones, so everything
 runs through `scripts/sprint_cleanup.py`, which calls Linear GraphQL. It takes the key
 from `~/.claude.json` (`mcpServers.multi-linear.env.LINEAR_WORKSPACE_SILOH`) or from `$LINEAR_API_KEY`. Never print the key.
 
 ## Rules
 
+- **Calendar:** dated milestones from ALL "Phase " projects form one calendar (Mon–Sat
+  windows, targetDate = Saturday; undated ones like Carryover are excluded). A date resolves
+  to (project, milestone) across it, so quarter rollover works (Oct 7 -> Phase 3 Sprint 1).
+  Sundays/gaps map to the NEXT sprint; None only before the first or after the last.
+  Times are US Central (`America/Chicago`, DST-aware).
 - A Done issue belongs to the sprint containing its latest linked PR's `mergedAt`
-  (US Central). With no merged PR, `completedAt` is used. Done issues before the first
-  sprint's week are left alone.
+  (`completedAt` if no merged PR); moves also set the target's project. Done issues before the
+  first sprint's week are left alone.
 - An open issue (backlog, unstarted or started) whose milestone is past, or undated like
   Carryover, is moved forward per `--open-dest`:
   `current` | `next` | `split` (active → current, backlog → next) | `active-only`.
-- Issues that are canceled or duplicate, or open with no milestone, are never touched.
+  "current"/"next" may be in another Phase project; projectId is set too.
+- **close_merged runs every time** (catches last week's merges nobody closed): an open SIL
+  issue (any project) with at least one GitHub PR attachment where **every** PR has
+  `mergedAt` is set to Done and moved into the project+sprint containing its latest
+  `mergedAt`. If no sprint contains it, it falls back to the current sprint and is listed as
+  `fallback_current`. Linear has no `completedAt` input, so `completedAt` = apply time.
+- Open issues with merged PRs plus a still-open/draft PR are `partial_merged`, never touched.
+- `merged_with_abandoned` (report only): ≥1 merged PR, the rest closed-unmerged, none open.
+  Never auto-closed; list them in the confirmation so Kendall can say "close these too".
+- `stale_closed_prs` (report only): "In Progress" (started) issues whose only PRs are all
+  closed-unmerged.
+- Open issues with no PR and no milestone are never touched; `plan` reports their count by
+  project and which also have no cycle.
+- Canceled or duplicate issues are never touched.
 
 ## Who does what (don't use top-level models to move issues)
 
@@ -38,7 +56,9 @@ or use `~/dev/skillreps/skills/linear-sprint-cleanup/scripts/sprint_cleanup.py`.
    - Report back in ≤150 words: the final summary JSON, Jev's pick with its confidence,
      and a Verdict. It must not run `apply`.
 2. **Confirm with Kendall.** This step is required: the moves write to Linear. Show a short table with Done
-   moves (by source, from → to), open moves (by state → target), and what's left alone. Include
+   moves (by source, from → to), close-merged moves (`close_merged`: count, → sprint, ids,
+   fallback_current, partial_merged, merged_with_abandoned), stale_closed_prs, open moves (by state → target), the no-milestone counts
+   (`no_milestone`: total, by project, no-cycle ids), and what's left alone. Include
    Jev's pick, and offer the other policies as options. Don't write anything without a clear yes.
    If Kendall picks a different policy, have the step 3 worker re-run `plan --open-dest <choice>` first.
 3. **Apply: `executor` with `model: "sonnet"`.** Brief it to run
