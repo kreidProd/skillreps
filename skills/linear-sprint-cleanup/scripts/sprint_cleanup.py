@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Linear sprint cleanup: slot Done issues into the sprint milestone their PR merged in,
 move open issues out of past sprints, and close open SIL issues whose PRs all merged.
+Stories (milestone-carrying umbrellas) hold tasks (milestone-less sub-issues); tasks never get a milestone.
 
   sprint_cleanup.py selftest                 # read-only sprint_for assertions
   sprint_cleanup.py plan  [--project ID] [--open-dest current|next|split|active-only] [--today YYYY-MM-DD]
@@ -38,10 +39,11 @@ def gql(query, variables=None):
     return out["data"]
 
 
-ISSUES_Q = """query($id:String!,$c:String){project(id:$id){issues(first:100,after:$c){
+ISSUES_Q = """query($id:String!,$c:String){project(id:$id){issues(first:50,after:$c){
   pageInfo{hasNextPage endCursor}
-  nodes{identifier title completedAt state{type} projectMilestone{id name}
-        attachments{nodes{url metadata}}}}}}"""
+  nodes{identifier title completedAt state{type} projectMilestone{id name} parent{projectMilestone{id}}
+        attachments{nodes{url metadata}}
+        children{nodes{identifier completedAt state{type} attachments{nodes{url metadata}}}}}}}}"""
 
 
 def fetch(project):
@@ -79,6 +81,7 @@ def fetch_calendar():
 SIL_Q = """query($c:String){issues(first:100,after:$c,filter:{team:{key:{eq:"SIL"}},
   state:{type:{nin:["completed","canceled","duplicate"]}}}){pageInfo{hasNextPage endCursor}
   nodes{identifier title state{type} project{name} projectMilestone{name} cycle{id}
+        parent{projectMilestone{id}}
         attachments{nodes{url metadata}}}}}"""
 STATES_Q = 'query{workflowStates(filter:{team:{key:{eq:"SIL"}}}){nodes{id name type}}}'
 
@@ -123,11 +126,19 @@ def last_merge(issue):
 BUCKETS = {"partial": "partial_merged", "abandoned": "merged_with_abandoned"}
 
 
+def is_task(issue):
+    """A task = sub-issue whose parent story carries a sprint milestone; it never gets a milestone itself."""
+    return bool((issue.get("parent") or {}).get("projectMilestone"))
+
+
 def close_merged(issue, cal, cur):
-    """Return (close|None, bucket|None). Merge date outside the calendar falls back to the current sprint."""
+    """Return (close|None, bucket|None). Merge date outside the calendar falls back to the current sprint.
+    Tasks come back with task=True and no target: they are closed but keep a null milestone."""
     state = pr_state(issue)
     if state == "merged":
         merged = last_merge(issue)
+        if is_task(issue):
+            return {"id": issue["identifier"], "title": issue["title"], "merged": merged, "task": True}, None
         sprint = sprint_for(ct_day(merged), cal)
         return {"id": issue["identifier"], "title": issue["title"], "to": (sprint or cur)["label"],
                 "to_id": (sprint or cur)["id"], "to_project": (sprint or cur)["project"],
@@ -139,10 +150,39 @@ def close_merged(issue, cal, cur):
 
 def no_milestone(issues):
     """Read-only report of open SIL issues with no projectMilestone."""
-    nm = [i for i in issues if not i["projectMilestone"]]
+    nm = [i for i in issues if not i["projectMilestone"] and not is_task(i)]
     return {"total": len(nm),
             "by_project": dict(collections.Counter((i["project"] or {}).get("name", "(no project)") for i in nm)),
             "no_cycle": [i["identifier"] for i in nm if not i["cycle"]]}
+
+
+def kids_of(issue):
+    return (issue.get("children") or {}).get("nodes") or []
+
+
+def story_closable(issue):
+    """Open story with children, all completed/canceled, at least one completed."""
+    kids = kids_of(issue)
+    types = {k["state"]["type"] for k in kids}
+    return (bool(issue["projectMilestone"]) and issue["state"]["type"] in OPEN and bool(kids)
+            and types <= {"completed", "canceled"} and "completed" in types)
+
+
+def story_close(issue, cal, cur):
+    """Story to close (Done) into the sprint of its latest child completion, else None."""
+    if not story_closable(issue):
+        return None
+    dates = [done_date(k)[1] for k in kids_of(issue) if k["state"]["type"] == "completed"]
+    latest = max((d for d in dates if d), default=None)
+    sprint = (latest and sprint_for(ct_day(latest), cal)) or cur
+    return {"id": issue["identifier"], "title": issue["title"], "latest_child": latest,
+            "to": sprint["label"], "to_id": sprint["id"], "to_project": sprint["project"]}
+
+
+def story_progress(issue):
+    kids = [k for k in kids_of(issue) if k["state"]["type"] != "canceled"]
+    return {"id": issue["identifier"], "title": issue["title"],
+            "done": sum(1 for k in kids if k["state"]["type"] == "completed"), "total": len(kids)}
 
 
 def sprint_for(day, cal):
@@ -180,6 +220,8 @@ def target(sprint):
 def classify(issue, cal, cur, nxt, dest, due):
     """Return (move|None, skip-reason|None)."""
     t, ms = issue["state"]["type"], issue["projectMilestone"]
+    if is_task(issue) and not ms:
+        return None, "task (follows its story)"
     if t == "completed":
         src, when = done_date(issue)
         new = sprint_for(ct_day(when), cal)
@@ -198,30 +240,47 @@ def classify(issue, cal, cur, nxt, dest, due):
         {"kind": "open", "from": ms["name"], "state": t, **target(new)}, None)
 
 
+def in_progress_story(i, cur):
+    ms = i["projectMilestone"]
+    return bool(ms and ms["id"] == cur["id"] and kids_of(i) and i["state"]["type"] in OPEN
+                and not story_closable(i))
+
+
+def sil_closes(sil, cal, cur, story_ids):
+    closes, tasks, buckets = [], [], collections.defaultdict(list)
+    for i in sil:
+        close, bucket = close_merged(i, cal, cur)
+        if close and close["id"] not in story_ids:
+            (tasks if close.get("task") else closes).append(close)
+        elif bucket:
+            buckets[bucket].append(i["identifier"])
+    return closes, tasks, buckets
+
+
 def build_plan(project, dest, today):
     cal, due = fetch_calendar()
     cur = sprint_for(today, cal) or cal[-1]
     project = project or cur["project"]
     pname = next((s["project_name"] for s in cal if s["project"] == project), project)
     nxt = next((s for s in cal if s["targetDate"] > cur["targetDate"]), None)
-    moves, skipped = [], collections.Counter()
+    moves, skipped, stories = [], collections.Counter(), []
     issues = fetch(project)
     for i in issues:
+        story = story_close(i, cal, cur)
+        if story:
+            stories.append(story)
+            continue
         move, why = classify(i, cal, cur, nxt, dest, due)
         if move:
             moves.append({"id": i["identifier"], "title": i["title"], **move})
         elif why:
             skipped[why] += 1
+    progress = [story_progress(i) for i in issues if in_progress_story(i, cur)]
     sil, done_state = fetch_sil()
-    closes, buckets = [], collections.defaultdict(list)
-    for i in sil:
-        close, bucket = close_merged(i, cal, cur)
-        if close:
-            closes.append(close)
-        elif bucket:
-            buckets[bucket].append(i["identifier"])
+    closes, tasks, buckets = sil_closes(sil, cal, cur, {m["id"] for m in stories})
     return {"project": project, "project_name": pname, "today": today,
-            "closes": closes, "partial_merged": buckets["partial_merged"],
+            "closes": closes, "tasks_closed": tasks, "stories_closed": stories,
+            "story_progress": progress, "partial_merged": buckets["partial_merged"],
             "merged_with_abandoned": buckets["merged_with_abandoned"],
             "stale_closed_prs": buckets["stale_closed_prs"], "done_state_id": done_state,
             "no_milestone": no_milestone(sil), "current": cur["label"], "current_date": cur["targetDate"],
@@ -247,6 +306,10 @@ def summary(plan):
                              "fallback_current": [m["id"] for m in plan["closes"] if m["fallback"]],
                              "partial_merged": plan["partial_merged"],
                              "merged_with_abandoned": plan["merged_with_abandoned"]},
+            "tasks_closed": {"count": len(plan["tasks_closed"]), "ids": [m["id"] for m in plan["tasks_closed"]]},
+            "stories_closed": {"count": len(plan["stories_closed"]),
+                               "items": [{"id": m["id"], "to": m["to"]} for m in plan["stories_closed"]]},
+            "story_progress": plan["story_progress"],
             "stale_closed_prs": plan["stale_closed_prs"],
             "no_milestone": plan["no_milestone"]}
 
@@ -265,7 +328,9 @@ def cmd_apply(a):
     ok, failed = 0, []
     # completedAt = apply time: IssueUpdateInput has no completedAt field
     inp = lambda m, extra: {"projectId": m["to_project"], "projectMilestoneId": m["to_id"], **extra}
-    closes = [(m, inp(m, {"stateId": plan["done_state_id"]})) for m in plan.get("closes", [])]
+    done = {"stateId": plan["done_state_id"]}
+    closes = [(m, inp(m, done)) for m in plan.get("closes", []) + plan.get("stories_closed", [])]
+    closes += [(m, done) for m in plan.get("tasks_closed", [])]  # tasks: state only, milestone stays null
     moves = [(m, inp(m, {})) for m in plan["moves"]]
     with open(os.path.join(STATE, "apply.log"), "w") as log:
         for m, body in closes + moves:
@@ -273,10 +338,10 @@ def cmd_apply(a):
                 gql('mutation($id:String!,$i:IssueUpdateInput!){issueUpdate(id:$id,input:$i){success}}',
                     {"id": m["id"], "i": body})
                 ok += 1
-                log.write(f"{m['id']}\t{m['to']}\tok\n")
+                log.write(f"{m['id']}\t{m.get('to', '-')}\tok\n")
             except Exception as e:  # keep going; report every failure
                 failed.append(m["id"])
-                log.write(f"{m['id']}\t{m['to']}\tFAIL {e}\n")
+                log.write(f"{m['id']}\t{m.get('to', '-')}\tFAIL {e}\n")
     print(json.dumps({"applied": ok, "planned": len(closes) + len(moves), "failed": failed,
                       "log": os.path.join(STATE, "apply.log")}))
     sys.exit(1 if failed else 0)
@@ -285,9 +350,36 @@ def cmd_apply(a):
 def cmd_verify(a):
     prior = json.load(open(os.path.join(STATE, "plan.json")))
     plan = build_plan(a.project or prior["project"], prior["open_dest"], prior["today"])
-    pending = [m["id"] for m in plan["closes"] + plan["moves"]]
+    pending = [m["id"] for m in plan["closes"] + plan["tasks_closed"] + plan["stories_closed"] + plan["moves"]]
     print(json.dumps({"pending": len(pending), "ids": pending[:20]}))
     sys.exit(1 if pending else 0)
+
+
+def selftest_stories():
+    """Pure cases, no network: synthetic two-sprint calendar."""
+    s1 = {"project": "p", "id": "m1", "label": "S1", "targetDate": "2026-10-03"}
+    s2 = {"project": "p", "id": "m2", "label": "S2", "targetDate": "2026-10-10"}
+    cal = [s1, s2]
+    pr = lambda at: {"nodes": [{"url": "https://github.com/x/y/pull/1", "metadata": {"mergedAt": at, "status": "merged"}}]}
+    task = {"identifier": "T", "title": "t", "state": {"type": "started"}, "projectMilestone": None,
+            "parent": {"projectMilestone": {"id": "m1"}}, "attachments": pr("2026-10-07T12:00:00Z"), "completedAt": None}
+    close, _ = close_merged(task, cal, s1)
+    assert close and close["task"] and "to_id" not in close, close  # closed, milestone stays null
+    assert classify({**task, "state": {"type": "completed"}, "completedAt": "2026-10-07T12:00:00Z"},
+                    cal, s1, s2, "current", {}) == (None, "task (follows its story)")
+    legacy = {**task, "parent": {"projectMilestone": None}}
+    assert not is_task(legacy) and "to_id" in close_merged(legacy, cal, s1)[0]
+    kid = lambda t, at=None: {"identifier": "K", "state": {"type": t}, "completedAt": at, "attachments": {"nodes": []}}
+    story = lambda *kids: {"identifier": "S", "title": "s", "state": {"type": "started"},
+                           "projectMilestone": {"id": "m1", "name": "S1"}, "children": {"nodes": list(kids)}}
+    d1, d2 = "2026-10-01T15:00:00Z", "2026-10-07T15:00:00Z"
+    assert story_close(story(kid("completed", d1), kid("started")), cal, s1) is None
+    assert story_close(story(kid("canceled")), cal, s1) is None  # needs >=1 completed
+    assert story_close(story(), cal, s1) is None  # 0 children ignored
+    got = story_close(story(kid("completed", d1), kid("canceled"), kid("completed", d2)), cal, s1)
+    assert got and got["to_id"] == "m2", got  # latest child completion -> S2
+    assert story_progress(story(kid("completed", d1), kid("started"), kid("canceled"))) == {
+        "id": "S", "title": "s", "done": 1, "total": 2}
 
 
 def cmd_selftest(a):
@@ -298,6 +390,7 @@ def cmd_selftest(a):
     assert q4 and "Phase 3" in q4["label"] and q4["targetDate"] == "2026-10-10", q4
     assert sprint_for("2000-01-01", cal) is None and sprint_for("2100-01-01", cal) is None
     assert ct_day("2026-11-02T05:30:00Z") == "2026-11-01"  # CST (-6) after DST ends
+    selftest_stories()
     print("selftest ok")
 
 

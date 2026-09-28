@@ -1,7 +1,7 @@
 ---
 name: linear-sprint-cleanup
 description: Clean up Siloh Linear sprint milestones — slot Done issues into the sprint their GitHub PR merged in, move open issues out of past sprints, and close open issues whose PRs are all merged. Use when Kendall asks for "linear cleanup", "move issues forward", "match PRs to sprints/milestones", "fix the sprint board", "close merged PRs → Done", "which issues have no sprint", "move issues to done by PR merge date", or similar. Sprints are Phase N project milestones (all quarters), not Linear cycles.
-version: 1.2.0
+version: 1.3.0
 ---
 
 # linear-sprint-cleanup
@@ -13,6 +13,15 @@ from `~/.claude.json` (`mcpServers.multi-linear.env.LINEAR_WORKSPACE_SILOH`) or 
 
 ## Rules
 
+- **Stories and tasks:** a sprint holds a few **stories** (umbrella issues carrying the sprint
+  milestone). The real work is **tasks**: sub-issues with NO milestone under a story; a task
+  counts as in its story's sprint and is never given a milestone. Legacy sub-issues whose
+  parent has no milestone (old epics) behave as plain issues.
+- `tasks_closed`: a task whose PRs all merged is set Done, milestone left null (not moved).
+- `stories_closed`: an open story whose children are ALL completed/canceled (>=1 completed) is set
+  Done and moved to the sprint of its latest child completion. 0-child stories are ignored.
+- `story_progress` (report only): `{id, title, done, total}` task counts for open stories in the current sprint.
+- Open carry-forward moves stories only; tasks follow. `no_milestone` excludes tasks.
 - **Calendar:** dated milestones from ALL "Phase " projects form one calendar (Mon–Sat
   windows, targetDate = Saturday; undated ones like Carryover are excluded). A date resolves
   to (project, milestone) across it, so quarter rollover works (Oct 7 -> Phase 3 Sprint 1).
@@ -57,7 +66,8 @@ or use `~/dev/skillreps/skills/linear-sprint-cleanup/scripts/sprint_cleanup.py`.
      and a Verdict. It must not run `apply`.
 2. **Confirm with Kendall.** This step is required: the moves write to Linear. Show a short table with Done
    moves (by source, from → to), close-merged moves (`close_merged`: count, → sprint, ids,
-   fallback_current, partial_merged, merged_with_abandoned), stale_closed_prs, open moves (by state → target), the no-milestone counts
+   fallback_current, partial_merged, merged_with_abandoned), `tasks_closed` (count, ids; milestone stays null),
+   `stories_closed` (ids → sprint), `story_progress` (done/total per story), stale_closed_prs, open moves (by state → target), the no-milestone counts
    (`no_milestone`: total, by project, no-cycle ids), and what's left alone. Include
    Jev's pick, and offer the other policies as options. Don't write anything without a clear yes.
    If Kendall picks a different policy, have the step 3 worker re-run `plan --open-dest <choice>` first.
