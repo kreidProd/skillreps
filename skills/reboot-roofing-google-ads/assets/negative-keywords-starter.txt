@@ -1,0 +1,128 @@
+# Reboot Roofing — Negative Keyword Starter
+# Apply at ACCOUNT level via Tools → Shared Library → Negative Keyword Lists
+# Updated 2026-05-28
+
+# === DIY / Tutorial intent ===
+diy
+"how to"
+tutorial
+"do it yourself"
+"fix myself"
+"repair myself"
+"self repair"
+youtube
+reddit
+wikipedia
+pinterest
+
+# === Job seekers ===
+jobs
+job
+careers
+career
+hiring
+"now hiring"
+"help wanted"
+employment
+salary
+wages
+"how much do roofers make"
+resume
+recruitment
+recruiter
+indeed
+linkedin
+
+# === Education / training ===
+school
+education
+training
+course
+courses
+class
+classes
+certification
+certificate
+"how to become"
+apprenticeship
+trade school
+
+# === Wrong audience / free-seekers ===
+free
+cheap
+cheapest
+"lowest cost"
+"cost calculator"
+"estimator app"
+"estimate calculator"
+
+# === Material suppliers / wholesale ===
+wholesale
+supplier
+suppliers
+material
+materials
+lumber
+"shingles for sale"
+"shingles supplier"
+"roofing material"
+"buy shingles"
+manufacturer
+
+# === Wrong service ===
+gutter cleaning  # only if not cleaning service
+"chimney sweep"
+"window cleaning"
+"siding only"
+"paint contractor"
+plumbing
+electrician
+hvac
+
+# === Brand confusion / news ===
+news
+article
+study
+report
+"home depot"  # unless competing for them strategically
+lowes
+"home advisor"  # don't pay Google for HomeAdvisor branded queries
+angi
+houzz
+
+# === Regulatory / legal queries (low conversion) ===
+"building code"
+permit  # unless you offer permit services
+"roofing license"
+"contractor license"
+"complaint"
+"lawsuit"
+"sue"
+
+# === Insurance company queries (unless doing claims work) ===
+"insurance company"
+"file claim"
+adjuster
+"public adjuster"
+
+# === Generic financial ===
+financing  # only if NOT a campaign hook
+"loan calculator"
+mortgage
+refinance
+
+# === Real estate adjacent ===
+"home inspection"  # different service
+appraisal
+appraiser
+realtor
+"home value"
+
+# === Geographic exclusions (manually add per client) ===
+# Cities outside service area — add per client
+# Common metro-fringes to add: nearby cities the client can't service
+
+# === Match-type instruction ===
+# Use Phrase Match for multi-word negatives like "how to" — captures all variations
+# Use Exact Match for single words to avoid over-exclusion
+# Review search terms weekly for new negatives to add
