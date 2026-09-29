@@ -1,6 +1,6 @@
 {
   "name": "kreid-skills",
-  "version": "1.1.10",
+  "version": "1.1.11",
   "description": "Kendall Reid's personal agent skill library \u2014 marketing, engineering, security, data, and workflow skills for Claude Code.",
   "author": {
     "name": "Kendall Reid"
@@ -81,6 +81,7 @@
     "./skills/react-best-practices",
     "./skills/react-native-guidelines",
     "./skills/reboot-automation-hub",
+    "./skills/reboot-call-prep",
     "./skills/reboot-roofing-google-ads",
     "./skills/remarketing-strategy",
     "./skills/research-methodology",

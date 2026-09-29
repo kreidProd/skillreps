@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ad Spend ROI Calculator — Reboot Media</title>
+<style>
+  :root {
+    --bg: #f5f5f0;
+    --surface: #ffffff;
+    --surface-2: #f0efe9;
+    --border: rgba(0,0,0,0.12);
+    --border-strong: rgba(0,0,0,0.22);
+    --text: #1a1a1a;
+    --text-muted: #6b6b66;
+    --text-faint: #999992;
+    --info-bg: #e6f1fb;
+    --info-text: #0c447c;
+    --success-bg: #eaf3de;
+    --success-text: #3b6d11;
+    --success-strong: #173404;
+    --danger-bg: #fceaea;
+    --danger-text: #a32d2d;
+    --danger-strong: #791f1f;
+    --warning-bg: #faeeda;
+    --warning-text: #854f0b;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --accent: #1d72b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  body { padding: 28px 20px 60px; }
+  .wrap { max-width: 880px; margin: 0 auto; }
+
+  header { margin-bottom: 20px; }
+  header h1 { font-size: 22px; font-weight: 500; letter-spacing: -0.3px; }
+  header .sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+  .toolbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    flex-wrap: wrap; margin-bottom: 18px;
+  }
+  .toggle-group {
+    display: inline-flex; gap: 4px; background: var(--surface-2);
+    border-radius: var(--radius-md); padding: 4px;
+  }
+  .toggle-group button {
+    border: none; background: transparent; color: var(--text-muted);
+    padding: 7px 14px; border-radius: 6px;
+    font-size: 13px; font-weight: 400; font-family: inherit;
+    cursor: pointer; transition: background 0.12s, color 0.12s;
+  }
+  .toggle-group button.active {
+    background: var(--surface); color: var(--text); font-weight: 500;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px 16px;
+  }
+  .sliders {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+  }
+  .slider-row .row-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 8px;
+  }
+  .slider-row label {
+    font-size: 11px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.6px; font-weight: 500;
+  }
+  .slider-row .value {
+    font-size: 19px; font-weight: 500; color: var(--accent);
+  }
+
+  input[type=range] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 4px;
+    background: linear-gradient(to right, #bbdefb, var(--accent));
+    border-radius: 2px; outline: none; cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--accent); border: 2px solid #ffffff;
+    cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--accent); border: 2px solid #ffffff;
+    cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+  }
+
+  .rates {
+    margin-top: 18px; padding-top: 14px;
+    border-top: 0.5px solid var(--border);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    font-size: 12px;
+  }
+  .rate-card {
+    border-radius: var(--radius-md); padding: 10px 12px;
+  }
+  .rate-card.before { background: var(--danger-bg); }
+  .rate-card.after { background: var(--success-bg); }
+  .rate-card .lbl {
+    font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .rate-card.before .lbl { color: var(--danger-text); }
+  .rate-card.after .lbl { color: var(--success-text); }
+  .rate-card .stats { color: var(--text-muted); line-height: 1.65; }
+  .rate-card .stats b { color: var(--text); font-weight: 500; }
+
+  .results {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    margin-top: 14px;
+  }
+  .result-card {
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+  }
+  .result-card.before { background: var(--danger-bg); }
+  .result-card.after { background: var(--success-bg); }
+  .result-card h3 {
+    font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.6px;
+    margin-bottom: 10px;
+  }
+  .result-card.before h3 { color: var(--danger-text); }
+  .result-card.after h3 { color: var(--success-text); }
+  .result-card table { width: 100%; font-size: 13px; color: var(--text-muted); }
+  .result-card td { padding: 3px 0; }
+  .result-card td.k { color: var(--text-muted); }
+  .result-card td.v { text-align: right; color: var(--text); font-weight: 500; }
+  .result-card td.rev { font-size: 15px; padding-top: 6px; padding-bottom: 4px; }
+  .result-card tr.div td {
+    border-top: 0.5px solid var(--border); padding-top: 6px;
+  }
+  .result-card .roi-row .v.before-roi { color: var(--danger-strong); }
+  .result-card .roi-row .v.after-roi { color: var(--success-strong); }
+
+  .mult {
+    background: var(--surface-2);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    margin-top: 14px;
+    text-align: center;
+  }
+  .mult .lbl {
+    font-size: 11px; font-weight: 500; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.7px;
+    margin-bottom: 4px;
+  }
+  .mult .big {
+    font-size: 40px; font-weight: 500; color: var(--success-strong);
+    line-height: 1.1;
+  }
+  .mult .sub {
+    font-size: 13px; color: var(--text-muted); margin-top: 6px;
+  }
+  .mult .sub b { font-weight: 500; }
+  .mult .sub .vs-before { color: var(--danger-strong); }
+  .mult .sub .extra { color: var(--success-strong); }
+
+  .offer-summary {
+    background: var(--info-bg); color: var(--info-text);
+    border-radius: var(--radius-md);
+    padding: 12px 16px; margin-top: 12px;
+    font-size: 13px; line-height: 1.65;
+  }
+  .offer-summary b { font-weight: 500; }
+
+  .footnote {
+    font-size: 11px; color: var(--text-faint);
+    margin-top: 14px; text-align: center; line-height: 1.65;
+  }
+
+  @media (max-width: 600px) {
+    .results { grid-template-columns: 1fr; }
+    .rates { grid-template-columns: 1fr; }
+    .toolbar { flex-direction: column; align-items: stretch; }
+    .toggle-group { width: 100%; justify-content: center; }
+  }
+  @media print {
+    body { background: #fff; padding: 16px; }
+    .panel, .result-card, .mult, .offer-summary { break-inside: avoid; page-break-inside: avoid; }
+    input[type=range] { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Ad Spend ROI Calculator</h1>
+  <div class="sub">Reboot Media · IGNITED-tuned defaults · use live on diagnostic calls</div>
+</header>
+
+<div class="toolbar">
+  <div class="toggle-group" id="mode-group">
+    <button data-mode="commercial" class="active">Commercial · HOA</button>
+    <button data-mode="residential">Residential</button>
+  </div>
+  <div class="toggle-group" id="offer-group">
+    <button data-offer="retainer" class="active">Retainer · $6K/mo</button>
+    <button data-offer="revshare">Rev share · 10%</button>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="sliders">
+    <div class="slider-row">
+      <div class="row-head">
+        <label>Monthly ad spend</label>
+        <span class="value" id="val-adspend">$5,000</span>
+      </div>
+      <input id="calc-adspend" type="range" min="1000" max="20000" step="500" value="5000">
+    </div>
+    <div class="slider-row">
+      <div class="row-head">
+        <label>Avg job value</label>
+        <span class="value" id="val-jobval">$45,000</span>
+      </div>
+      <input id="calc-jobval" type="range" min="5000" max="150000" step="1000" value="45000">
+    </div>
+    <div class="slider-row" id="retainer-row">
+      <div class="row-head">
+        <label>Monthly retainer</label>
+        <span class="value" id="val-retainer">$6,000</span>
+      </div>
+      <input id="calc-retainer" type="range" min="0" max="10000" step="500" value="6000">
+    </div>
+  </div>
+
+  <div class="rates">
+    <div class="rate-card before">
+      <div class="lbl">Before (no system)</div>
+      <div class="stats">
+        CPC <b id="b-cpc">$18.00</b> · CVR <b id="b-cvr">5.0%</b> · Close <b id="b-close">25%</b>
+      </div>
+    </div>
+    <div class="rate-card after">
+      <div class="lbl">After (IGNITED infra)</div>
+      <div class="stats">
+        CPC <b id="a-cpc">$18.00</b> · CVR <b id="a-cvr">9.0%</b> · Close <b id="a-close">30%</b>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="results">
+  <div class="result-card before">
+    <h3>Before (industry avg)</h3>
+    <table>
+      <tr><td class="k">Clicks</td><td class="v" id="b-clicks">278</td></tr>
+      <tr><td class="k">Leads</td><td class="v" id="b-leads">14</td></tr>
+      <tr><td class="k">Jobs landed</td><td class="v" id="b-jobs">3</td></tr>
+      <tr><td class="k rev">Revenue</td><td class="v rev" id="b-rev">$157,500</td></tr>
+      <tr class="div"><td class="k">Invested</td><td class="v" id="b-invest">$11,000</td></tr>
+      <tr class="roi-row"><td class="k">ROI</td><td class="v before-roi" id="b-roi">14.3x</td></tr>
+    </table>
+  </div>
+  <div class="result-card after">
+    <h3>After (IGNITED infra)</h3>
+    <table>
+      <tr><td class="k">Clicks</td><td class="v" id="a-clicks">278</td></tr>
+      <tr><td class="k">Leads</td><td class="v" id="a-leads">25</td></tr>
+      <tr><td class="k">Jobs landed</td><td class="v" id="a-jobs">8</td></tr>
+      <tr><td class="k rev">Revenue</td><td class="v rev" id="a-rev">$337,500</td></tr>
+      <tr class="div"><td class="k">Invested</td><td class="v" id="a-invest">$11,000</td></tr>
+      <tr class="roi-row"><td class="k">ROI</td><td class="v after-roi" id="a-roi">30.7x</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="mult">
+  <div class="lbl">Their investment generates</div>
+  <div class="big" id="mult-number">30.7x</div>
+  <div class="sub">vs <span class="vs-before" id="mult-before">14.3x</span> running blind · extra revenue per month <span class="extra" id="mult-extra">+$180,000</span></div>
+</div>
+
+<div class="offer-summary" id="offer-summary">
+  <b>Retainer path:</b> $2,500 fix (waived) + $6,000/mo + ad spend. Total monthly = <b id="total-month">$11,000</b>. Reid earns the same regardless of close volume.
+</div>
+
+<div class="footnote">
+  Commercial defaults: $18 CPC · 5% → 9% CVR · 25% → 30% close · HOA + multi-family Google search intent in Houston<br>
+  Residential defaults: $10.70 CPC · 3.7% → 7% CVR · 25% → 30% close
+</div>
+
+</div>
+
+<script>
+(function(){
+  const state = { mode: 'commercial', offer: 'retainer' };
+
+  const modeConfig = {
+    commercial: {
+      cpc: 18, bCVR: 0.05, aCVR: 0.09, bClose: 0.25, aClose: 0.30,
+      defaultJobVal: 45000, jobMin: 5000, jobMax: 150000, jobStep: 1000
+    },
+    residential: {
+      cpc: 10.70, bCVR: 0.037, aCVR: 0.07, bClose: 0.25, aClose: 0.30,
+      defaultJobVal: 12000, jobMin: 2000, jobMax: 50000, jobStep: 500
+    }
+  };
+
+  const $ = id => document.getElementById(id);
+  const fmt = n => '$' + Math.round(n).toLocaleString();
+  const fmtX = n => n.toFixed(1) + 'x';
+
+  function activate(groupId, attr, value) {
+    document.querySelectorAll('#' + groupId + ' button').forEach(b => {
+      b.classList.toggle('active', b.getAttribute(attr) === value);
+    });
+  }
+
+  function calc() {
+    const cfg = modeConfig[state.mode];
+    const adSpend = parseFloat($('calc-adspend').value) || 0;
+    const jobVal = parseFloat($('calc-jobval').value) || 0;
+    const retainer = state.offer === 'retainer' ? (parseFloat($('calc-retainer').value) || 0) : 0;
+
+    $('val-adspend').textContent = fmt(adSpend);
+    $('val-jobval').textContent = fmt(jobVal);
+    if (state.offer === 'retainer') $('val-retainer').textContent = fmt(retainer);
+
+    $('b-cpc').textContent = '$' + cfg.cpc.toFixed(2);
+    $('a-cpc').textContent = '$' + cfg.cpc.toFixed(2);
+    $('b-cvr').textContent = (cfg.bCVR * 100).toFixed(1) + '%';
+    $('a-cvr').textContent = (cfg.aCVR * 100).toFixed(1) + '%';
+    $('b-close').textContent = Math.round(cfg.bClose * 100) + '%';
+    $('a-close').textContent = Math.round(cfg.aClose * 100) + '%';
+
+    const clicks = Math.round(adSpend / cfg.cpc);
+    const bLeads = Math.round(clicks * cfg.bCVR);
+    const aLeads = Math.round(clicks * cfg.aCVR);
+    const bJobs = Math.round(bLeads * cfg.bClose);
+    const aJobs = Math.round(aLeads * cfg.aClose);
+    const bRev = bJobs * jobVal;
+    const aRev = aJobs * jobVal;
+
+    let bInvest, aInvest, bROI, aROI;
+    if (state.offer === 'retainer') {
+      bInvest = adSpend + retainer;
+      aInvest = adSpend + retainer;
+    } else {
+      bInvest = adSpend + (bRev * 0.10);
+      aInvest = adSpend + (aRev * 0.10);
+    }
+    bROI = bInvest > 0 ? bRev / bInvest : 0;
+    aROI = aInvest > 0 ? aRev / aInvest : 0;
+
+    $('b-clicks').textContent = clicks.toLocaleString();
+    $('a-clicks').textContent = clicks.toLocaleString();
+    $('b-leads').textContent = bLeads;
+    $('a-leads').textContent = aLeads;
+    $('b-jobs').textContent = bJobs;
+    $('a-jobs').textContent = aJobs;
+    $('b-rev').textContent = fmt(bRev);
+    $('a-rev').textContent = fmt(aRev);
+    $('b-invest').textContent = fmt(bInvest);
+    $('a-invest').textContent = fmt(aInvest);
+    $('b-roi').textContent = fmtX(bROI);
+    $('a-roi').textContent = fmtX(aROI);
+    $('mult-number').textContent = fmtX(aROI);
+    $('mult-before').textContent = fmtX(bROI);
+    $('mult-extra').textContent = '+' + fmt(aRev - bRev);
+
+    const summaryEl = $('offer-summary');
+    if (state.offer === 'retainer') {
+      summaryEl.innerHTML = '<b>Retainer path:</b> $2,500 fix (waived) + ' + fmt(retainer) + '/mo + ' + fmt(adSpend) + ' ad spend. Total monthly = <b>' + fmt(adSpend + retainer) + '</b>. Reid earns the same regardless of close volume.';
+    } else {
+      const aMgmt = aRev * 0.10;
+      summaryEl.innerHTML = '<b>Rev share path:</b> $1,000 setup + ' + fmt(adSpend) + ' ad spend direct to Google + 10% of CRM-closed jobs. Projected Reid take-home = <b>' + fmt(aMgmt) + '/mo</b> when system is dialed in. No auto-convert to retainer.';
+    }
+  }
+
+  function setMode(m) {
+    state.mode = m;
+    const cfg = modeConfig[m];
+    const jobInput = $('calc-jobval');
+    jobInput.min = cfg.jobMin;
+    jobInput.max = cfg.jobMax;
+    jobInput.step = cfg.jobStep;
+    jobInput.value = cfg.defaultJobVal;
+    activate('mode-group', 'data-mode', m);
+    calc();
+  }
+
+  function setOffer(o) {
+    state.offer = o;
+    activate('offer-group', 'data-offer', o);
+    const row = $('retainer-row');
+    row.style.opacity = o === 'retainer' ? '1' : '0.4';
+    row.style.pointerEvents = o === 'retainer' ? 'auto' : 'none';
+    calc();
+  }
+
+  $('calc-adspend').addEventListener('input', calc);
+  $('calc-jobval').addEventListener('input', calc);
+  $('calc-retainer').addEventListener('input', calc);
+  document.querySelectorAll('#mode-group button').forEach(b => {
+    b.addEventListener('click', () => setMode(b.getAttribute('data-mode')));
+  });
+  document.querySelectorAll('#offer-group button').forEach(b => {
+    b.addEventListener('click', () => setOffer(b.getAttribute('data-offer')));
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>

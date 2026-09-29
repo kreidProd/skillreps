@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGNITED-2 — Never Ran Google Ads | Reboot Media</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f5f5f0;color:#1a1a1a;line-height:1.7}
+.wrap{max-width:800px;margin:0 auto;padding:24px 16px 40px}
+.hero{background:linear-gradient(135deg,#1e3a5f 0%,#2a4a7f 50%,#1a3060 100%);border-radius:16px;padding:40px 32px;margin-bottom:24px;position:relative;overflow:hidden}
+.hero h1{font-size:28px;font-weight:900;color:#fff;letter-spacing:-0.5px}
+.hero .version{display:inline-block;background:#fbbf24;color:#1a1a2e;font-size:11px;font-weight:800;padding:3px 10px;border-radius:4px;margin-left:8px;letter-spacing:0.5px}
+.hero .sub{font-size:14px;color:#a0b4cc;margin-top:6px}
+.hero .tagline{margin-top:16px;padding:14px 18px;background:rgba(255,255,255,0.06);border-radius:10px;border-left:4px solid #fbbf24;font-size:13px;color:#c8d6e5;line-height:1.8}
+.hero .tagline strong{color:#fbbf24}
+.tier-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.35);padding:6px 14px;border-radius:8px;margin-top:14px}
+.tier-badge .dot{width:10px;height:10px;border-radius:50%;background:#fbbf24}
+.tier-badge span{font-size:12px;font-weight:700;color:#fbbf24;letter-spacing:0.5px;text-transform:uppercase}
+.flow{display:flex;gap:0;margin:0 0 24px;justify-content:center;background:#fff;border-radius:12px;padding:16px 12px;border:1px solid #e0e0e0;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.flow-step{text-align:center;flex:1;min-width:70px;cursor:pointer;padding:0 4px}
+.flow-letter{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;margin:0 auto 4px;color:#fff}
+.flow-name{font-size:10px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:0.5px}
+.flow-time{font-size:9px;color:#999}
+.section-hdr{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#999;margin:28px 0 12px;padding-bottom:8px;border-bottom:1px solid #e0e0e0}
+.stage{background:#fff;border:1px solid #e0e0e0;border-radius:12px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.stage-header{padding:16px 18px;cursor:pointer;display:flex;align-items:center;gap:12px;user-select:none}
+.stage-header:hover{background:#fafafa}
+.stage-dot{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#fff;flex-shrink:0}
+.stage-info{flex:1}
+.stage-title{font-size:16px;font-weight:700;color:#1a1a1a}
+.stage-sub{font-size:12px;color:#888;margin-top:2px}
+.stage-beliefs{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.belief-tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:0.3px}
+.stage-toggle{font-size:18px;color:#aaa;transition:transform 0.2s;flex-shrink:0}
+.stage-toggle.open{transform:rotate(90deg);color:#1d72b8}
+.stage-body{display:none;padding:0 18px 20px;padding-left:66px}
+.stage-body.open{display:block}
+.purpose{background:#f0f4f8;border-radius:8px;padding:12px 16px;margin-bottom:12px;font-size:13px;color:#333;border-left:3px solid #1d72b8}
+.purpose b{color:#1a1a1a}
+.script{background:#f0f7ff;border-left:3px solid #1d72b8;border-radius:0 8px 8px 0;padding:12px 16px;margin:10px 0;font-size:14px;color:#1a1a1a;line-height:1.7;font-style:italic}
+.script .script-tag{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#1d72b8;font-style:normal;display:block;margin-bottom:4px}
+.qualifier{background:#fff8e1;border:2px solid #b8860b;border-radius:10px;padding:16px;margin:12px 0}
+.qualifier h3{font-size:14px;font-weight:700;color:#b8860b;margin-bottom:8px}
+.qualifier p{font-size:13px;color:#333;line-height:1.7}
+.qualifier .q-script{font-style:italic;background:#fff;padding:10px 12px;border-radius:6px;margin-top:8px;font-size:14px;color:#1a1a1a}
+.principle{background:#f9f9f7;border-left:3px solid #888;border-radius:0 8px 8px 0;padding:10px 16px;margin:8px 0;font-size:13px;color:#555;line-height:1.6}
+.analogy{background:#fff8e1;border-left:3px solid #b8860b;border-radius:0 8px 8px 0;padding:12px 16px;margin:10px 0;font-size:13px;color:#333;line-height:1.7}
+.analogy .analogy-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#b8860b;display:block;margin-bottom:4px}
+.do-box{border-radius:8px;padding:12px 16px;margin:10px 0;font-size:13px;line-height:1.6}
+.do-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+.do-box.good{background:#f1f8e9;border:1px solid #c8e6c9;color:#333}
+.do-box.good .do-label{color:#2e7d32}
+.do-box.bad{background:#fce4ec;border:1px solid #f8bbd0;color:#333}
+.do-box.bad .do-label{color:#c62828}
+.do-box.warn{background:#fff8e1;border:1px solid #ffe082;color:#333}
+.do-box.warn .do-label{color:#b8860b}
+.do-box.purple{background:#f3e5f5;border:1px solid #ce93d8;color:#333}
+.do-box.purple .do-label{color:#6a1b9a}
+.why-prompt{background:#e8f5e9;border-left:3px solid #2e7d32;border-radius:0 8px 8px 0;padding:10px 16px;margin:8px 0;font-size:13px;color:#1a1a1a;line-height:1.6}
+.why-prompt .wp-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#2e7d32;display:block;margin-bottom:4px}
+.decision-tree{background:#f9f9f7;border:1px solid #e0e0e0;border-radius:10px;padding:14px;margin:10px 0}
+.decision-tree h3{font-size:12px;font-weight:700;color:#6a1b9a;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
+.dt-branch{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #eee}
+.dt-branch:last-child{border-bottom:none}
+.dt-if{font-size:11px;font-weight:800;color:#e65100;width:50px;flex-shrink:0;text-transform:uppercase}
+.dt-then{font-size:13px;color:#333;line-height:1.5}
+.objection-card{background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:14px;margin:10px 0;box-shadow:0 1px 2px rgba(0,0,0,0.04)}
+.objection-belief{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#c62828;margin-bottom:4px}
+.objection-trigger{font-size:14px;font-weight:700;color:#1a1a1a;margin-bottom:8px}
+.objection-response{font-size:13px;color:#555;line-height:1.7}
+.gt-card{background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:16px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,0.04)}
+.gt-card h4{font-size:13px;font-weight:700;margin-bottom:4px}
+.gt-card p{font-size:13px;color:#555;line-height:1.6}
+.checklist{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:20px;margin-top:20px;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.checklist h2{font-size:16px;font-weight:800;color:#1a1a1a;margin-bottom:14px}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check-card{background:#f9f9f7;border:1px solid #e8e8e4;border-radius:8px;padding:14px}
+.check-card .c-title{font-size:12px;font-weight:700;color:#1d72b8;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
+.check-card .c-body{font-size:12px;color:#555;line-height:1.8}
+.killer-rules{background:#fff;border:2px solid #b8860b;border-radius:12px;padding:20px;margin-top:20px}
+.killer-rules h2{font-size:16px;font-weight:800;color:#b8860b;margin-bottom:14px}
+.rule{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #eee}
+.rule:last-child{border-bottom:none}
+.rule-num{font-size:16px;font-weight:900;color:#b8860b;width:28px;flex-shrink:0}
+.rule-text{font-size:13px;color:#555;line-height:1.6}
+.rule-text b{color:#1a1a1a}
+@media(max-width:600px){.check-grid{grid-template-columns:1fr}.flow-step{min-width:50px}.flow-letter{width:36px;height:36px;font-size:14px}.hero{padding:24px 18px}.hero h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <h1>IGNITED <span class="version">2</span></h1>
+  <div class="sub">Tier 2 Variant — Never Ran Google Ads</div>
+  <div class="tagline">
+    <strong>I</strong>nitiate · <strong>G</strong>auge · <strong>N</strong>urture · <strong>I</strong>llustrate · <strong>T</strong>urn · <strong>E</strong>xtract · <strong>D</strong>ecide<br>
+    Goals-First syntax · Early qualifier · Emotional Desired State · Why-follow-ups · Gap creation<br>
+    <strong>For the referral-built business owner thinking about adding a paid channel.</strong>
+  </div>
+  <div class="tier-badge">
+    <div class="dot"></div>
+    <span>Built for Tier 2 — Prospects Who Have Never Run Google Ads</span>
+  </div>
+</div>
+
+<div class="flow">
+  <div class="flow-step"><div class="flow-letter" style="background:#b8860b">I</div><div class="flow-name">Initiate</div><div class="flow-time">0:00</div></div>
+  <div class="flow-step"><div class="flow-letter" style="background:#1d72b8">G</div><div class="flow-name">Gauge</div><div class="flow-time">1:15</div></div>
+  <div class="flow-step"><div class="flow-letter" style="background:#e65100">N</div><div class="flow-name">Nurture</div><div class="flow-time">5:00</div></div>
+  <div class="flow-step"><div class="flow-letter" style="background:#2e7d32">I</div><div class="flow-name">Illustrate</div><div class="flow-time">9:00</div></div>
+  <div class="flow-step"><div class="flow-letter" style="background:#6a1b9a">T</div><div class="flow-name">Turn</div><div class="flow-time">12:00</div></div>
+  <div class="flow-step"><div class="flow-letter" style="background:#c62828">E</div><div class="flow-name">Extract</div><div class="flow-time">—</div></div>
+  <div class="flow-step"><div class="flow-letter" style="background:#1a1a1a;border:2px solid #b8860b;color:#b8860b">D</div><div class="flow-name">Decide</div><div class="flow-time">16:00</div></div>
+</div>
+
+<div class="section-hdr">Tier 2 — Buyer Profile</div>
+<div class="purpose">
+<b>Who:</b> Owner-operator who has never run Google Ads. Built business on referrals and word of mouth. Has 40+ reviews, rating ≥ 4.0. Successful operationally. Skeptical that paid acquisition adds anything they don't already get for free.<br><br>
+<b>Mental state:</b> No current ad pain to surface. The pain is structural — growth depends on luck (who refers them this month). They can't turn growth on or off. That's the gap to create.<br><br>
+<b>Critical difference vs Tier 1A/1B:</b> No broken ads to screen-share and audit. Pain installation happens through verbal authority + math, not through visual diagnostic. Tier 2 needs heavier risk reversal because they've never seen Google Ads work for them — your Perceived Likelihood install is weaker.
+</div>
+
+<div class="section-hdr">Game Theory — 4 Mental States</div>
+
+<div class="gt-card">
+  <h4 style="color:#2e7d32">State A — Curious-Open</h4>
+  <p><b>Detection:</b> "I've been thinking about ads for a while." Leans in. Asks questions.<br>
+  <b>What lands:</b> Vision + clear path. Don't over-pitch — they're already convinced ads might work. They need the HOW, not the WHY.<br>
+  <b>Offer path:</b> Retainer. Close on call.</p>
+</div>
+<div class="gt-card">
+  <h4 style="color:#1d72b8">State B — Referrals Work Fine</h4>
+  <p><b>Detection:</b> "Business is good, not really looking for anything." Took the call out of curiosity.<br>
+  <b>What lands:</b> Growth ceiling reframe. Ads as ADDITION not REPLACEMENT. Don't attack referrals — they work.<br>
+  <b>Danger:</b> Do NOT imply their marketing is broken. They'll defend it and you lose frame.<br>
+  <b>Offer path:</b> Retainer if budget exists, rev share if they want to test the channel without monthly commitment.</p>
+</div>
+<div class="gt-card">
+  <h4 style="color:#e65100">State C — Want to Grow, Don't Know How</h4>
+  <p><b>Detection:</b> "I've been thinking about doing something but I don't know where to start."<br>
+  <b>What lands:</b> Step-by-step path. Paint the picture, give them the path. They're ready to be led.<br>
+  <b>Danger:</b> Don't overwhelm with options. One clear path. Lead them.<br>
+  <b>Offer path:</b> Retainer. They're ready.</p>
+</div>
+<div class="gt-card">
+  <h4 style="color:#c62828">State D — Skeptical of Digital</h4>
+  <p><b>Detection:</b> "I'm old school. Roofers don't need ads." Defensive about their analog success.<br>
+  <b>What lands:</b> Validate their operational pride first. Then plant the market-shift seed: "The customers who used to ask their neighbors are now asking Google."<br>
+  <b>Offer path:</b> Often no close on this call. Plant + 30-day callback. Some State D buyers return.</p>
+</div>
+
+<div class="stage" id="initiate">
+  <div class="stage-header" onclick="toggleStage(this)">
+    <div class="stage-dot" style="background:#b8860b">I</div>
+    <div class="stage-info">
+      <div class="stage-title">Initiate — Frame-Set + Early Qualifier</div>
+      <div class="stage-sub">0:00–1:15 · Frame the call. Qualify the buyer. No filler.</div>
+      <div class="stage-beliefs"><span class="belief-tag" style="background:#fff8e1;color:#b8860b">Frame Control</span></div>
+    </div>
+    <div class="stage-toggle">›</div>
+  </div>
+  <div class="stage-body">
+    <div class="purpose"><b>One job:</b> Establish peer + diagnostic + specialist frame, then qualify commitment and budget BEFORE rapport-building or discovery. The early qualifier filters tire-kickers in under 90 seconds and tells you which offer path to lead with at Turn.</div>
+
+    <div class="script">
+      <span class="script-tag">Frame-Set Opener (0:00–0:30)</span>
+      "[Name] — appreciate you taking the time. Before we get into anything, two quick things. First, I work specifically with roofing companies on the Google Ads side — that's all I do. So anything I tell you today is what I'd tell a buddy in your seat. Second, I'm not here to pitch you anything. I'm going to ask a few questions, get a feel for where the business is at, then walk you through what I'm seeing on the digital side. If it makes sense, we'll talk about it. If it doesn't — no hard feelings. Sound fair?"
+    </div>
+
+    <div class="qualifier">
+      <h3>The Early Qualifier (0:30–1:15) — Critical Move</h3>
+      <p>Right after the micro-commitment ("yeah" / "sounds good"), before any rapport. Two questions. No softeners. No outs. No pre-justification.</p>
+      <div class="q-script">
+        "Before we dive in — two quick things. First, if everything we talk about today makes sense and is valuable to you, do you want to start today? Second, how much are you willing to invest to grow this if we showed you a path?"
+      </div>
+    </div>
+
+    <div class="do-box good">
+      <div class="do-label good">What this does</div>
+      <b>Question 1 — Commitment:</b> Forcing function. Yes locks the frame as a decision call. Hedge ("depends on what you're saying") → soft no. Handle immediately with: "Fair enough. What would need to be true for you to start today?"<br><br>
+      <b>Question 2 — Budget:</b> Reveals which offer path to lead with at Turn (retainer vs rev share). Saves 15 minutes of misdirected pitching. The "if we showed you a path" framing makes it conditional on value, which lowers their defense.
+    </div>
+
+    <div class="do-box bad">
+      <div class="do-label bad">Words NOT to use</div>
+      Strip every word that signals you're managing their comfort instead of leading:<br>
+      — "I want to be respectful of your time" (obvious, doesn't earn anything)<br>
+      — "Are you in the exploring phase?" (gives them the escape hatch)<br>
+      — "I'm asking up front so I can tailor the conversation" (pre-justification telegraphs weakness)<br>
+      — "Comfortably invest" (softener that invites a smaller number)<br>
+      — "Ballpark" (signals you don't expect a real answer)
+    </div>
+
+    <div class="principle"><b>Tone:</b> Slow, calm, low. Late-night FM voice. The qualifiers land confident and direct — not interrogation-heavy, not apologetic. You're leading the conversation, not asking permission to lead.</div>
+  </div>
+</div>
+
+<div class="stage" id="gauge">
+  <div class="stage-header" onclick="toggleStage(this)">
+    <div class="stage-dot" style="background:#1d72b8">G</div>
+    <div class="stage-info">
+      <div class="stage-title">Gauge — Goals-First with Emotional Desired State</div>
+      <div class="stage-sub">1:15–5:00 · Rapport leads. Emotional Desired State anchors. Gap-creation Label bridges to Nurture.</div>
+      <div class="stage-beliefs">
+        <span class="belief-tag" style="background:#fce4ec;color:#c62828">Pain (structural)</span>
+        <span class="belief-tag" style="background:#e8f5e9;color:#2e7d32">Desire (emotional)</span>
+        <span class="belief-tag" style="background:#e3f2fd;color:#1d72b8">Money</span>
+        <span class="belief-tag" style="background:#f3e5f5;color:#6a1b9a">Support</span>
+      </div>
+    </div>
+    <div class="stage-toggle">›</div>
+  </div>
+  <div class="stage-body">
+    <div class="purpose"><b>One job:</b> Extract the emotional Desired State, build rapport, gather data, then mirror everything back in a Label bridge that creates the gap between where they are and where they want to be. Goals-First because Tier 2 has no current ad pain.</div>
+
+    <div class="script">
+      <span class="script-tag">1. Origin + Desired State — Emotional Anchor (90 seconds)</span>
+      "Tell me about the business — how long have you been roofing, how'd you get started, and where are you trying to take it?"
+    </div>
+    <div class="do-box good">
+      <div class="do-label good">Push for the emotional layer — non-negotiable</div>
+      Most prospects answer Desire vaguely ("I want to grow"). Push past it:<br><br>
+      <b>Step 1 — Specificity:</b> "What does that look like in jobs per month, or revenue?"<br><br>
+      <b>Step 2 — The Personal Layer:</b> "And what does hitting that change for you personally? What's the thing in your life that gets better when you hit that number?"<br><br>
+      The personal answer is the lever you reference at every later stage. Examples: "Stop working Saturdays." "Take my wife on a real vacation." "Hire another crew so I can step out of the field." Bank the exact words.
+    </div>
+
+    <div class="why-prompt">
+      <span class="wp-label">Why-follow-up</span>
+      After they share the personal goal: "Why is that the thing that matters most?" Forces them to verbalize the underlying motivation. Now you have TWO layers — the surface dream and the deeper why.
+    </div>
+
+    <div class="script">
+      <span class="script-tag">2. Current State</span>
+      "How are leads coming in right now? Referrals, word of mouth, anything else?"
+    </div>
+
+    <div class="script">
+      <span class="script-tag">3. Job Value</span>
+      "What's your average job size?"
+    </div>
+
+    <div class="script">
+      <span class="script-tag">4. Marketing History</span>
+      "Have you ever invested in any kind of marketing — Google, Thumbtack, SEO, anything?"<br><br>
+      If no: "So everything's been referrals and word of mouth up to this point?"
+    </div>
+
+    <div class="script">
+      <span class="script-tag">5. Cole's Pain Question — Keep This</span>
+      "What made you take this call today? What was the thing that made you say 'maybe I should look at this'?"
+    </div>
+    <div class="principle">Their words here are GOLD. You reference them at every objection in Extract and at the close. Bank verbatim.</div>
+
+    <div class="script">
+      <span class="script-tag">6. Support</span>
+      "Are you married? Does your partner know you're looking at this?"
+    </div>
+
+    <div class="script">
+      <span class="script-tag">7. The Label Bridge — Gap Creation</span>
+      "So let me make sure I'm getting this right. You've built [X years, Y reviews, current jobs/month] — that's a real business. You want to be at [their desired state] so you can [their personal answer]. And right now, the way you're getting there is referrals and word of mouth — which means your growth depends on someone else deciding to recommend you this month. The gap between where you are and where you want to be — that's the part that depends on luck, not a system. Did I get that right?"
+    </div>
+    <div class="do-box good">
+      <div class="do-label good">Why this bridge is everything</div>
+      Mirrors current state + emotional desired state + structural pain (referral dependency) in one breath. They confirm with "yeah" and now the gap is locked in by THEIR words. The structural pain — "depends on luck not a system" — is the Tier 2 hook. You've installed Pain without ever telling them their business is broken.
+    </div>
+  </div>
+</div>
+
+<div class="stage" id="nurture">
+  <div class="stage-header" onclick="toggleStage(this)">
+    <div class="stage-dot" style="background:#e65100">N</div>
+    <div class="stage-info">
+      <div class="stage-title">Nurture — Verbal Authority (with Optional Partial-Grind)</div>
+      <div class="stage-sub">5:00–9:00 · Industry stats + analogies + intelligent-then-simple authority. Screen-share only if they have GA/GTM.</div>
+      <div class="stage-beliefs">
+        <span class="belief-tag" style="background:#fce4ec;color:#c62828">Pain (full)</span>
+        <span class="belief-tag" style="background:#fff3e0;color:#e65100">Doubt</span>
+        <span class="belief-tag" style="background:#fff8e1;color:#b8860b">Cost</span>
+      </div>
+    </div>
+    <div class="stage-toggle">›</div>
+  </div>
+  <div class="stage-body">
+    <div class="purpose"><b>One job:</b> Make them feel the cost of NOT acting. Tier 2 has no broken ads to audit, so verbal authority does the work — industry stats, analogies, intelligent-then-simple technical translation. If they happen to have GA/GTM installed, a brief partial-Grind acknowledges the half-finished setup.</div>
+
+    <div class="script">
+      <span class="script-tag">Step 1: High-Intent Positioning</span>
+      "Here's the thing about Google Ads — when there's a hole in someone's roof, the first place they go is Google. They're not scrolling Facebook hoping to see a roofer. They're typing 'roof repair near me' with their credit card in their hand. That's high-intent traffic."
+    </div>
+
+    <div class="analogy">
+      <span class="analogy-tag">The Store Analogy</span>
+      "Think of it this way — Google isn't Walmart, where everyone's browsing. Google is the roofer store. Nobody walks in unless they need a roof."
+    </div>
+
+    <div class="why-prompt">
+      <span class="wp-label">Why-follow-up</span>
+      "Does that match how you think your customers find you? Or different?" Gets them to either confirm or share their own theory — both are useful.
+    </div>
+
+    <div class="script">
+      <span class="script-tag">Step 2: The 78% Problem</span>
+      "Now here's where most roofers get burned — 78% of roofing companies that run Google Ads lose money. Not because Google Ads doesn't work. Because they don't have the infrastructure set up properly."
+    </div>
+
+    <div class="analogy">
+      <span class="analogy-tag">The Drill Analogy</span>
+      "It's like buying a drill with no bits and wondering why it won't make holes. The drill is fine. The bits are missing."
+    </div>
+
+    <div class="script">
+      <span class="script-tag">Step 3: The Infrastructure Gap (Tier 2-Specific)</span>
+      "You've built a great business on [their current source — referrals, reputation, whatever they said]. The challenge is, every new client depends on [their current source]. There's no system putting YOUR phone number in front of someone actively searching for a roofer in [city] today. That's not a problem with your business — that's a structural gap."
+    </div>
+
+    <div class="do-box warn">
+      <div class="do-label">Optional Partial-Grind — Only If They Have GA/GTM</div>
+      If their site has analytics installed (you can see this in pre-call research), briefly screen-share:<br><br>
+      "Quick — mind if I share my screen for 30 seconds? I noticed something earlier."<br><br>
+      Show GA4 yes, GTM yes, conversion tags missing, Enhanced Conversions missing. Then: "Someone started this for you and walked off. You've got the foundation of a measurement system that was never finished. Means when you DO turn ads on, you're already 30% ahead of most roofers — but you need the other 70% built."<br><br>
+      This is improvisation within the framework, NOT a separate variant. If they have no analytics, skip this entirely.
+    </div>
+
+    <div class="do-box good">
+      <div class="do-label good">Authority Technique — Intelligent Then Simple</div>
+      Use precise technical language: "conversion tracking infrastructure," "Enhanced Conversions," "algorithmic optimization." Then immediately translate: "Basically, Google needs to know which clicks turn into paying customers — otherwise it's throwing darts blindfolded with your wallet."<br><br>
+      This does two things: (1) they feel you're an expert, and (2) they feel you can explain it simply. Both build Trust.
+    </div>
+
+    <div class="script">
+      <span class="script-tag">Step 4: Cost of Inaction</span>
+      "So here's the question. Six months from now — if nothing changes — you're still at [their current state], still depending on [current source]. What does that cost you?"
+    </div>
+
+    <div class="why-prompt">
+      <span class="wp-label">Why-follow-up after Step 4</span>
+      "Why does that matter to you specifically?" Forces them to connect the structural pain to their emotional Desired State. They say it themselves — "because I told you I want to [their goal] and that's not happening if nothing changes."
+    </div>
+
+    <div class="do-box bad">
+      <div class="do-label bad">Kill this for Tier 2</div>
+      "How did you get this far without proper setup?" — DANGEROUS. They'll say "Yeah, I DID get this far without it" and validate they don't need you.<br>
+      <b>Replace with:</b> "You've built something great. The question is whether you want growth to be predictable or keep depending on [single channel]."
+    </div>
+
+    <div class="script">
+      <span class="script-tag">Step 5: Transition — Confirm Before Moving On</span>
+      "Does everything I just shared connect for you? Anything I haven't covered before we look at the numbers?"
+    </div>
+    <div class="principle">When they say "no, I think I get it" — that's a micro-commitment. They're requesting the next stage instead of you pushing into it. They're leaning in.</div>
+  </div>
+</div>
+
+<div class="stage" id="illustrate">
+  <div class="stage-header" onclick="toggleStage(this)">
+    <div class="stage-dot" style="background:#2e7d32">I</div>
+    <div class="stage-info">
+      <div class="stage-title">Illustrate — The Math, Their Numbers, Their Why</div>
+      <div class="stage-sub">9:00–12:00 · Three numbers. Anchored to their emotional Desired State.</div>
+      <div class="stage-beliefs">
+        <span class="belief-tag" style="background:#e8f5e9;color:#2e7d32">Desire (ROI)</span>
+        <span class="belief-tag" style="background:#e0f7fa;color:#00838f">Trust in Method</span>
+      </div>
+    </div>
+    <div class="stage-toggle">›</div>
+  </div>
+  <div class="stage-body">
+    <div class="purpose"><b>One job:</b> Turn the education into a dollar amount using their numbers. Then anchor it back to the emotional Desired State they gave you in Gauge.</div>
+
+    <div class="do-box good">
+      <div class="do-label good">Lead with the return, reveal the cost second</div>
+      <b>Wrong:</b> "The cost is $11,000. That gets you 7 clients." → They hear $11K and shut down.<br>
+      <b>Right:</b> "Based on your numbers — [X] jobs at $[their value] each — that's $[revenue] in new revenue. Your investment to get there is $[total]." → They hear the dream first.
+    </div>
+
+    <div class="script">
+      <span class="script-tag">The Three-Number Pitch (Example: $15K avg job, $5K spend, $6K retainer)</span>
+      "You told me each job runs about $15,000. With $5,000 in ad spend and the infrastructure we put in place, conservatively that generates about 7 closed jobs a month. That's $105,000 in revenue from an $11,000 total investment. Roughly a 9x return. Does that math make sense?"
+    </div>
+
+    <div class="do-box good">
+      <div class="do-label good">Make Them Say the Math Back</div>
+      After delivering: "$5K ad spend, 7% conversion, 30% close rate, your $15K job size — what does that work out to?"<br><br>
+      When THEY say "$105K," they install Trust in Method on themselves. Trust they build on themselves doesn't unravel under pressure.
+    </div>
+
+    <div class="why-prompt">
+      <span class="wp-label">The Critical Why-Follow-Up</span>
+      After the math lands, anchor it to the emotional Desired State: <i>"If we got you from [their current jobs/month] to that — what would that actually mean for you? Not just the revenue. For you personally. For [the thing they said in Gauge]."</i><br><br>
+      They connect the abstract ROI to their actual life. Cole-orthodox: every belief installs deeper when the prospect verbalizes the personal meaning.
+    </div>
+
+    <div class="do-box bad">
+      <div class="do-label bad">Never dump the full funnel</div>
+      "465 clicks at $10.70 CPC, 7% conversion, 33 leads, 20% close rate, 7 jobs..." — That's 6 numbers in one breath. A confused buyer never says yes. <b>Three numbers max: Jobs, job value, total revenue.</b> If they can't repeat it to their wife tonight, simplify.
+    </div>
+
+    <div class="principle"><b>Hormozi Value Equation for Tier 2:</b> Time Delay → 5-day fix, 14-day first booking. Effort → Leadsie access, done-for-you. Perceived Likelihood → 78% stat + Tracking Verification Report as proof artifact. Dream Outcome → THEIR specific stated goal from Gauge. All four variables strong.</div>
+  </div>
+</div>
+
+<div class="stage" id="turn">
+  <div class="stage-header" onclick="toggleStage(this)">
+    <div class="stage-dot" style="background:#6a1b9a">T</div>
+    <div class="stage-info">
+      <div class="stage-title">Turn — 3 Pillars + Retainer Pitch (Fix Is Baseline)</div>
+      <div class="stage-sub">12:00–16:00 · Fix is foundation, not a sales decision. Retainer is the ask. Rev share lives in Extract.</div>
+      <div class="stage-beliefs">
+        <span class="belief-tag" style="background:#e0f7fa;color:#00838f">Trust in You</span>
+        <span class="belief-tag" style="background:#e0f7fa;color:#00838f">Trust in Method</span>
+        <span class="belief-tag" style="background:#e0f7fa;color:#00838f">Trust in Company</span>
+      </div>
+    </div>
+    <div class="stage-toggle">›</div>
+  </div>
+  <div class="stage-body">
+    <div class="purpose"><b>One job:</b> Present the path. Fix is treated as foundation (not a sales decision). The $6K retainer is the actual pitch. Pitch with conviction. Do NOT pre-offer rev share — that's a pivot in Extract only if past-trauma or budget objection surfaces.</div>
+
+    <div class="script">
+      <span class="script-tag">Transition into Pitch</span>
+      "Okay — based on everything you've told me, I understand your business, where you're at, and where you're trying to go. We can definitely help. Let me walk you through exactly how we'd close that gap."
+    </div>
+
+    <div class="do-box good">
+      <div class="do-label good">Pillar 1: Infrastructure (Foundation)</div>
+      <b>Problem:</b> "Most roofers running ads skip the foundation — no conversion tracking, no call tracking, no Enhanced Conversions."<br>
+      <b>Consequence:</b> "That's why 78% lose money. They're paying for the algorithm to guess."<br>
+      <b>Solution:</b> "First thing we do — before a single ad runs — is build the entire tracking infrastructure. GTM, GA4, conversion tags, call tracking. 5 business days."<br>
+      <b>Benefit:</b> "Ad spend gets smarter over time. Cost per lead drops, close rate goes up, and you can prove which dollars are working."<br>
+      <b>Why-follow-up:</b> "Why is that piece important for what you're trying to build?"
+    </div>
+
+    <div class="do-box good">
+      <div class="do-label good">Pillar 2: Campaign Architecture (Execution)</div>
+      <b>Problem:</b> "Most people throw one generic campaign up and hope."<br>
+      <b>Consequence:</b> "Like putting one ad in the yellow pages for 'construction.'"<br>
+      <b>Solution:</b> "We build 2–3 campaigns segmented by intent — emergency, replacements, specific services — each with its own landing page."<br>
+      <b>Benefit:</b> "Higher click-through, lower CPC, better-quality leads."<br>
+      <b>Why-follow-up:</b> "Based on what you told me about your business, why would that approach work for what you're going after?"
+    </div>
+
+    <div class="do-box good">
+      <div class="do-label good">Pillar 3: Optimization + Reporting (Future Pacing)</div>
+      "Not set-and-forget. Biweekly optimization — negative keyword pruning, bid adjustments, search term analysis — and biweekly reporting tied to your stated goal of [their desired state]. Actively managed toward your number, not a guess."<br><br>
+      <b>Why-follow-up:</b> "Why does that level of management matter to you?"
+    </div>
+
+    <div class="script">
+      <span class="script-tag">"Which is most valuable to you?" — Extract Buyer Priority</span>
+      "Of those three — infrastructure, campaign architecture, ongoing optimization — which feels most important for your business right now?"
+    </div>
+    <div class="principle">Their answer reveals which pillar to lean into at Decide. Creates a verbal commitment artifact you reference at the close: "you said tracking was the thing — that's exactly what Pillar 1 delivers in week 1."</div>
+
+    <h3 style="font-size:14px;font-weight:700;color:#b8860b;margin-top:20px;margin-bottom:10px">The Offer — Fix Is Baseline. Retainer Is the Ask.</h3>
+
+    <div class="qualifier">
+      <h3>The Package: $2,500 Fix + $6,000/month Retainer</h3>
+      <p><b>Frame the fix as foundation, not as a separate decision:</b></p>
+      <div class="q-script">
+        "Here's how this works. The infrastructure fix is happening regardless — that's not a question, that's the foundation. $2,500, 5 business days, you get the Tracking Verification Report. Without that, we'd be running ads the same way 78% of roofers do — blind.<br><br>
+        The ongoing piece is the $6,000/month retainer that runs your campaigns the right way — active management, biweekly optimization, dedicated landing pages, the whole system. That's what gets you to [their desired state from Gauge].<br><br>
+        Because we're going retainer, I waive the $2,500 fix. So your real investment to start is $6,000 a month plus ad spend to Google. Ads live within 2 weeks of the fix completing."
+      </div>
+      <p style="margin-top:10px"><b>Then say nothing.</b> The retainer is the ask. Let the silence land. First to speak loses.</p>
+    </div>
+
+    <div class="do-box bad">
+      <div class="do-label bad">Pitch the retainer with conviction. Do NOT pre-offer rev share.</div>
+      For Tier 2, the buyer has never spent on ads — the retainer commitment may feel large. That's fine. The pivot to rev share happens in Extract when they signal resistance — not in Turn as a hedge.<br><br>
+      Pre-offering rev share alongside the retainer signals you don't believe in your own retainer. Damages Trust in You. Cole-orthodox: never negotiate against yourself.
+    </div>
+
+    <div class="decision-tree">
+      <h3>Read the Response After the Retainer Ask</h3>
+      <div class="dt-branch"><div class="dt-if">YES</div><div class="dt-then">State A or warmed-up C → close on retainer. Move to Decide.</div></div>
+      <div class="dt-branch"><div class="dt-if">PAUSE</div><div class="dt-then">Temperature check first. "How does that feel?" If 9–10, close. If lower, surface the resistance before pivoting.</div></div>
+      <div class="dt-branch"><div class="dt-if">PUSH</div><div class="dt-then">Budget or risk objection ("I've never spent that much on ads") → pivot to rev share in Extract.</div></div>
+      <div class="dt-branch"><div class="dt-if">FLAT NO</div><div class="dt-then">State D resistance to ads entirely → book 30-day callback. Plant seed. Some State D prospects close on call two.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="stage" id="extract">
+  <div class="stage-header" onclick="toggleStage(this)">
+    <div class="stage-dot" style="background:#c62828">E</div>
+    <div class="stage-info">
+      <div class="stage-title">Extract — Handle the Missing Belief (incl. Rev Share Pivot)</div>
+      <div class="stage-sub">As needed · Tier 2 objections center on "referrals work fine" and "never spent on ads." Rev share pivot lives here.</div>
+    </div>
+    <div class="stage-toggle">›</div>
+  </div>
+  <div class="stage-body">
+    <div class="purpose"><b>One job:</b> Identify which belief is missing, rebuild it. Reference their emotional Desired State at every objection. If retainer is blocked by budget or risk objection, pivot to rev share.</div>
+
+    <div class="objection-card">
+      <div class="objection-belief">Missing: Pain (most common Tier 2 objection)</div>
+      <div class="objection-trigger">"My business runs on referrals. I don't need ads."</div>
+      <div class="objection-response">"Referrals are an incredible business — the question isn't whether referrals work, they obviously do. The question is what happens when you want growth that doesn't depend on someone else deciding to recommend you this month. Ads aren't a replacement for referrals. They're a second channel that doesn't depend on luck. So when your referral month is slow, you have a system that doesn't sit idle.<br><br>
+      Earlier you said hitting [their desired state] would mean [their personal answer]. Referrals alone get you there only if every single one of them is on your side every single month. Adding a paid channel is what makes the goal predictable."</div>
+    </div>
+
+    <div class="objection-card">
+      <div class="objection-belief">Missing: Trust in Method</div>
+      <div class="objection-trigger">"I've heard Google Ads doesn't work for roofing" / "What if the leads are junk?"</div>
+      <div class="objection-response">"That happens — and it's exactly the 78% problem. Google Ads doesn't work when the infrastructure isn't there. The drill doesn't work without the bits.<br><br>
+      The way we eliminate junk leads is two things. One, we segment campaigns by buyer intent — so we're only paying for searches that indicate someone's actively shopping for a roof, not just curious. Two, the call tracking and conversion tracking show us within 30 days which keywords produce real jobs vs noise. We kill what doesn't work and double down on what does. That's not faith — that's mechanism."</div>
+    </div>
+
+    <div class="objection-card">
+      <div class="objection-belief">Missing: Pain (Analysis Paralysis)</div>
+      <div class="objection-trigger">"I've thought about ads for years but never pulled the trigger"</div>
+      <div class="objection-response">"What's been the hesitation? Usually it's one of three things — money risk, not knowing where to start, or having seen another roofer try and fail. Which is closest for you?"<br><br>
+      Surface the real blocker, then handle that specifically. Most common: money risk → pivot to rev share. Not knowing where to start → that's exactly what the framework provides. Saw another roofer fail → "Was their tracking installed?" (almost always no).</div>
+    </div>
+
+    <div class="objection-card">
+      <div class="objection-belief">Missing: Pain or Support</div>
+      <div class="objection-trigger">"I need to think about it" / "Let me talk to my wife"</div>
+      <div class="objection-response">"What specifically do you need to think through — the money, the process, or whether this is the right fit?"<br><br>
+      If spouse → reference Gauge: "Earlier you said she's supportive — what's changed?"<br><br>
+      "Earlier you said hitting [their number] would mean [their personal answer]. The situation isn't going to change on its own — what would it take to feel confident today?"</div>
+    </div>
+
+    <div class="objection-card">
+      <div class="objection-belief">Missing: Doubt (DIY)</div>
+      <div class="objection-trigger">"I can figure this out myself" / "My nephew does marketing"</div>
+      <div class="objection-response">"Could be. Conversion tracking is specialized infrastructure — different trade. The question isn't whether you could figure it out eventually. The question is what it costs you in opportunity while you're learning. Six months learning vs 5 days with someone who does this every day — what's that gap cost in jobs?"</div>
+    </div>
+
+    <div class="do-box good">
+      <div class="do-label good">The Stack-Surfacer</div>
+      "If [their stated objection] wasn't an issue, would you move forward today?" If no → there's a deeper objection. Find it before you handle the surface one.
+    </div>
+
+    <h3 style="font-size:14px;font-weight:700;color:#6a1b9a;margin-top:24px;margin-bottom:10px">Rev Share — The Retainer Pivot</h3>
+
+    <div class="qualifier">
+      <h3>When to Pivot</h3>
+      <p>Only after pitching the $6K retainer in Turn and getting cost-aversion or never-spent-on-ads resistance. The fix is already baseline — you are not selling the fix. You are converting the monthly engagement structure from retainer to rev share.</p>
+      <p style="margin-top:8px"><b>Trigger signals:</b></p>
+      <p style="margin-top:4px">— "I've never spent that much on ads before. What if it doesn't work?"<br>
+      — "$6K a month is a lot to commit to something I've never tried."<br>
+      — "Can we start smaller?"<br>
+      — Temperature check below 8 specifically because of the monthly commitment.</p>
+      <p style="margin-top:10px"><b>Do NOT pivot to rev share if:</b><br>
+      — They're a State A buyer who said yes to retainer.<br>
+      — The objection is about ads generally, not the retainer structure (use the 30-day callback path).</p>
+    </div>
+
+    <div class="objection-card">
+      <div class="objection-belief">The Retainer-to-Rev-Share Pivot (Tier 2 Framing)</div>
+      <div class="objection-trigger">After retainer pitch, when cost-aversion or never-tried resistance surfaces</div>
+      <div class="objection-response">
+        "I hear you. Since you've never run ads before, the monthly commitment feels like a big leap — that makes sense. Let me offer you a different way to structure this — and this is something I'd only do for someone testing the channel for the first time.<br><br>
+        The fix still happens — that's foundation, that doesn't change. But instead of the $6,000 monthly retainer for management, we structure it this way: your ad spend goes to Google directly. My management compensation is 10% of jobs that close from ad-tracked leads, paid only when the deal lands in your CRM.<br><br>
+        If I don't perform — meaning the ads don't generate closed jobs — you don't pay me management. Worst case you've spent only what you'd have spent at Google directly. Same as if you'd never hired anyone.<br><br>
+        I'd only structure it this way because I'm confident the infrastructure fix solves the foundation problem. The reason I lead with the retainer is because that's how I work with most clients. But for someone testing a new channel — this aligns my risk with yours."
+      </div>
+      <div class="objection-why">Tier 2 framing anchors the math against the future uncertainty ("you've never tried this"), not against past trauma like 1B. Same mechanism, different language anchor.</div>
+    </div>
+
+    <div class="do-box good">
+      <div class="do-label good">Rev Share Guardrails (Non-Negotiable)</div>
+      <b>1.</b> CRM tracking required — installed during the $2,500 fix<br>
+      <b>2.</b> Minimum $3,000/month ad spend — algorithm needs data<br>
+      <b>3.</b> 3-month minimum commitment to give the algorithm a fair window<br>
+      <b>4.</b> Attribution from CRM-verified closed deals only — no "I think it was from your ads"<br>
+      <b>5.</b> Standard $6K/mo rate kicks in at month 4 OR $50K cumulative closed revenue, whichever comes first<br><br>
+      The standard-rate trigger prevents rev share from becoming permanent. Frame as "pressure-relief while the system proves itself, then normal terms once it has."
+    </div>
+  </div>
+</div>
+
+<div class="stage" id="decide">
+  <div class="stage-header" onclick="toggleStage(this)">
+    <div class="stage-dot" style="background:#1a1a1a;border:2px solid #b8860b;color:#b8860b">D</div>
+    <div class="stage-info">
+      <div class="stage-title">Decide — 1-10 Temp Check + Close</div>
+      <div class="stage-sub">16:00–19:00 · Temp check before price. SHUT UP after the drop.</div>
+    </div>
+    <div class="stage-toggle">›</div>
+  </div>
+  <div class="stage-body">
+    <div class="purpose"><b>One job:</b> Collect payment. Not a verbal yes — actual payment. The 1-10 temp check filters lingering resistance before pricing. No wraparound questions.</div>
+
+    <div class="script">
+      <span class="script-tag">Step 1: Temperature Check — Non-Negotiable</span>
+      "Just curious — in terms of everything we've talked about, the process specifically… how do you feel? On a scale of 1 to 10."
+    </div>
+
+    <div class="decision-tree">
+      <h3>Read their response</h3>
+      <div class="dt-branch"><div class="dt-if">9-10</div><div class="dt-then">Certain answer + certain tone → <b>Move to investment.</b></div></div>
+      <div class="dt-branch"><div class="dt-if">7-8</div><div class="dt-then">"What's keeping you from being a 9 or 10?" → Handle → Re-temp → Proceed.</div></div>
+      <div class="dt-branch"><div class="dt-if">≤6</div><div class="dt-then">Go back to Extract. Do NOT present price to someone at a 6.</div></div>
+    </div>
+
+    <div class="script">
+      <span class="script-tag">Step 2: Investment Drop — Tie to THEIR Outcome</span>
+      "The investment to get you to [their desired state from Gauge] is just $[amount]."
+    </div>
+
+    <div class="do-box bad">
+      <div class="do-label bad" style="font-size:16px;text-align:center">SHUT UP. First person to speak loses.</div>
+      Do not justify. Do not explain. Do not add qualifiers. Do not fill the silence. If you've built all 7 beliefs, the silence ends with a yes.
+    </div>
+
+    <div class="do-box good">
+      <div class="do-label good">The Word "Just" Does the Heavy Lifting</div>
+      "The investment to get you to 7 clients at $15K each — $105K in revenue — is <b>just</b> $11,000." Minimizes the number relative to the outcome.
+    </div>
+
+    <div class="do-box good">
+      <div class="do-label good">Upfront-Pay Anchor</div>
+      "Cleanest way is the full investment today — that's how most clients prefer to start. We also have a deposit option if you'd rather. Which works?"
+    </div>
+
+    <div class="script">
+      <span class="script-tag">Step 3: Collect Payment</span>
+      "What card are we putting this on?"<br><br>
+      Walk them through PandaDoc live on Zoom. Stripe embedded. One click.<br><br>
+      "Once we take care of this — within 5 business days, infrastructure is built. Week two, ads go live. I'll send you a kickoff invite before we hang up."
+    </div>
+
+    <div class="script">
+      <span class="script-tag">Reinforce the Decision (Tier 2 Aspirational)</span>
+      "Most roofers in your spot think about adding a paid channel for years and never do. The ones who hit your goal of [their desired state] are the ones who actually pulled the trigger. You're choosing the path the top operators take. Good move."
+    </div>
+
+    <div class="do-box bad">
+      <div class="do-label bad">Never end without payment or a booked follow-up</div>
+      "I'll call you when I'm ready" = dead. Minimum fallback: "Monday at 10 or Tuesday at 2?" Not "whenever you're ready."
+    </div>
+  </div>
+</div>
+
+<div class="checklist">
+  <h2>7 Beliefs — Where Each Gets Built in IGNITED-2</h2>
+  <div class="check-grid">
+    <div class="check-card">
+      <div class="c-title">7 Beliefs</div>
+      <div class="c-body">
+        1. Pain — gap between current and desired (structural, not financial)<br>
+        2. Doubt — they can't fix this themselves<br>
+        3. Cost — inaction is expensive (opportunity cost)<br>
+        4. Desire — vivid emotional future + monetary number<br>
+        5. Money — ROI makes saying no feel stupid<br>
+        6. Support — spouse/partner on board<br>
+        7. Trust — you, company, method
+      </div>
+    </div>
+    <div class="check-card">
+      <div class="c-title">IGNITED-2 Stage Map</div>
+      <div class="c-body">
+        <span style="color:#b8860b;font-weight:700">I</span> Initiate → Frame + Early Qualifier<br>
+        <span style="color:#1d72b8;font-weight:700">G</span> Gauge → Pain, Emotional Desire, Money, Support<br>
+        <span style="color:#e65100;font-weight:700">N</span> Nurture → Pain (full), Doubt, Cost<br>
+        <span style="color:#2e7d32;font-weight:700">I</span> Illustrate → Desire (ROI), Trust in Method<br>
+        <span style="color:#6a1b9a;font-weight:700">T</span> Turn → Trust (You, Company, Method)<br>
+        <span style="color:#c62828;font-weight:700">E</span> Extract → Rebuild missing belief + Rev share pivot<br>
+        <span style="color:#b8860b;font-weight:700">D</span> Decide → 1-10 temp check → close
+      </div>
+    </div>
+    <div class="check-card">
+      <div class="c-title">Offer Hierarchy — Tier 2</div>
+      <div class="c-body">
+        <b style="color:#888">Baseline (always):</b> $2,500 Fix<br>
+        → Foundation, not a sales decision<br>
+        → Waived if retainer or rev share<br><br>
+        <b style="color:#b8860b">Lead pitch (Turn):</b> $6K/mo retainer<br>
+        → The standard ask. Pitch with conviction.<br><br>
+        <b style="color:#6a1b9a">Pivot (Extract):</b> Rev share<br>
+        → 10% of CRM-closed jobs<br>
+        → For cost-aversion or never-tried resistance<br>
+        → Reverts to $6K/mo at month 4 OR $50K rev<br><br>
+        <b style="color:#c62828">Fallback (State D):</b> 30-day callback
+      </div>
+    </div>
+    <div class="check-card">
+      <div class="c-title">Call Flow Timing</div>
+      <div class="c-body">
+        <span style="color:#b8860b;font-weight:700">I</span> Initiate + Qualifier — 1:15<br>
+        <span style="color:#1d72b8;font-weight:700">G</span> Gauge — 3:45<br>
+        <span style="color:#e65100;font-weight:700">N</span> Nurture — 4:00<br>
+        <span style="color:#2e7d32;font-weight:700">I</span> Illustrate — 3:00<br>
+        <span style="color:#6a1b9a;font-weight:700">T</span> Turn — 4:00<br>
+        <span style="color:#c62828;font-weight:700">E</span> Extract — as needed<br>
+        <span style="color:#b8860b;font-weight:700">D</span> Decide — 3:00<br>
+        <b>Total: 19–22 min. Past 25 = lost frame.</b>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="killer-rules">
+  <h2>10 Rules That Kill Tier 2 Deals</h2>
+  <div class="rule"><div class="rule-num">1</div><div class="rule-text"><b>Run the early qualifier before any rapport.</b> "Do you want to start today" + "How much are you willing to invest." No softeners, no outs, no explanation.</div></div>
+  <div class="rule"><div class="rule-num">2</div><div class="rule-text"><b>Push for the emotional Desired State.</b> "What does hitting that change for you personally?" Bank the personal answer verbatim — it's your lever at every later stage.</div></div>
+  <div class="rule"><div class="rule-num">3</div><div class="rule-text"><b>Never attack referrals.</b> Frame ads as ADDITION not REPLACEMENT. They built the business on what works — extend it, don't dismiss it.</div></div>
+  <div class="rule"><div class="rule-num">4</div><div class="rule-text"><b>Use "why does that matter to you?" instead of "does that make sense?"</b> They verbalize understanding at every step. They sell themselves.</div></div>
+  <div class="rule"><div class="rule-num">5</div><div class="rule-text"><b>Fix is baseline. Retainer is the ask.</b> Pitch the $6K retainer with conviction. Do NOT pre-hedge with rev share.</div></div>
+  <div class="rule"><div class="rule-num">6</div><div class="rule-text"><b>Make them say the math back.</b> Trust they build on themselves doesn't unravel under pressure.</div></div>
+  <div class="rule"><div class="rule-num">7</div><div class="rule-text"><b>Reference the emotional Desired State at every objection.</b> "Earlier you said [their personal answer] — has that changed?" Forces them to either move forward or admit the goal isn't real.</div></div>
+  <div class="rule"><div class="rule-num">8</div><div class="rule-text"><b>1-10 temp check is the only qualifier before price drop.</b> No wraparound, no "walk me through it." Cole-clean.</div></div>
+  <div class="rule"><div class="rule-num">9</div><div class="rule-text"><b>State D no-close is acceptable.</b> Book the 30-day callback. Plant the seed.</div></div>
+  <div class="rule"><div class="rule-num">10</div><div class="rule-text"><b>Hesitation is death. Move forward or end it.</b></div></div>
+</div>
+
+<div style="background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:20px;margin-top:20px;box-shadow:0 1px 3px rgba(0,0,0,0.06)">
+  <h2 style="font-size:16px;font-weight:800;color:#1a1a1a;margin-bottom:14px">Numbers Cheat Sheet</h2>
+  <div style="font-size:13px;color:#555;line-height:2">
+    <b>78.2%</b> — Roofers who lose money on Google Ads (broken tracking)<br>
+    <b>$228</b> — Industry avg cost per lead (blind spend)<br>
+    <b>3.7% → 7%</b> — Conversion rate gain with proper infrastructure<br>
+    <b>25% → 30%</b> — Close rate gain from tracked + routed leads<br>
+    <b>$10.70</b> — Average CPC for roofing keywords<br>
+    <b>$2,500</b> — Infrastructure fix (waived on retainer or rev share)<br>
+    <b>5 days</b> — Infrastructure delivery timeline<br>
+    <b>14 days</b> — Time to first booking after fix<br>
+    <b>$6,000/mo</b> — Standard retainer rate<br>
+    <b>10%</b> — Rev share rate on CRM-closed jobs<br>
+    <b>Month 4 / $50K</b> — Rev share converts to standard rate
+  </div>
+</div>
+
+<div style="text-align:center;padding:30px 0 10px;color:#999;font-size:11px">
+  IGNITED-2 — Tier 2 Variant | Reboot Media<br>
+  For prospects who have never run Google Ads<br>
+  Sources: K Reid + Cole Gordon 7 Beliefs + Hormozi Value Equation + Chris Voss
+</div>
+
+</div>
+
+<script>
+function toggleStage(header){
+  const body=header.nextElementSibling;
+  const toggle=header.querySelector('.stage-toggle');
+  body.classList.toggle('open');
+  toggle.classList.toggle('open');
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const first=document.querySelector('.stage .stage-header');
+  if(first) toggleStage(first);
+});
+</script>
+</body>
+</html>
