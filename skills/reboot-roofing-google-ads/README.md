@@ -128,7 +128,7 @@ These will be enforced automatically; the skill will push back if Reid tries to 
 - SEO (use `searchfit-seo:*` skills)
 - Brand voice / messaging (use `brand-voice:*` skills)
 - Sales call grading (use Reid's existing IGNITED framework playbook)
-- Cold outreach scripts (separate Carol VA materials)
+- Cold outreach scripts
 
 Stay narrow. Roofing Google Ads only. Depth beats breadth.
 
