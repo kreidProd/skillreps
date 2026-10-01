@@ -101,21 +101,55 @@ def fetch_sil():
 
 
 
+UNPLACED_Q = """query($c:String){issues(first:100,after:$c,filter:{team:{key:{eq:"SIL"}},
+  state:{type:{eq:"completed"}},projectMilestone:{null:true}}){pageInfo{hasNextPage endCursor}
+  nodes{identifier title completedAt project{id name} parent{projectMilestone{id}}
+        attachments{nodes{url metadata}}}}}"""
+
+
+def fetch_unplaced():
+    """Completed SIL issues with no milestone, whole team."""
+    issues, cursor = [], None
+    while True:
+        page = gql(UNPLACED_Q, {"c": cursor})["issues"]
+        issues += page["nodes"]
+        if not page["pageInfo"]["hasNextPage"]:
+            return issues
+        cursor = page["pageInfo"]["endCursor"]
+
+
+def pick_unplaced(issues, cal, project):
+    """Moves for milestone-less Done issues outside `project`; drops tasks and pre-calendar dates."""
+    out = []
+    for i in issues:
+        proj = i.get("project") or {}
+        if is_task(i) or proj.get("id") == project:
+            continue
+        src, when = done_date(i)
+        sprint = sprint_for(ct_day(when), cal)
+        if sprint:
+            out.append({"id": i["identifier"], "title": i["title"], "from_project": proj.get("name", "(no project)"),
+                        "src": src, **target(sprint)})
+    return out
+
 
 def pr_state(issue):
     """none | merged (all PRs merged) | partial (merged + live PR) | abandoned (merged + rest closed)
     | stale (no merged, all closed-unmerged)."""
     prs = [((a.get("metadata") or {}).get("mergedAt"), (a.get("metadata") or {}).get("status"))
            for a in issue["attachments"]["nodes"] if "github.com" in a["url"] and "/pull/" in a["url"]]
-    merged = sum(1 for m, _ in prs if m)
-    if not prs or (not merged and any(st != "closed" for _, st in prs)):
+    return pr_class(prs)
+
+
+def pr_class(prs):
+    """Classify (mergedAt, status) tuples; see pr_state."""
+    if not prs:
         return "none"
-    if merged == len(prs):
-        return "merged"
+    merged = sum(1 for m, _ in prs if m)
     live = any(st != "closed" for m, st in prs if not m)
-    if merged:
-        return "partial" if live else "abandoned"
-    return "stale"
+    if not merged:
+        return "none" if live else "stale"
+    return "merged" if merged == len(prs) else ("partial" if live else "abandoned")
 
 
 def last_merge(issue):
@@ -223,12 +257,22 @@ def classify(issue, cal, cur, nxt, dest, due):
     if is_task(issue) and not ms:
         return None, "task (follows its story)"
     if t == "completed":
-        src, when = done_date(issue)
-        new = sprint_for(ct_day(when), cal)
-        if new is None:
-            return None, "done outside sprint window"
-        return (None, None) if ms and new["id"] == ms["id"] else (
-            {"kind": "done", "from": ms and ms["name"], "src": src, **target(new)}, None)
+        return classify_done(issue, cal, ms)
+    return classify_open(t, ms, cur, nxt, dest, due)
+
+
+def classify_done(issue, cal, ms):
+    """Completed issue: move to the sprint of its done date unless already there."""
+    src, when = done_date(issue)
+    new = sprint_for(ct_day(when), cal)
+    if new is None:
+        return None, "done outside sprint window"
+    return (None, None) if ms and new["id"] == ms["id"] else (
+        {"kind": "done", "from": ms and ms["name"], "src": src, **target(new)}, None)
+
+
+def classify_open(t, ms, cur, nxt, dest, due):
+    """Non-completed issue: roll past-sprint open work forward per `dest`."""
     if t not in OPEN:
         return None, t
     if not ms:
@@ -257,14 +301,9 @@ def sil_closes(sil, cal, cur, story_ids):
     return closes, tasks, buckets
 
 
-def build_plan(project, dest, today):
-    cal, due = fetch_calendar()
-    cur = sprint_for(today, cal) or cal[-1]
-    project = project or cur["project"]
-    pname = next((s["project_name"] for s in cal if s["project"] == project), project)
-    nxt = next((s for s in cal if s["targetDate"] > cur["targetDate"]), None)
+def plan_moves(issues, cal, cur, nxt, dest, due):
+    """(moves, skipped counter, stories to close) over the project's issues."""
     moves, skipped, stories = [], collections.Counter(), []
-    issues = fetch(project)
     for i in issues:
         story = story_close(i, cal, cur)
         if story:
@@ -275,7 +314,26 @@ def build_plan(project, dest, today):
             moves.append({"id": i["identifier"], "title": i["title"], **move})
         elif why:
             skipped[why] += 1
+    return moves, skipped, stories
+
+
+def project_name(cal, project):
+    return next((s["project_name"] for s in cal if s["project"] == project), project)
+
+
+def next_sprint(cal, cur):
+    return next((s for s in cal if s["targetDate"] > cur["targetDate"]), None)
+
+
+def build_plan(project, dest, today):
+    cal, due = fetch_calendar()
+    cur = sprint_for(today, cal) or cal[-1]
+    project = project or cur["project"]
+    pname, nxt = project_name(cal, project), next_sprint(cal, cur)
+    issues = fetch(project)
+    moves, skipped, stories = plan_moves(issues, cal, cur, nxt, dest, due)
     progress = [story_progress(i) for i in issues if in_progress_story(i, cur)]
+    unplaced = pick_unplaced(fetch_unplaced(), cal, project)
     sil, done_state = fetch_sil()
     closes, tasks, buckets = sil_closes(sil, cal, cur, {m["id"] for m in stories})
     return {"project": project, "project_name": pname, "today": today,
@@ -285,22 +343,41 @@ def build_plan(project, dest, today):
             "stale_closed_prs": buckets["stale_closed_prs"], "done_state_id": done_state,
             "no_milestone": no_milestone(sil), "current": cur["label"], "current_date": cur["targetDate"],
             "next": nxt and nxt["label"], "open_dest": dest, "total": len(issues),
-            "moves": moves, "skipped": dict(skipped)}
+            "moves": moves, "done_unplaced": unplaced, "skipped": dict(skipped)}
 
 
 def summary(plan):
     c = collections.Counter
-    done = [m for m in plan["moves"] if m["kind"] == "done"]
-    opn = [m for m in plan["moves"] if m["kind"] == "open"]
     return {"project": plan["project_name"], "issues": plan["total"], "current": plan["current"],
             "current_date": plan["current_date"], "next": plan["next"],
-            "open_dest": plan["open_dest"], "done_moves": len(done),
+            "open_dest": plan["open_dest"], **summary_moves(plan),
+            "left_alone": plan["skipped"], **summary_closes(plan),
+            "story_progress": plan["story_progress"],
+            "stale_closed_prs": plan["stale_closed_prs"],
+            "no_milestone": plan["no_milestone"],
+            "done_unplaced": {"count": len(plan["done_unplaced"]),
+                              "to": dict(c(m["to"] for m in plan["done_unplaced"])),
+                              "by_project": dict(c(m["from_project"] for m in plan["done_unplaced"])),
+                              "ids": [m["id"] for m in plan["done_unplaced"]]}}
+
+
+def summary_moves(plan):
+    """done_*/open_* counters over plan moves."""
+    c = collections.Counter
+    done = [m for m in plan["moves"] if m["kind"] == "done"]
+    opn = [m for m in plan["moves"] if m["kind"] == "open"]
+    return {"done_moves": len(done),
             "done_by_source": dict(c(m["src"] for m in done)),
             "done_from": dict(c(brief(m["from"]) for m in done)),
             "done_to": dict(c(m["to"] for m in done)),
             "open_moves": len(opn), "open_by_state": dict(c(m["state"] for m in opn)),
-            "open_to": dict(c(m["to"] for m in opn)), "left_alone": plan["skipped"],
-            "close_merged": {"count": len(plan["closes"]),
+            "open_to": dict(c(m["to"] for m in opn))}
+
+
+def summary_closes(plan):
+    """close_merged / tasks_closed / stories_closed sections."""
+    c = collections.Counter
+    return {"close_merged": {"count": len(plan["closes"]),
                              "to": dict(c(m["to"] for m in plan["closes"])),
                              "ids": [m["id"] for m in plan["closes"]],
                              "fallback_current": [m["id"] for m in plan["closes"] if m["fallback"]],
@@ -308,10 +385,7 @@ def summary(plan):
                              "merged_with_abandoned": plan["merged_with_abandoned"]},
             "tasks_closed": {"count": len(plan["tasks_closed"]), "ids": [m["id"] for m in plan["tasks_closed"]]},
             "stories_closed": {"count": len(plan["stories_closed"]),
-                               "items": [{"id": m["id"], "to": m["to"]} for m in plan["stories_closed"]]},
-            "story_progress": plan["story_progress"],
-            "stale_closed_prs": plan["stale_closed_prs"],
-            "no_milestone": plan["no_milestone"]}
+                               "items": [{"id": m["id"], "to": m["to"]} for m in plan["stories_closed"]]},}
 
 
 def cmd_plan(a):
@@ -331,7 +405,7 @@ def cmd_apply(a):
     done = {"stateId": plan["done_state_id"]}
     closes = [(m, inp(m, done)) for m in plan.get("closes", []) + plan.get("stories_closed", [])]
     closes += [(m, done) for m in plan.get("tasks_closed", [])]  # tasks: state only, milestone stays null
-    moves = [(m, inp(m, {})) for m in plan["moves"]]
+    moves = [(m, inp(m, {})) for m in plan["moves"] + plan.get("done_unplaced", [])]
     with open(os.path.join(STATE, "apply.log"), "w") as log:
         for m, body in closes + moves:
             try:
@@ -350,7 +424,8 @@ def cmd_apply(a):
 def cmd_verify(a):
     prior = json.load(open(os.path.join(STATE, "plan.json")))
     plan = build_plan(a.project or prior["project"], prior["open_dest"], prior["today"])
-    pending = [m["id"] for m in plan["closes"] + plan["tasks_closed"] + plan["stories_closed"] + plan["moves"]]
+    pending = [m["id"] for m in plan["closes"] + plan["tasks_closed"] + plan["stories_closed"]
+               + plan["moves"] + plan["done_unplaced"]]
     print(json.dumps({"pending": len(pending), "ids": pending[:20]}))
     sys.exit(1 if pending else 0)
 
@@ -382,6 +457,19 @@ def selftest_stories():
         "id": "S", "title": "s", "done": 1, "total": 2}
 
 
+def selftest_unplaced():
+    """Pure cases for pick_unplaced: no-project maps to its sprint; task, current-project, pre-calendar dropped."""
+    s1 = {"project": "p", "id": "m1", "label": "S1", "targetDate": "2026-10-03"}
+    mk = lambda at, proj=None, par=None: {"identifier": "X", "title": "x", "completedAt": at, "project": proj,
+                                          "parent": par, "attachments": {"nodes": []}}
+    got = pick_unplaced([mk("2026-10-01T15:00:00Z")], [s1], "p")
+    assert len(got) == 1 and got[0]["to_id"] == "m1" and got[0]["from_project"] == "(no project)", got
+    assert pick_unplaced([mk("2026-10-01T15:00:00Z", par={"projectMilestone": {"id": "m1"}})], [s1], "p") == []
+    assert pick_unplaced([mk("2026-10-01T15:00:00Z", {"id": "p", "name": "P"})], [s1], "p") == []
+    assert len(pick_unplaced([mk("2026-10-01T15:00:00Z", {"id": "q", "name": "Q"})], [s1], "p")) == 1
+    assert pick_unplaced([mk("2000-01-01T00:00:00Z")], [s1], "p") == []
+
+
 def cmd_selftest(a):
     cal, _ = fetch_calendar()
     sun = sprint_for("2026-09-27", cal)  # Sunday between sprints -> next sprint
@@ -391,6 +479,7 @@ def cmd_selftest(a):
     assert sprint_for("2000-01-01", cal) is None and sprint_for("2100-01-01", cal) is None
     assert ct_day("2026-11-02T05:30:00Z") == "2026-11-01"  # CST (-6) after DST ends
     selftest_stories()
+    selftest_unplaced()
     print("selftest ok")
 
 

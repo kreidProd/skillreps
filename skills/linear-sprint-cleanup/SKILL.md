@@ -21,6 +21,8 @@ from `~/.claude.json` (`mcpServers.multi-linear.env.LINEAR_WORKSPACE_SILOH`) or 
 - `stories_closed`: an open story whose children are ALL completed/canceled (>=1 completed) is set
   Done and moved to the sprint of its latest child completion. 0-child stories are ignored.
 - `story_progress` (report only): `{id, title, done, total}` task counts for open stories in the current sprint.
+- `done_unplaced`: completed issues with no milestone, outside the current project (incl. no project),
+  non-task, are moved to the sprint containing their latest merged PR / completedAt; pre-calendar ones are left alone.
 - Open carry-forward moves stories only; tasks follow. `no_milestone` excludes tasks.
 - **Calendar:** dated milestones from ALL "Phase " projects form one calendar (Mon–Sat
   windows, targetDate = Saturday; undated ones like Carryover are excluded). A date resolves
@@ -67,7 +69,7 @@ or use `~/dev/skillreps/skills/linear-sprint-cleanup/scripts/sprint_cleanup.py`.
 2. **Confirm with Kendall.** This step is required: the moves write to Linear. Show a short table with Done
    moves (by source, from → to), close-merged moves (`close_merged`: count, → sprint, ids,
    fallback_current, partial_merged, merged_with_abandoned), `tasks_closed` (count, ids; milestone stays null),
-   `stories_closed` (ids → sprint), `story_progress` (done/total per story), stale_closed_prs, open moves (by state → target), the no-milestone counts
+   `stories_closed` (ids → sprint), `done_unplaced` (count, by project, → sprint), `story_progress` (done/total per story), stale_closed_prs, open moves (by state → target), the no-milestone counts
    (`no_milestone`: total, by project, no-cycle ids), and what's left alone. Include
    Jev's pick, and offer the other policies as options. Don't write anything without a clear yes.
    If Kendall picks a different policy, have the step 3 worker re-run `plan --open-dest <choice>` first.
