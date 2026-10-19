@@ -71,7 +71,7 @@ The loop the owners don't run — brand ingestion, the grill, visualize-before-l
 - `references/platform-conventions.md` — Web vs. iOS HIG vs. Android Material idioms
 - `references/motion.md` — motion rules (zero bounce, press feedback, loading that shows less), the 8-criterion motion rubric, and the before/after recording method. **Read before judging or building anything that moves.**
 - `references/handoff-spec.md` — mockup→Claude Code handoff template and faithfulness tactics
-- `references/onboarding-buy-in.md` — how question order, payoff before the account wall, commitment and permission timing build (or kill) buy-in in onboarding, sign-up and login; first-run audit checklist; Siloh worked example. **Read before designing or auditing any first-run, sign-up or login flow.**
+- `references/onboarding-buy-in.md` — how question order, payoff before the account wall, commitment and permission timing build (or kill) buy-in in onboarding, sign-up and login; the neuroscience and psychology of buy-in, the cut rules for short flows, the solo onboarding assessment (research loop: cold walk, funnel, competitor teardown, ask→payoff map), first-run audit checklist; Siloh worked example. **Read before designing or auditing any first-run, sign-up or login flow.**
 - `scripts/contrast_check.py` — deterministic WCAG math. **Run it; never eyeball ratios.**
 
 ---
