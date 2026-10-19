@@ -9,7 +9,8 @@ description: >-
   the words "design" or "UX." Triggers: "what colors should I use," "does this
   look right," "why does this feel off/cluttered," "make it premium/calm,"
   "audit my design/accessibility," judging color, type, spacing, hierarchy,
-  states, tokens; reviewing screenshots; design-to-code handoffs. Ingests brand
+  states, tokens; reviewing screenshots; design-to-code handoffs; "why do
+  people drop off in onboarding/sign-up/login." Ingests brand
   guidelines as locked constraints, grills to kill ambiguity, renders every
   proposal visually (Figma/inline/HTML) before locking, audits everything,
   keeps a running scorecard + persistent exceptions log. Owns the loop and
@@ -70,6 +71,7 @@ The loop the owners don't run — brand ingestion, the grill, visualize-before-l
 - `references/platform-conventions.md` — Web vs. iOS HIG vs. Android Material idioms
 - `references/motion.md` — motion rules (zero bounce, press feedback, loading that shows less), the 8-criterion motion rubric, and the before/after recording method. **Read before judging or building anything that moves.**
 - `references/handoff-spec.md` — mockup→Claude Code handoff template and faithfulness tactics
+- `references/onboarding-buy-in.md` — how question order, payoff before the account wall, commitment and permission timing build (or kill) buy-in in onboarding, sign-up and login; first-run audit checklist; Siloh worked example. **Read before designing or auditing any first-run, sign-up or login flow.**
 - `scripts/contrast_check.py` — deterministic WCAG math. **Run it; never eyeball ratios.**
 
 ---
@@ -155,7 +157,7 @@ Run after EVERY recommendation you make and on EVERY design artifact the user sh
 ### The layered audit order
 
 1. **Layer 1 — Run `better-interface`.** It routes the artifact through all six domain owners and returns ranked findings with locations and fixes. That is the craft audit; don't hand-roll one beside it. On a small delta, load just the affected owner instead of the full six. Contrast is the exception that stays here: run `scripts/contrast_check.py` for the numbers — prefer documented token values over pixel-sampled colors, since image compression shifts hues; sample only when no tokens exist and note the caveat.
-2. **Layer 2 — Judge what `better-interface` can't.** Its findings are craft-level; these are yours: brand/doc alignment (below), the four-lens read (does the focal point win the pre-attentive contest, and does the emotional target land?), dark patterns, platform-idiom conformance (`references/platform-conventions.md`), and the deliberate exceptions the log already accepted — never re-report one of those as new. Where code exists, also confirm it matches what the mockup showed and what the spec locked: tokens vs. hardcoded values, declared target sizes, async states present, light/dark variants defined.
+2. **Layer 2 — Judge what `better-interface` can't.** Its findings are craft-level; these are yours: brand/doc alignment (below), the four-lens read (does the focal point win the pre-attentive contest, and does the emotional target land?), dark patterns, platform-idiom conformance (`references/platform-conventions.md`), and the deliberate exceptions the log already accepted — never re-report one of those as new. For any first-run, sign-up or login flow, also walk it as a brand-new user and grade it against the checklist in `references/onboarding-buy-in.md` (question order, payoff before the account wall, promises kept, permission timing). Where code exists, also confirm it matches what the mockup showed and what the spec locked: tokens vs. hardcoded values, declared target sizes, async states present, light/dark variants defined.
 3. **Layer 3 — The next depth.** Whatever layers 1–2 exposed, plus automated tooling passes: Axe, Lighthouse (web), Xcode Accessibility Inspector (iOS), Android Accessibility Scanner.
 
 **Severity mapping.** `better-interface` returns `HIGH`/`MEDIUM`/`LOW` and a `Block`/`Approve` verdict; this skill grades in blockers and advisories. Map `HIGH` → **blocker**, `MEDIUM`/`LOW` → **advisory**, then apply this skill's own blocker list on top — anything it names a blocker (body-text contrast, color as sole signal, sub-minimum targets, missing async states, contradicting a locked doc) is a blocker regardless of what came back. This skill's grades and verdict are the ones that ship.
