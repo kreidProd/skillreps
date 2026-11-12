@@ -1,6 +1,6 @@
 {
   "name": "kreid-skills",
-  "version": "1.1.21",
+  "version": "1.1.22",
   "description": "Kendall Reid's personal agent skill library \u2014 marketing, engineering, security, data, and workflow skills for Claude Code.",
   "author": {
     "name": "Kendall Reid"
@@ -57,6 +57,7 @@
     "./skills/entity-memory-management",
     "./skills/error-triage-loop",
     "./skills/executing-plans",
+    "./skills/five-step-algorithm",
     "./skills/four-steps",
     "./skills/geospatial-analysis",
     "./skills/ghl-workflow-automation",
