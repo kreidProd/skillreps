@@ -10,6 +10,8 @@
 
 Every audit pass selects the applicable tests, runs them, and reports against these criteria. Re-run only what a change affects, plus anything the change could break.
 
+**Machine-checked on web.** Web repos run the design kit (`kit/`, see `references/design-kit.md`), which asserts many of these criteria automatically (see the mapping at the end of §6). A kit pass proves only those rules; still judge the rest. Entries in `design-allowlist.json` are deliberate exceptions on record.
+
 ---
 
 ## 1. Accessibility
@@ -139,3 +141,12 @@ BLOCKERS:           [list or "none"]
 DELIBERATE EXCEPTIONS ON RECORD: [list or "none"]
 ```
 Grade the floor, not the average.
+
+### Kit mapping (web)
+
+| Section | Kit rules |
+|---|---|
+| §1 Accessibility | `axe/*`, `focus-ring` |
+| §2 Layout & spacing | `spacing`, `box-depth`, `divider` |
+| §3 Interaction & usability | `skeleton`, `empty-state` |
+| §4 Typography | `type-scale`, `tabular-nums` |
