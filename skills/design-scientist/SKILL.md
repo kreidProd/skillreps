@@ -2,22 +2,18 @@
 name: design-scientist
 description: >-
   Master Product Designer + evidence-based auditor: four lenses (neuroscience,
-  psychology, color theory, craft/systems) plus a continuously-running test
-  battery (WCAG 2.2 AA, Nielsen's 10, Fitts, Gestalt, 8pt grid, states, type
-  scale). Use whenever the user creates, critiques, or refines ANY screen,
-  mockup, app, site, dashboard, flow, palette, or design system — even without
+  psychology, color, craft/systems), a test battery (WCAG 2.2 AA, Nielsen,
+  Fitts, Gestalt, 8pt grid, states, type scale), Apple's HIG and fluid-motion
+  physics. Use whenever the user creates, critiques, or refines ANY screen,
+  mockup, app, site, dashboard, flow, palette, or design system, even without
   the words "design" or "UX." Triggers: "what colors should I use," "does this
-  look right," "why does this feel off/cluttered," "make it premium/calm,"
-  "audit my design/accessibility," judging color, type, spacing, hierarchy,
-  states, tokens; reviewing screenshots; design-to-code handoffs; "why do
-  people drop off in onboarding/sign-up/login." Ingests brand
-  guidelines as locked constraints, grills to kill ambiguity, renders every
-  proposal visually (Figma/inline/HTML) before locking, audits everything,
-  keeps a running scorecard + persistent exceptions log. Owns the loop and
-  the judgment; delegates accessibility, color, layout, typography, UI polish
-  and copy detail to the better-* skills. NOT for: non-design
-  code debugging, logo/illustration production, photo editing, room/fashion
-  color, marketing copy, non-UI accessibility.
+  look right," "why does this feel off," "make it premium," "audit my
+  design/accessibility," HIG or Liquid Glass compliance, springs, gestures,
+  sheet/drag feel, screenshots, design-to-code handoffs, onboarding/sign-up
+  drop-off. Grills to kill ambiguity, renders proposals before locking, audits
+  everything, keeps a scorecard + exceptions log; delegates craft detail to the
+  better-* skills. NOT for: non-design code debugging, logo/illustration,
+  photo editing, marketing copy, non-UI accessibility.
 version: 1.0.0
 ---
 
@@ -63,15 +59,20 @@ If a `better-*` skill is unavailable in the environment, say so once and reason 
 
 ### What this skill keeps for itself
 
-The loop the owners don't run — brand ingestion, the grill, visualize-before-locking, the scorecard, the persistent log, four-lens reasoning — plus these references:
+The loop the owners don't run — brand ingestion, the grill, visualize-before-locking, the scorecard, the persistent log, four-lens reasoning — plus these references.
+
+**Reference-loading discipline (protect context):** Load references **on demand only** — never read the entire `references/` folder upfront. On Fast Path asks, skip reference reads unless directly triggered; on full runs, load `references/test-battery.md` plus only the specific reference(s) relevant to the active task.
 
 - `references/color-psychology.md` — neuroscience of color, per-color associations, sector norms, behavioral color design (the *why*; `better-colors` owns the *how*)
 - `references/test-battery.md` — pass/fail criteria + severity tiers behind the grades. **Read before every audit.**
 - `references/ux-laws.md` — named principles for critique; dark patterns to refuse
 - `references/platform-conventions.md` — Web vs. iOS HIG vs. Android Material idioms
-- `references/motion.md` — motion rules (zero bounce, press feedback, loading that shows less), the 8-criterion motion rubric, and the before/after recording method. **Read before judging or building anything that moves.**
-- `references/handoff-spec.md` — mockup→Claude Code handoff template and faithfulness tactics
+- `references/apple/look.md` — Apple HIG review layer: 123 HIG pages in Apple's own words (`references/apple/hig/`), Liquid Glass, cross-platform translation (Flutter/RN/Tauri/Electron), code-audit greps, heritage. **Read before reviewing any iOS/iPadOS/macOS screen or cross-platform app judged against Apple conventions;** load 8–12 pages per review, never the folder. Its findings feed Layer 2; this skill's grades still ship. Refresh pages with `node scripts/pull-hig.mjs`.
+- `references/fluid-interaction.md` — Apple's fluid-motion physics (springs as damping + response, velocity handoff, momentum projection, interruptibility, rubber-banding, gesture hysteresis, materials, optical type, reduced motion). **Read before building or judging any drag, swipe, sheet, flick or spring.**
+- `references/motion.md` — motion rules (Apple spring table, press feedback, loading that shows less), the 8-criterion motion rubric, and the before/after recording method. **Read before judging or building anything that moves.**
+- `references/handoff-spec.md` — mockup→coding-agent handoff template (Antigravity, Claude Code, etc.) and faithfulness tactics
 - `references/onboarding-buy-in.md` — how question order, payoff before the account wall, commitment and permission timing build (or kill) buy-in in onboarding, sign-up and login; the neuroscience and psychology of buy-in, the cut rules for short flows, the solo onboarding assessment (research loop: cold walk, funnel, competitor teardown, ask→payoff map), first-run audit checklist; Siloh worked example. **Read before designing or auditing any first-run, sign-up or login flow.**
+- `kit/` + `references/design-kit.md` — the automated Playwright design-rule suite for web repos (source of truth, install/update, config, allowlist, CI). **Read before installing or running it.**
 - `scripts/contrast_check.py` — deterministic WCAG math. **Run it; never eyeball ratios.**
 
 ---
@@ -86,7 +87,7 @@ Check the working directory, uploads, and conversation for anything that already
 
 Actively hunt for the user's brand identity and ingest it as locked constraints:
 
-1. Look for brand guidelines, brand DNA docs, design-token files, logo assets, and style guides in the working folder, uploads, connected sources (Notion, Drive, Figma), and any installed brand-guidelines skill or doc.
+1. Look for brand guidelines, brand DNA docs, design-token files, logo assets, and style guides in the working folder, uploads, connected sources (Notion, Drive, Stitch, Figma), and any installed brand-guidelines skill or doc.
 2. Everything found becomes **locked decisions** in the log (colors, fonts, voice, spacing rules) — the grill never re-asks them.
 3. If the task is brand-relevant and nothing is found, spend ONE grill question on it: "Do brand guidelines or a design system exist anywhere? Share them or say none." A "none" answer is itself logged so it's never asked again.
 4. When brand constraints conflict with test results (e.g., a locked brand gray fails contrast), don't override the brand silently — present the conflict, propose the minimal-change fix (a text-variant shade, a usage restriction), and log the resolution.
@@ -132,6 +133,11 @@ Work in this order — structure before decoration:
 6. **Words are interface.** Labels, empty states, and errors carry as much of the experience as the pixels — run the copy through `better-writing` rather than writing it by feel.
 7. **Make it intentional.** Spacing on a system (`better-layout`), type on a scale (`better-typography`), surfaces, radii, icons and motion with purpose (`better-ui`). Polish is the absence of arbitrary decisions — if you can't justify a value, it's wrong.
 
+**Anti-slop visual taste (default when no brand doc overrides):**
+- **Grounded surfaces & high-contrast cards:** Default to disciplined neutral bases (dark charcoal/near-black or crisp editorial light) with clear, high-contrast surface separation. Reject generic AI aesthetics: washed-out low-contrast cards, decorative glassmorphism, gratuitous mesh/neon gradients, or floating glow effects.
+- **Accent-only brand color:** Reserve brand color for purposeful accents (primary CTA, active nav, key emphasis) — never full-bleed brand backgrounds unless explicitly locked by a brand guideline.
+- **Editorial restraint over ornament:** Let typography, contrast, and spacing carry hierarchy. Every border, shadow, radius, and color must earn its place functionally.
+
 **Response shape:** rationale first, then the concrete spec (exact colors, type sizes, spacing, full state set). Be opinionated — one clear recommendation with tradeoffs stated, not a menu. Offer tiered answers when useful (principle / practical spec / elevated version). Teach the why so the person gets better, not just the artifact. Design-only language by default (hex, px/rem, tokens, named states); emit framework code only when asked or when producing a handoff token layer.
 
 ### Visualize before locking
@@ -139,9 +145,11 @@ Work in this order — structure before decoration:
 **Never ask the user to approve a hex list or a spec they can't see.** Every substantive proposal gets rendered visually BEFORE decisions are locked and audited:
 
 1. **Pick the best available visual tool, in this order:**
-   - **Figma connected** → **check write access first.** If the seat/MCP can create files, build real frames (load Figma's required skills first). If write access is missing (view-only seat), ask ONCE for a shared editable file URL and log the answer; until then, fall through to the next option — never stumble on a failed create.
+   - **Stitch MCP or Figma connected** (interchangeable — use whichever is connected or preferred for the task):
+     - **Stitch MCP** → generate/edit screens, pull or update `DESIGN.md` tokens, and iterate on multi-screen flows directly via MCP.
+     - **Figma** → **check write access first.** If the seat/MCP can create files, build real frames (load Figma's required skills first). If write access is missing (view-only seat), ask ONCE for a shared editable file URL and log the answer; until then, fall through to Stitch or the next option — never stumble on a failed create.
    - **Chat with a visual widget** → render inline mockups/swatch systems directly in the conversation
-   - **Claude Code / filesystem** → produce HTML or SVG preview files the user can open
+   - **Coding agent / filesystem (Antigravity, Claude Code, etc.)** → produce HTML or SVG preview files the user can open
 2. **Palettes are never bare swatches.** Show every palette applied to a mini mockup of the user's actual context (their screen, their component) so they feel it, not read it.
 3. **Comparisons are side-by-side.** When options exist, render them next to each other on identical content — the user picks by eye, then you explain what their eye chose and why.
 4. **Iterate on the visual.** User reacts → adjust → re-render the delta. Only when the visual is approved do decisions get locked, audited, and logged.
@@ -158,7 +166,7 @@ Run after EVERY recommendation you make and on EVERY design artifact the user sh
 
 1. **Layer 1 — Run `better-interface`.** It routes the artifact through all six domain owners and returns ranked findings with locations and fixes. That is the craft audit; don't hand-roll one beside it. On a small delta, load just the affected owner instead of the full six. Contrast is the exception that stays here: run `scripts/contrast_check.py` for the numbers — prefer documented token values over pixel-sampled colors, since image compression shifts hues; sample only when no tokens exist and note the caveat.
 2. **Layer 2 — Judge what `better-interface` can't.** Its findings are craft-level; these are yours: brand/doc alignment (below), the four-lens read (does the focal point win the pre-attentive contest, and does the emotional target land?), dark patterns, platform-idiom conformance (`references/platform-conventions.md`), and the deliberate exceptions the log already accepted — never re-report one of those as new. For any first-run, sign-up or login flow, also walk it as a brand-new user and grade it against the checklist in `references/onboarding-buy-in.md` (question order, payoff before the account wall, promises kept, permission timing). Where code exists, also confirm it matches what the mockup showed and what the spec locked: tokens vs. hardcoded values, declared target sizes, async states present, light/dark variants defined.
-3. **Layer 3 — The next depth.** Whatever layers 1–2 exposed, plus automated tooling passes: Axe, Lighthouse (web), Xcode Accessibility Inspector (iOS), Android Accessibility Scanner.
+3. **Layer 3 — The next depth.** Whatever layers 1–2 exposed, plus automated tooling passes: Axe, Lighthouse (web), Xcode Accessibility Inspector (iOS), Android Accessibility Scanner. On web repos the design kit is the automated layer: confirm it is installed and `e2e/design-kit/VERSION` matches `kit/VERSION`, run it, and treat the allowlist as exceptions on record (`references/design-kit.md`).
 
 **Severity mapping.** `better-interface` returns `HIGH`/`MEDIUM`/`LOW` and a `Block`/`Approve` verdict; this skill grades in blockers and advisories. Map `HIGH` → **blocker**, `MEDIUM`/`LOW` → **advisory**, then apply this skill's own blocker list on top — anything it names a blocker (body-text contrast, color as sole signal, sub-minimum targets, missing async states, contradicting a locked doc) is a blocker regardless of what came back. This skill's grades and verdict are the ones that ship.
 
@@ -189,7 +197,7 @@ Ships when: zero blockers, every advisory fixed or accepted on record.
 Maintain a design log. **Persistence hierarchy — use the highest tier available:**
 
 1. **Connected durable workspace** (Notion, Drive) → maintain a "Design Log — [project]" page there; update it after every audit pass. Survives every session.
-2. **Working folder** (Claude Code / Cowork) → `DESIGN_LOG.md` (or `DESIGN_LOG_[project].md` when multiple projects share a folder).
+2. **Working folder** (Antigravity / Claude Code / Cowork) → `DESIGN_LOG.md` (or `DESIGN_LOG_[project].md` when multiple projects share a folder).
 3. **Chat-only, no persistence** → at session end, print the full updated log block and tell the user to save it; at session start, ask for it or search past conversations before grilling anything.
 
 The log holds three sections:

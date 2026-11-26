@@ -11,6 +11,7 @@ Read this when designing for a specific platform or deciding how a pattern shoul
 - **Tech idioms (for handoff):** CSS variables for tokens, fl/grid for layout, `rem` for type, `prefers-color-scheme` and `prefers-reduced-motion` media queries.
 
 ## iOS (Apple Human Interface Guidelines)
+> Summary only. For any real Apple-platform review, cite the actual page via `apple/look.md` (routes into `apple/hig/`).
 - **Structure:** tab bar (≤5 items) for top-level sections at the bottom; navigation bar at top with large titles that collapse on scroll.
 - **Type:** San Francisco + Dynamic Type text styles; support user font scaling.
 - **Spacing/targets:** 44×44pt minimum; standard margins ~16pt.

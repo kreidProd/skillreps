@@ -4,7 +4,7 @@ Load when judging or building transitions, press feedback, loading states, or an
 
 ## Default rules (Kendall's locked taste)
 
-1. **Zero bounce.** Springs settle without overshoot (`duration ~0.3s, bounce 0`; CSS `cubic-bezier(0.2, 0, 0, 1)`). Overshoot only by explicit exception, logged.
+1. **Apple's spring table.** Springs are set by damping ratio + response (SwiftUI `.spring(response:dampingFraction:)`; Motion `bounce`/`duration`). Move/reposition `1.0 / 0.4`; drawer/sheet `0.8 / 0.3`; rotation `0.8 / 0.4`; everything else critically damped (`1.0`, response 0.3–0.4; CSS fallback `cubic-bezier(0.2, 0, 0, 1)`). Bounce (`~0.8`) also fits any flick/drag release that carried velocity; overshoot on something that merely appeared stays wrong. Physics, velocity handoff and projection: `fluid-interaction.md`.
 2. **Press feedback everywhere tappable.** Standalone cards/buttons scale to `0.96` (never below 0.95) on press, ~150ms, interruptible. Inside a bordered/grouped list, do **not** scale (it opens gaps) — highlight the row edge-to-edge and fade the dividers directly above and below it.
 3. **Exits softer and shorter than enters.** Enter ~250–300ms; exit ~150ms, small lift (−8…−12pt) + fade.
 4. **Spatial continuity.** Card → detail grows from the tapped card (iOS 18 `.navigationTransition(.zoom)` + `matchedTransitionSource`; web View Transitions / shared layout). Fall back to the platform default push, never a custom slide.

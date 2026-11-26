@@ -1,6 +1,6 @@
-# Mockup → Claude Code Handoff Spec
+# Mockup → Coding Agent Handoff Spec
 
-Read this whenever the goal is to turn a visual design/mockup into an implementation brief that a coding agent (Claude Code) or developer can build **so the result matches the mockup faithfully.** This is the core deliverable for the design→mockup→handoff workflow.
+Read this whenever the goal is to turn a visual design/mockup into an implementation brief that a coding agent (Antigravity, Claude Code, etc.) or developer can build **so the result matches the mockup faithfully.** This is the core deliverable for the design→mockup→handoff workflow.
 
 The failure mode to prevent: a beautiful mockup that gets implemented as a vague approximation because the spec left values to interpretation. **Eliminate ambiguity. Every visual decision becomes an explicit, named value.** The implementer should never have to guess.
 
