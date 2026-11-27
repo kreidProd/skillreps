@@ -1,0 +1,35 @@
+name: composio-sync
+on:
+  push:
+    branches: [main]
+    paths: ['skills/*/SKILL.md']
+  workflow_dispatch: # manual run resyncs every skill from disk
+permissions:
+  contents: write
+concurrency:
+  group: composio-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Push changed skills to Composio
+        env:
+          COMPOSIO_CONSUMER_KEY: ${{ secrets.COMPOSIO_CONSUMER_KEY }}
+          BEFORE: ${{ github.event_name == 'workflow_dispatch' && 'all' || github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: node .github/scripts/composio-sync.mjs "$BEFORE" "$AFTER"
+      - name: Commit new skill IDs
+        if: always()
+        run: |
+          git diff --quiet composio-skills.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898583+github-actions[bot]@users.noreply.github.com"
+          git commit -m "composio-skills.json: record new skill IDs [skip ci]" composio-skills.json
+          git push
