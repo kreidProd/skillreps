@@ -73,6 +73,7 @@ The loop the owners don't run — brand ingestion, the grill, visualize-before-l
 - `references/handoff-spec.md` — mockup→coding-agent handoff template (Antigravity, Claude Code, etc.) and faithfulness tactics
 - `references/onboarding-buy-in.md` — how question order, payoff before the account wall, commitment and permission timing build (or kill) buy-in in onboarding, sign-up and login; the neuroscience and psychology of buy-in, the cut rules for short flows, the solo onboarding assessment (research loop: cold walk, funnel, competitor teardown, ask→payoff map), first-run audit checklist; Siloh worked example. **Read before designing or auditing any first-run, sign-up or login flow.**
 - `kit/` + `references/design-kit.md` — the automated Playwright design-rule suite for web repos (source of truth, install/update, config, allowlist, CI). **Read before installing or running it.**
+- `references/reusables.md` — native-first audit checklist, approved free registry stack (`transitions.dev`, `@uiarc`, `@kobra/conversation`, `designs.here`, `@coss`, `rare-ui`), and Design Kit integration rules.
 - `scripts/contrast_check.py` — deterministic WCAG math. **Run it; never eyeball ratios.**
 
 ---
