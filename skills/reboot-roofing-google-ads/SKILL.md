@@ -1,7 +1,9 @@
 ---
 name: reboot-roofing-google-ads
-description: Google Ads and LSA delivery for roofing contractors — greenfield build, inherited-account rescue, ongoing optimization. Reboot Media playbook, POST-CLOSE only. Triggers on (BUILD) "just closed [client]", "set up [client]'s ads"; (RESCUE) "inherited account", "took over the account", "why aren't we getting leads", "conversions stopped", "phone isn't ringing", "impression share", "quality score", "lost to rank", "gclid", "offline conversion upload"; (OPTIMIZE) "audit the account", "tracking setup", "launch checklist", "bi-weekly check-in", "renewal report"; (PAGES) "build a landing page", "where should this campaign point", "repoint the ads". Also Reboot clients (ADC Roofing / American Dream Construction / Farhan, Casa Roofing, All Star Sheet Metal, MidCities Roofing) in ad-ops context, or PPC / LSA / PMax / conversion tracking / Enhanced Conversions / lead dispute + roofing. NOT for pre-close sales (use IGNITED), non-roofing verticals, Meta-only, brand voice, outreach grading.
+description: "Google Ads and LSA rescue and diagnosis for inherited or broken roofing accounts (no leads, tracking, conversions, quality score). New signed roofers go to roofer-ads-kickoff instead."
 ---
+
+> **11-24 update:** For a newly signed roofer, use `roofer-ads-kickoff` and the Notion playbook "Roofing — Paid Search & Maps Advertising". The build, IGNITED, PandaDoc, Zapier and ClickUp steps below are superseded. Use this skill only for the RESCUE track and diagnosis.
 
 # Reboot Roofing Google Ads — Post-Close Operational Skill
 
