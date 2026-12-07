@@ -49,16 +49,16 @@ function checkCampaign(campaign, state, preset) {
   if (campaign.biddingStrategy === 'MAXIMIZE_CLICKS') {
     findings.push({ rule: 'maximize_clicks_guard', severity: 'error', campaign: campaign.id, detail: 'MAXIMIZE_CLICKS disallowed' });
   }
-  const minNeg = preset.min_negative_keywords || 15;
+  const minNeg = preset.minNegativeKeywords || 15;
   if ((campaign.negativeKeywordsCount || 0) < minNeg) {
     findings.push({ rule: 'negative_keyword_check', severity: 'warn', campaign: campaign.id, detail: `Only ${campaign.negativeKeywordsCount || 0} negatives (< ${minNeg})` });
   }
   for (const ad of campaign.ads || []) {
     const text = [...(ad.headlines || []), ...(ad.descriptions || [])].join(' ');
-    if (state === 'TX' && preset.texas_25pct_guard && TX_WAIVER_RE.test(text)) {
+    if (state === 'TX' && preset.texas25pctGuard && TX_WAIVER_RE.test(text)) {
       findings.push({ rule: 'texas_25pct_guard', severity: 'error', campaign: campaign.id, ad: ad.id, detail: 'TX deductible waiver/rebate language' });
     }
-    if (preset.rsa_h1_pin_only && (ad.pins || []).some((p) => p !== 'H1')) {
+    if (preset.rsaH1PinOnly && (ad.pins || []).some((p) => p !== 'H1')) {
       findings.push({ rule: 'rsa_h1_pin_only', severity: 'error', campaign: campaign.id, ad: ad.id, detail: 'RSA pin outside H1' });
     }
   }
@@ -86,7 +86,7 @@ function main() {
   const report = runAudit(manifest, labels);
   if (opts.apply) {
     const reportPath = resolve(labels.outputs.audit_report);
-    const ledgerPath = resolve(labels.outputs.state_ledger);
+    const ledgerPath = resolve(labels.outputs.stateLedger);
     mkdirSync(dirname(reportPath), { recursive: true });
     writeFileSync(reportPath, JSON.stringify(report, null, 2));
     appendFileSync(ledgerPath, `${JSON.stringify({ ts: new Date().toISOString(), accountId: report.accountId, status: report.status, errors: report.errors })}\n`);

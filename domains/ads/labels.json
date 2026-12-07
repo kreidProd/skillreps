@@ -10,20 +10,20 @@
   "presets": {
     "roofing-search": {
       "bidding": "Maximize Conversions",
-      "texas_25pct_guard": true,
-      "rsa_h1_pin_only": true,
-      "min_negative_keywords": 15
+      "texas25pctGuard": true,
+      "rsaH1PinOnly": true,
+      "minNegativeKeywords": 15
     },
     "roofing-rescue": {
       "bidding": "Manual CPC",
-      "texas_25pct_guard": true,
-      "rsa_h1_pin_only": true,
-      "min_negative_keywords": 25
+      "texas25pctGuard": true,
+      "rsaH1PinOnly": true,
+      "minNegativeKeywords": 25
     }
   },
   "outputs": {
-    "audit_report": "audit-report.json",
-    "state_ledger": "state.jsonl",
-    "negative_list": "negatives.csv"
+    "auditReport": "audit-report.json",
+    "stateLedger": "state.jsonl",
+    "negativeList": "negatives.csv"
   }
 }

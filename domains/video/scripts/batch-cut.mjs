@@ -58,7 +58,7 @@ function planCuts(manifest, labels) {
   const presetName = manifest.preset || 'reel-9x16';
   const preset = labels.presets[presetName];
   if (!preset) throw new Error(`Unknown preset: ${presetName}`);
-  const outDir = manifest.outDir || labels.outputs.cut_dir;
+  const outDir = manifest.outDir || labels.outputs.cutDir;
   return (manifest.clips || []).map((clip) => {
     const outFile = join(outDir, `${clip.id}.mp4`);
     return {
@@ -75,7 +75,7 @@ function executePlan(jobs, opts, labels) {
   if (opts.plan || opts.dryRun) {
     return jobs.map((j) => ({ id: j.id, status: 'planned', output: j.output, cmd: `ffmpeg ${j.args.join(' ')}` }));
   }
-  const ledgerPath = resolve(labels.outputs.state_ledger);
+  const ledgerPath = resolve(labels.outputs.stateLedger);
   mkdirSync(dirname(ledgerPath), { recursive: true });
   return jobs.map((job) => {
     mkdirSync(dirname(resolve(job.output)), { recursive: true });

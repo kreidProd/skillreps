@@ -127,7 +127,7 @@ function runPlan(manifest, doneMap, labels) {
   });
   const skipped = results.filter((r) => r.state === 'SKIPPED').length;
   const pending = results.length - skipped;
-  const summary = formatTemplate(labels.outputs.plan_summary, {
+  const summary = formatTemplate(labels.outputs.planSummary, {
     pending,
     skipped,
     total: results.length
@@ -175,7 +175,7 @@ async function runApply(manifest, doneMap, labels, opts) {
   const done = results.filter((r) => r.state === 'DONE').length;
   const skipped = results.filter((r) => r.state === 'SKIPPED').length;
   const blocked = results.filter((r) => r.state === 'BLOCKED' || r.state === 'FAILED').length;
-  const summary = formatTemplate(labels.outputs.batch_summary, {
+  const summary = formatTemplate(labels.outputs.batchSummary, {
     done,
     total: results.length,
     skipped,

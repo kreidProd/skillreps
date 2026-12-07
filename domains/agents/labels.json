@@ -9,19 +9,19 @@
   },
   "presets": {
     "fast-worker": {
-      "max_files_per_unit": 3,
-      "require_verdict": true,
+      "maxFilesPerUnit": 3,
+      "requireVerdict": true,
       "sandbox": "read-write"
     },
     "overnight-batch": {
-      "max_concurrent": 3,
-      "require_spec": true,
-      "mutation_gate": true
+      "maxConcurrent": 3,
+      "requireSpec": true,
+      "mutationGate": true
     }
   },
   "outputs": {
     "spec": ".harness/SPEC.md",
-    "task_card": ".harness/TASK_CARD.md",
-    "state_ledger": "state.jsonl"
+    "taskCard": ".harness/TASK_CARD.md",
+    "stateLedger": "state.jsonl"
   }
 }

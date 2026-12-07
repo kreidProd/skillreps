@@ -4,7 +4,9 @@
   "title": "Skillreps Labels Schema",
   "description": "JSON Schema (draft-07) for root labels.json and domain labels.json.",
   "type": "object",
-  "required": ["version"],
+  "required": [
+    "version"
+  ],
   "properties": {
     "version": {
       "type": "integer",
@@ -20,7 +22,7 @@
         "$ref": "#/definitions/stateEntry"
       }
     },
-    "exit_codes": {
+    "exitCodes": {
       "type": "object",
       "additionalProperties": {
         "type": "string",
@@ -55,12 +57,23 @@
   "definitions": {
     "stateEntry": {
       "type": "object",
-      "required": ["code", "text"],
+      "required": [
+        "code",
+        "text"
+      ],
       "additionalProperties": false,
       "properties": {
         "code": {
           "type": "string",
-          "enum": ["QUEUED", "RUNNING", "CUT", "SKIPPED", "BLOCKED", "DONE", "FAILED"]
+          "enum": [
+            "QUEUED",
+            "RUNNING",
+            "CUT",
+            "SKIPPED",
+            "BLOCKED",
+            "DONE",
+            "FAILED"
+          ]
         },
         "text": {
           "type": "string",
@@ -70,7 +83,13 @@
     },
     "domainEntry": {
       "type": "object",
-      "required": ["router", "labels", "scripts", "preload", "triggers"],
+      "required": [
+        "router",
+        "labels",
+        "scripts",
+        "preload",
+        "triggers"
+      ],
       "additionalProperties": false,
       "properties": {
         "router": {
@@ -87,7 +106,10 @@
         },
         "preload": {
           "type": "string",
-          "enum": ["global", "project"]
+          "enum": [
+            "global",
+            "project"
+          ]
         },
         "triggers": {
           "type": "array",

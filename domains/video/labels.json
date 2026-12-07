@@ -34,7 +34,7 @@
     }
   },
   "outputs": {
-    "cut_dir": "out/cuts",
-    "state_ledger": "state.jsonl"
+    "cutDir": "out/cuts",
+    "stateLedger": "state.jsonl"
   }
 }

@@ -10,16 +10,16 @@
   "presets": {
     "eda": {
       "reproducible": true,
-      "export_summary": true
+      "exportSummary": true
     },
     "ml-eval": {
-      "split_seed": 42,
-      "track_metrics": true
+      "splitSeed": 42,
+      "trackMetrics": true
     }
   },
   "outputs": {
-    "analysis_report": "analysis.md",
+    "analysisReport": "analysis.md",
     "metrics": "metrics.json",
-    "state_ledger": "state.jsonl"
+    "stateLedger": "state.jsonl"
   }
 }

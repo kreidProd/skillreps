@@ -10,18 +10,18 @@
   "presets": {
     "cloudflare-worker": {
       "runtime": "workers",
-      "deploy_tool": "wrangler",
-      "security_scan": true
+      "deployTool": "wrangler",
+      "securityScan": true
     },
     "react-app": {
       "tdd": true,
-      "perf_check": true,
-      "complexity_max": 10
+      "perfCheck": true,
+      "complexityMax": 10
     }
   },
   "outputs": {
     "plan": "plan.md",
-    "review_report": "review.md",
-    "state_ledger": "state.jsonl"
+    "reviewReport": "review.md",
+    "stateLedger": "state.jsonl"
   }
 }
