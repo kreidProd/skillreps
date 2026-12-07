@@ -1,0 +1,33 @@
+{
+  "domain": "business",
+  "skills": [
+    "./domains/business"
+  ],
+  "workflows": [
+    "./domains/business/workflows/100m-leads/SKILL.md",
+    "./domains/business/workflows/100m-offers/SKILL.md",
+    "./domains/business/workflows/blue-ocean-strategy/SKILL.md",
+    "./domains/business/workflows/builder-operator-brand/SKILL.md",
+    "./domains/business/workflows/crossing-the-chasm/SKILL.md",
+    "./domains/business/workflows/four-steps/SKILL.md",
+    "./domains/business/workflows/ghl-workflow-automation/SKILL.md",
+    "./domains/business/workflows/influence/SKILL.md",
+    "./domains/business/workflows/lean-startup/SKILL.md",
+    "./domains/business/workflows/linear-sprint-cleanup/SKILL.md",
+    "./domains/business/workflows/made-to-stick/SKILL.md",
+    "./domains/business/workflows/meeting-sync/SKILL.md",
+    "./domains/business/workflows/mom-test/SKILL.md",
+    "./domains/business/workflows/monetizing-innovation/SKILL.md",
+    "./domains/business/workflows/money-models/SKILL.md",
+    "./domains/business/workflows/obviously-awesome/SKILL.md",
+    "./domains/business/workflows/reboot-automation-hub/SKILL.md",
+    "./domains/business/workflows/reboot-call-prep/SKILL.md",
+    "./domains/business/workflows/social-content-strategist/SKILL.md",
+    "./domains/business/workflows/spin-selling/SKILL.md",
+    "./domains/business/workflows/startup-diagnose/SKILL.md",
+    "./domains/business/workflows/startup-resources/SKILL.md",
+    "./domains/business/workflows/storybrand/SKILL.md",
+    "./domains/business/workflows/traction/SKILL.md"
+  ],
+  "scripts": []
+}

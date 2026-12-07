@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ $# -lt 2 ]; then
+  echo "Usage: bin/install-pack <pack-name> <target-repo-path>" >&2
+  exit 1
+fi
+
+PACK="$1"
+TARGET="$2"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+DEST="$TARGET/.agents/skills"
+
+mkdir -p "$DEST"
+SKILLS=$(python3 -c "import json,sys; d=json.load(open('$ROOT/packs.json')); print(' '.join(d.get('$PACK', [])))")
+if [ -z "$SKILLS" ]; then
+  echo "Unknown or empty pack: $PACK" >&2
+  exit 1
+fi
+
+for s in $SKILLS; do
+  rm -rf "$DEST/$s"
+  cp -R "$ROOT/skills/$s" "$DEST/$s"
+  echo "Installed $s -> $DEST/$s"
+done

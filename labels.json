@@ -1,0 +1,167 @@
+{
+  "version": "1.0.0",
+  "states": {
+    "HEALTHY": {
+      "label": "Healthy",
+      "tone": "emerald",
+      "summary": "All thresholds passing."
+    },
+    "MARINATING": {
+      "label": "Marinating",
+      "tone": "amber",
+      "summary": "Recently updated; waiting 14d for QS re-score."
+    },
+    "SICK": {
+      "label": "Sick",
+      "tone": "red",
+      "summary": "Needs immediate structural or negative fix."
+    },
+    "needsKendall": {
+      "label": "Needs Kendall",
+      "tone": "amber",
+      "summary": "Waiting for owner approval before execution."
+    },
+    "APPLIED": {
+      "label": "Applied",
+      "tone": "emerald",
+      "summary": "Approved and executed."
+    },
+    "DECLINED": {
+      "label": "Declined",
+      "tone": "red",
+      "summary": "Declined \u2014 no changes were made."
+    },
+    "STALE": {
+      "label": "Stale",
+      "tone": "slate",
+      "summary": "Expired before sign-off \u2014 no changes were made."
+    },
+    "QUEUED": {
+      "code": "QUEUED",
+      "text": "Waiting in batch"
+    },
+    "RUNNING": {
+      "code": "RUNNING",
+      "text": "Executing item"
+    },
+    "CUT": {
+      "code": "CUT",
+      "text": "Clip extracted"
+    },
+    "SKIPPED": {
+      "code": "SKIPPED",
+      "text": "Unchanged - skipped"
+    },
+    "BLOCKED": {
+      "code": "BLOCKED",
+      "text": "Needs review"
+    },
+    "DONE": {
+      "code": "DONE",
+      "text": "Completed"
+    },
+    "FAILED": {
+      "code": "FAILED",
+      "text": "Execution failed"
+    }
+  },
+  "codes": {
+    "qsBelow7": {
+      "label": "QS < 7",
+      "tone": "red"
+    },
+    "adStrengthLow": {
+      "label": "Ad Strength < GOOD",
+      "tone": "amber"
+    },
+    "ctrBelowFloor": {
+      "label": "CTR < 1%",
+      "tone": "red"
+    }
+  },
+  "sources": {
+    "storm": "Storm Watch Automation",
+    "photo": "Photo Sync Automation",
+    "rebuild": "Account Rebuild Pipeline",
+    "default": "Automated Ops Monitor"
+  },
+  "domains": {
+    "ads": {
+      "router": "domains/ads/SKILL.md",
+      "labels": "domains/ads/labels.json",
+      "scripts": "domains/ads/scripts",
+      "preload": "global",
+      "triggers": [
+        "google-ads",
+        "ppc",
+        "roofer-ads",
+        "seo-geo"
+      ]
+    },
+    "agents": {
+      "router": "domains/agents/SKILL.md",
+      "labels": "domains/agents/labels.json",
+      "scripts": "domains/agents/scripts",
+      "preload": "global",
+      "triggers": [
+        "subagent",
+        "memory",
+        "harness",
+        "prompt"
+      ]
+    },
+    "business": {
+      "router": "domains/business/SKILL.md",
+      "labels": "domains/business/labels.json",
+      "scripts": "domains/business/scripts",
+      "preload": "global",
+      "triggers": [
+        "offer",
+        "sales",
+        "startup",
+        "pricing"
+      ]
+    },
+    "data": {
+      "router": "domains/data/SKILL.md",
+      "labels": "domains/data/labels.json",
+      "scripts": "domains/data/scripts",
+      "preload": "project",
+      "triggers": [
+        "ml",
+        "dataset",
+        "geospatial",
+        "bioinformatics"
+      ]
+    },
+    "engineering": {
+      "router": "domains/engineering/SKILL.md",
+      "labels": "domains/engineering/labels.json",
+      "scripts": "domains/engineering/scripts",
+      "preload": "global",
+      "triggers": [
+        "cloudflare",
+        "react",
+        "debug",
+        "tdd"
+      ]
+    },
+    "video": {
+      "router": "domains/video/SKILL.md",
+      "labels": "domains/video/labels.json",
+      "scripts": "domains/video/scripts",
+      "preload": "project",
+      "triggers": [
+        "ffmpeg",
+        "clip",
+        "cut",
+        "video"
+      ]
+    }
+  },
+  "outputs": {
+    "batchSummary": "{{done}}/{{total}} done \u00b7 {{skipped}} skipped \u00b7 {{blocked}} blocked \u00b7 {{ms}}ms",
+    "planSummary": "{{pending}} pending \u00b7 {{skipped}} cached \u00b7 {{total}} total",
+    "itemLine": "[{{state}}] {{id}} \u2014 {{detail}}"
+  }
+}

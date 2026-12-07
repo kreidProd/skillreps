@@ -1,0 +1,40 @@
+{
+  "domain": "video",
+  "states": {
+    "queued": "Clip or composition queued",
+    "planned": "Cut plan or timeline verified",
+    "rendering": "ffmpeg or composition render running",
+    "rendered": "Output media written to disk",
+    "failed": "Render or validation error"
+  },
+  "presets": {
+    "reel-9x16": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "vcodec": "libx264",
+      "acodec": "aac",
+      "crf": 18
+    },
+    "landscape-16x9": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "vcodec": "libx264",
+      "acodec": "aac",
+      "crf": 18
+    },
+    "fast-proxy": {
+      "width": 960,
+      "height": 540,
+      "fps": 30,
+      "vcodec": "libx264",
+      "acodec": "aac",
+      "crf": 26
+    }
+  },
+  "outputs": {
+    "cutDir": "out/cuts",
+    "stateLedger": "state.jsonl"
+  }
+}

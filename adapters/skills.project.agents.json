@@ -1,0 +1,41 @@
+{
+  "domain": "agents",
+  "skills": [
+    "./domains/agents"
+  ],
+  "workflows": [
+    "./domains/agents/workflows/adversarial-resilience/SKILL.md",
+    "./domains/agents/workflows/agent-instinct-system/SKILL.md",
+    "./domains/agents/workflows/agent-security-scanning/SKILL.md",
+    "./domains/agents/workflows/agentic-mutation-testing/SKILL.md",
+    "./domains/agents/workflows/agents-sdk/SKILL.md",
+    "./domains/agents/workflows/ai-chat-studio/SKILL.md",
+    "./domains/agents/workflows/anthropic-tool-mastery/SKILL.md",
+    "./domains/agents/workflows/assistant-presets/SKILL.md",
+    "./domains/agents/workflows/cognitive-scaffolding/SKILL.md",
+    "./domains/agents/workflows/context-engineering/SKILL.md",
+    "./domains/agents/workflows/continuous-learning/SKILL.md",
+    "./domains/agents/workflows/entity-memory-management/SKILL.md",
+    "./domains/agents/workflows/error-triage-loop/SKILL.md",
+    "./domains/agents/workflows/knowledge-base-injection/SKILL.md",
+    "./domains/agents/workflows/knowledge-base-rag/SKILL.md",
+    "./domains/agents/workflows/long-horizon-workflows/SKILL.md",
+    "./domains/agents/workflows/mcp-server-creation/SKILL.md",
+    "./domains/agents/workflows/memory-persistence/SKILL.md",
+    "./domains/agents/workflows/multi-harness-portability/SKILL.md",
+    "./domains/agents/workflows/multi-model-routing/SKILL.md",
+    "./domains/agents/workflows/overnight-runner/SKILL.md",
+    "./domains/agents/workflows/parallel-agent-orchestration/SKILL.md",
+    "./domains/agents/workflows/proactive-intelligence/SKILL.md",
+    "./domains/agents/workflows/prompt-architecture/SKILL.md",
+    "./domains/agents/workflows/sandbox-hardening/SKILL.md",
+    "./domains/agents/workflows/sandbox-sdk/SKILL.md",
+    "./domains/agents/workflows/self-healing-agents/SKILL.md",
+    "./domains/agents/workflows/session-archaeology/SKILL.md",
+    "./domains/agents/workflows/subagent-driven-development/SKILL.md",
+    "./domains/agents/workflows/token-optimization/SKILL.md",
+    "./domains/agents/workflows/verification-loops/SKILL.md",
+    "./domains/agents/workflows/workflow-orchestration/SKILL.md"
+  ],
+  "scripts": []
+}

@@ -1,0 +1,660 @@
+{
+  "total_preload_chars": 643,
+  "preload_budget_cap": 4000,
+  "domains": [
+    {
+      "domain": "ads",
+      "router": "domains/ads/SKILL.md",
+      "preload": "global",
+      "description": "Route Google Ads, PPC audits, roofer ad kickoffs, keyword research, landing page audits, and batch hygiene checks.",
+      "description_length": 114,
+      "workflows": [
+        {
+          "name": "ad-copy-generation",
+          "path": "domains/ads/workflows/ad-copy-generation/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "audience-targeting",
+          "path": "domains/ads/workflows/audience-targeting/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "budget-optimization",
+          "path": "domains/ads/workflows/budget-optimization/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "competitor-analysis",
+          "path": "domains/ads/workflows/competitor-analysis/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "conversion-tracking",
+          "path": "domains/ads/workflows/conversion-tracking/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "google-ads-audit",
+          "path": "domains/ads/workflows/google-ads-audit/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "google-ads-health-check",
+          "path": "domains/ads/workflows/google-ads-health-check/SKILL.md",
+          "description": "Run a complete 'Is This Account Healthy or Sick?' Google Ads + GA4 + Clarity health check across every campaign, ad group, ad, keyword QS/CTR/LP score, and search term. Use when diagnosing 0-lead droughts, bounce cliffs, QS drops, or post-rebuild regressions."
+        },
+        {
+          "name": "keyword-research",
+          "path": "domains/ads/workflows/keyword-research/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "landing-page-audit",
+          "path": "domains/ads/workflows/landing-page-audit/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "pmax-optimization",
+          "path": "domains/ads/workflows/pmax-optimization/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "quality-score-optimization",
+          "path": "domains/ads/workflows/quality-score-optimization/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "reboot-roofing-google-ads",
+          "path": "domains/ads/workflows/reboot-roofing-google-ads/SKILL.md",
+          "description": "Google Ads and LSA rescue and diagnosis for inherited or broken roofing accounts (no leads, tracking, conversions, quality score). New signed roofers go to roofer-ads-kickoff instead."
+        },
+        {
+          "name": "remarketing-strategy",
+          "path": "domains/ads/workflows/remarketing-strategy/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "roofer-ads-kickoff",
+          "path": "domains/ads/workflows/roofer-ads-kickoff/SKILL.md",
+          "description": "Start the Google Ads setup for a newly signed roofer: confirm the signature and setup fee, then run the 4-phase playbook (Intake, Plan, Build, Launch) with K's gates. Use on 'roofer signed', 'start ads for X'."
+        },
+        {
+          "name": "roofer-seo-geo-kickoff",
+          "path": "domains/ads/workflows/roofer-seo-geo-kickoff/SKILL.md",
+          "description": "Start the SEO/GEO setup for a newly signed roofer: confirm the signature and setup fee, then run the 6-stage setup (access, keyword map, Business Profile, site, citations, run) with K's checks. Use on 'roofer signed', 'start SEO for X'."
+        },
+        {
+          "name": "roofer-site-demo",
+          "path": "domains/ads/workflows/roofer-site-demo/SKILL.md",
+          "description": "Spin up and deploy a branded 5-screen roofing contractor demo site from ~/dev/roofer-web given a roofer's Google Business Profile, reviews, and logo. Use when K sends a roofer GBP, reviews, and logo to build or deploy a prospect/client site."
+        },
+        {
+          "name": "roofing-ppc-ground-truth",
+          "path": "domains/ads/workflows/roofing-ppc-ground-truth/SKILL.md",
+          "description": "Verified facts, Texas legal limits, and debunked folklore for roofing and home-services Google Ads. Load before quoting any benchmark, writing insurance-claim ad copy, setting bidding or conversion goals, or auditing a roofing account."
+        },
+        {
+          "name": "shopping-ads",
+          "path": "domains/ads/workflows/shopping-ads/SKILL.md",
+          "description": ">-"
+        }
+      ],
+      "scripts": [
+        "domains/ads/scripts/batch-audit.mjs"
+      ]
+    },
+    {
+      "domain": "agents",
+      "router": "domains/agents/SKILL.md",
+      "preload": "global",
+      "description": "Route agent orchestration, MCP servers, memory/RAG, prompt architecture, sandbox hardening, and verification loops.",
+      "description_length": 115,
+      "workflows": [
+        {
+          "name": "adversarial-resilience",
+          "path": "domains/agents/workflows/adversarial-resilience/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "agent-instinct-system",
+          "path": "domains/agents/workflows/agent-instinct-system/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "agent-security-scanning",
+          "path": "domains/agents/workflows/agent-security-scanning/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "agentic-mutation-testing",
+          "path": "domains/agents/workflows/agentic-mutation-testing/SKILL.md",
+          "description": "Add agentic (LLM-written) mutation testing to a repo, run locally with Claude Code \u2014 an advisory `mutation` entry in `.claude/tests.json` that the auditor runs before every PR (survivors listed in the PR body, never blocking), plus a weekly local run on the week's hot-spot files that adds tests killing the survivors. Use when asked to add mutation testing, measure test strength, find test gaps on PRs, or harden hot spots."
+        },
+        {
+          "name": "agents-sdk",
+          "path": "domains/agents/workflows/agents-sdk/SKILL.md",
+          "description": "Build AI agents on Cloudflare Workers using the Agents SDK. Load when creating stateful agents, durable workflows, real-time WebSocket apps, scheduled tasks, MCP servers, chat applications, voice agents, or browser automation. Covers Agent class, state management, callable RPC, Workflows, durable execution, queues, retries, observability, and React hooks. Biases towards retrieval from Cloudflare docs over pre-trained knowledge."
+        },
+        {
+          "name": "ai-chat-studio",
+          "path": "domains/agents/workflows/ai-chat-studio/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "anthropic-tool-mastery",
+          "path": "domains/agents/workflows/anthropic-tool-mastery/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "assistant-presets",
+          "path": "domains/agents/workflows/assistant-presets/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "cognitive-scaffolding",
+          "path": "domains/agents/workflows/cognitive-scaffolding/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "context-engineering",
+          "path": "domains/agents/workflows/context-engineering/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "continuous-learning",
+          "path": "domains/agents/workflows/continuous-learning/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "entity-memory-management",
+          "path": "domains/agents/workflows/entity-memory-management/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "error-triage-loop",
+          "path": "domains/agents/workflows/error-triage-loop/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "knowledge-base-injection",
+          "path": "domains/agents/workflows/knowledge-base-injection/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "knowledge-base-rag",
+          "path": "domains/agents/workflows/knowledge-base-rag/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "long-horizon-workflows",
+          "path": "domains/agents/workflows/long-horizon-workflows/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "mcp-server-creation",
+          "path": "domains/agents/workflows/mcp-server-creation/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "memory-persistence",
+          "path": "domains/agents/workflows/memory-persistence/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "multi-harness-portability",
+          "path": "domains/agents/workflows/multi-harness-portability/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "multi-model-routing",
+          "path": "domains/agents/workflows/multi-model-routing/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "overnight-runner",
+          "path": "domains/agents/workflows/overnight-runner/SKILL.md",
+          "description": "Hand the task Kendall is working on to an unattended overnight run on his Mac (launchd + Agent SDK on Console API credits, ~/dev/overnight-runner). Use when he says \"overnight runner\", \"run this overnight\", \"finish this while I sleep\", \"queue this for tonight\". Answers the intake questions itself from the current session, asks him only what it can't infer, then writes and checks the job file."
+        },
+        {
+          "name": "parallel-agent-orchestration",
+          "path": "domains/agents/workflows/parallel-agent-orchestration/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "proactive-intelligence",
+          "path": "domains/agents/workflows/proactive-intelligence/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "prompt-architecture",
+          "path": "domains/agents/workflows/prompt-architecture/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "sandbox-hardening",
+          "path": "domains/agents/workflows/sandbox-hardening/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "sandbox-sdk",
+          "path": "domains/agents/workflows/sandbox-sdk/SKILL.md",
+          "description": "Build sandboxed applications for secure code execution. Load when building AI code execution, code interpreters, CI/CD systems, interactive dev environments, or executing untrusted code. Covers Sandbox SDK lifecycle, commands, files, code interpreter, and preview URLs. Biases towards retrieval from Cloudflare docs over pre-trained knowledge."
+        },
+        {
+          "name": "self-healing-agents",
+          "path": "domains/agents/workflows/self-healing-agents/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "session-archaeology",
+          "path": "domains/agents/workflows/session-archaeology/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "subagent-driven-development",
+          "path": "domains/agents/workflows/subagent-driven-development/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "token-optimization",
+          "path": "domains/agents/workflows/token-optimization/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "verification-loops",
+          "path": "domains/agents/workflows/verification-loops/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "workflow-orchestration",
+          "path": "domains/agents/workflows/workflow-orchestration/SKILL.md",
+          "description": ">-"
+        }
+      ],
+      "scripts": []
+    },
+    {
+      "domain": "business",
+      "router": "domains/business/SKILL.md",
+      "preload": "global",
+      "description": "Route offers, leads, positioning, sales discovery, startup strategy, GHL workflows, and Reboot ops routines.",
+      "description_length": 108,
+      "workflows": [
+        {
+          "name": "100m-leads",
+          "path": "domains/business/workflows/100m-leads/SKILL.md",
+          "description": "Builds lead generation systems using Alex Hormozi's Core Four framework (warm outreach, content, cold outreach, paid ads), lead magnets, and Rule of 100. Use when designing customer acquisition, scaling advertising, choosing marketing channels for revenue stage, building referral programs, or fixing low lead flow. Covers lead magnets, LTGP:CAC math, More Better New scaling, and Lead Getters (referrals, employees, agencies, affiliates)."
+        },
+        {
+          "name": "100m-offers",
+          "path": "domains/business/workflows/100m-offers/SKILL.md",
+          "description": "Designs irresistible Grand Slam Offers using Alex Hormozi's value equation, obstacle-solution mapping, value-cost trim/stack, and offer-naming patterns. Use when fixing low conversion rates, packaging products, pricing services, designing high-converting offers, or when prospects browse but don't buy. Covers value stacking, guarantees, scarcity, urgency, and pricing psychology for validated markets."
+        },
+        {
+          "name": "blue-ocean-strategy",
+          "path": "domains/business/workflows/blue-ocean-strategy/SKILL.md",
+          "description": "Frameworks from Kim & Mauborgne for creating uncontested market space and making competition irrelevant. Use when reframing competitive strategy, escaping commoditization, designing a new category, or applying Strategy Canvas, ERRC, Six Paths, Three Tiers of Noncustomers, Buyer Utility Map, or Strategic Sequence. Includes selection-bias caveats and inline decline notes for iconic cases that later collapsed."
+        },
+        {
+          "name": "builder-operator-brand",
+          "path": "domains/business/workflows/builder-operator-brand/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "crossing-the-chasm",
+          "path": "domains/business/workflows/crossing-the-chasm/SKILL.md",
+          "description": "Applies Geoffrey Moore's chasm-crossing strategy for B2B tech products moving from visionary early adopters to pragmatist mainstream. Use when a product has early traction but stalls before mainstream adoption, when planning a beachhead/niche strategy, when designing whole-product offerings, when positioning against established competitors, or when scaling from innovator usage to industry standard. Triggers include 'stuck between early adopters and mainstream', 'we need a beachhead', 'pragmatist customers won't buy', 'how do we go from 10 to 1000 customers'. NOT for PLG/freemium SaaS (Slack, Notion, Cursor), pure consumer apps, two-sided marketplaces, or AI-native products with bottoms-up viral adoption - their dynamics break the visionary-to-pragmatist sequence."
+        },
+        {
+          "name": "four-steps",
+          "path": "domains/business/workflows/four-steps/SKILL.md",
+          "description": "Applies Steve Blank's Customer Development methodology from The Four Steps to the Epiphany. Use when a startup is searching for customers and a business model before scaling. Covers Customer Discovery, Customer Validation, Customer Creation, and Company Building. Triggers include 'we built it but no one's buying', 'should we hire salespeople yet', 'how do we find our first customers', 'we're burning cash and sales aren't scaling', 'are we in a new or existing market', 'when do we scale'. NOT for companies that have already crossed the chasm into mainstream (use Crossing the Chasm instead), not for optimizing an existing sales funnel, not for product development methodology (this is its companion, not replacement)."
+        },
+        {
+          "name": "ghl-workflow-automation",
+          "path": "domains/business/workflows/ghl-workflow-automation/SKILL.md",
+          "description": "Configure GoHighLevel workflows via browser automation."
+        },
+        {
+          "name": "influence",
+          "path": "domains/business/workflows/influence/SKILL.md",
+          "description": "Cialdini's seven principles of compliance (the classic six \u2014 reciprocation, commitment-consistency, social proof, liking, authority, scarcity \u2014 plus Unity, added 2016) and Pre-Suasion. Use when crafting ethical persuasion (marketing, sales, negotiation), defending against manipulation, or designing systems that need cooperation. Includes replication-crisis caveats and known factual corrections (Bickman parking-meter numbers, Hofling modern replication, Drive Carefully condition disambiguation, Genovese myth)."
+        },
+        {
+          "name": "lean-startup",
+          "path": "domains/business/workflows/lean-startup/SKILL.md",
+          "description": "Applies Eric Ries's Lean Startup methodology for building products under extreme uncertainty. Use when iterating toward product/market fit, designing MVPs, deciding whether to pivot or persevere, setting up actionable metrics, or accelerating the Build-Measure-Learn loop. Triggers include 'how do we test this idea fast', 'what should our MVP look like', 'our metrics look good but we're not growing', 'should we pivot', 'we're building features no one uses', 'how do we measure validated learning', 'vanity metrics vs real metrics', 'how to do innovation accounting'. NOT for companies with proven product/market fit scaling a known playbook (use Crossing the Chasm), not for determining Market Type (use Four Steps), not for sales methodology (use SPIN Selling), not for pricing strategy (use Monetizing Innovation)."
+        },
+        {
+          "name": "linear-sprint-cleanup",
+          "path": "domains/business/workflows/linear-sprint-cleanup/SKILL.md",
+          "description": "Clean up Siloh Linear sprint milestones \u2014 slot Done issues into the sprint their GitHub PR merged in, move open issues out of past sprints, and close open issues whose PRs are all merged. Use when Kendall asks for \"linear cleanup\", \"move issues forward\", \"match PRs to sprints/milestones\", \"fix the sprint board\", \"close merged PRs \u2192 Done\", \"which issues have no sprint\", \"move issues to done by PR merge date\", or similar. Sprints are Phase N project milestones (all quarters), not Linear cycles."
+        },
+        {
+          "name": "made-to-stick",
+          "path": "domains/business/workflows/made-to-stick/SKILL.md",
+          "description": "Applies the SUCCESs Framework from Made to Stick by Chip Heath and Dan Heath. Use when crafting messages that need to be remembered, writing pitches, creating presentations, designing training materials, telling stories that drive action, or diagnosing why a message isn't landing. The six principles (Simple, Unexpected, Concrete, Credible, Emotional, Stories) diagnose and fix communication failures. Triggers include 'how do I make this memorable', 'my pitch isn't landing', 'people forget what we told them', 'how do I tell a better story', 'our training materials are boring', 'how do I present data compellingly', 'nobody remembers our message', 'how do I get people to care about this', 'my writing is too abstract'. NOT for channel selection (use Traction), not for brand messaging structure (use StoryBrand), not for positioning (use Obviously Awesome)."
+        },
+        {
+          "name": "meeting-sync",
+          "path": "domains/business/workflows/meeting-sync/SKILL.md",
+          "description": "Pull finished meetings from Granola or Fathom (Pocket later) and file them into Kendall's per-venture systems \u2014 Notion canon, People Ledger, Linear/ClickUp tasks, Review Queue, Slack receipts \u2014 via the Jev meeting pipeline. Use when Kendall says \"pull from Granola\", \"process my meetings\", \"sync Fathom\", \"file that call\", \"run the meeting pipeline\", or names a specific meeting to process. Also use to dry-run or explain what a meeting would route to."
+        },
+        {
+          "name": "mom-test",
+          "path": "domains/business/workflows/mom-test/SKILL.md",
+          "description": "Validates business ideas through customer conversations using Rob Fitzpatrick's Mom Test framework. Use when planning user interviews, getting product feedback, validating ideas, designing discovery questions, or extracting honest signal from biased customer responses. Covers good vs bad questions, deflecting compliments, anchoring fluff, pressing for commitment, and customer slicing."
+        },
+        {
+          "name": "monetizing-innovation",
+          "path": "domains/business/workflows/monetizing-innovation/SKILL.md",
+          "description": "Designs products around price using the 9 rules from Ramanujam and Tacke - WTP conversations, needs-based segmentation, Good/Better/Best configuration, monetization models, behavioral pricing, and price integrity. Use when designing new products, validating pricing for SaaS/B2B/B2C launches, choosing between subscription/usage/freemium models, fixing post-launch sales below plan, diagnosing failed launches as Feature Shock/Minivation/Hidden Gem/Undead, or when product teams say 'let's price it later'. Not for pure commodities or cost-plus regulated environments."
+        },
+        {
+          "name": "money-models",
+          "path": "domains/business/workflows/money-models/SKILL.md",
+          "description": "Designs a deliberate sequence of offers (attraction, upsell, downsell, continuity) so a new customer generates enough cash within ~30 days to fund acquiring the next one - Alex Hormozi's client-financed acquisition. Use when customers buy once and never again, when CAC eats all the profit, when you can't afford to advertise profitably, when the business grows but cash shrinks, when you sell one product at one price, when deciding what to sell first or next, or when structuring upsells, downsells, payment plans, trials, and continuity. Covers the 30-day payback rule, attraction/upsell/downsell/continuity offer types, and cash-flow sequencing for validated markets."
+        },
+        {
+          "name": "obviously-awesome",
+          "path": "domains/business/workflows/obviously-awesome/SKILL.md",
+          "description": "April Dunford's 10-step positioning methodology for B2B tech products. Use when customers don't understand the product, sales cycles are long because reps must \"explain it,\" prospects compare you to wrong competitors, or you face price pressure despite a good product. Covers competitive alternatives, unique attributes, value themes, target market characteristics, market category (Head to Head / Big Fish Small Pond / New Game), and trend layering."
+        },
+        {
+          "name": "reboot-automation-hub",
+          "path": "domains/business/workflows/reboot-automation-hub/SKILL.md",
+          "description": "Use for reboot-automation-hub repo edits/verification."
+        },
+        {
+          "name": "reboot-call-prep",
+          "path": "domains/business/workflows/reboot-call-prep/SKILL.md",
+          "description": "Reboot Media's official sales call prep workflow using the IGNITED framework (Initiate, Gauge, Nurture, Illustrate, Turn, Extract, Decide). Use this skill whenever the user asks to \"prep me for my call with [prospect]\", \"build a call prep\", \"diagnostic prep\", \"sales call prep\", \"prep me for [name/company]\", \"build a game plan for [prospect]\", or mentions a prospect's name in the context of an upcoming Reboot Media diagnostic, discovery, or sales call. Also triggers on \"prep my day\", grading a recorded call, building game plans for roofing prospects, or working with prospects from Close CRM. Pulls Close + ClickUp data, audits the prospect's website, classifies tier (1A / 1B / 2 / 3), diagnoses mental state, then builds a stage-by-stage game plan using the right IGNITED tier master. The output is a printable HTML game plan saved to the client's folder."
+        },
+        {
+          "name": "social-content-strategist",
+          "path": "domains/business/workflows/social-content-strategist/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "spin-selling",
+          "path": "domains/business/workflows/spin-selling/SKILL.md",
+          "description": "Applies Neil Rackham's SPIN methodology (Situation/Problem/Implication/Need-payoff questions) to major B2B sales. Use for complex multi-call sales cycles, enterprise deals where the customer must justify the decision to others, when objections are mounting, when calls end in vague continuations instead of advances, when traditional closing techniques are backfiring on large deals, or when designing discovery-call structure. Triggers include 'my deal isn't closing', 'too many objections', 'B2B sales coaching', 'discovery call structure', 'stuck in the middle of the sale'. Not for transactional sub-$50 sales, pure consumer impulse, or PLG self-serve products."
+        },
+        {
+          "name": "startup-diagnose",
+          "path": "domains/business/workflows/startup-diagnose/SKILL.md",
+          "description": "Startup diagnostic router. Use FIRST when a founder doesn't know where to start, has multiple overlapping problems, or asks a vague question like 'what's wrong with my startup', 'why aren't people buying', 'what should I focus on', 'where do I even begin', 'nothing is working'. Routes to the right framework from the 15 available skills \u2014 or tells you when no framework fits and you just need to go talk to people. This is the entry point. Use it before reaching for any specific skill."
+        },
+        {
+          "name": "startup-resources",
+          "path": "domains/business/workflows/startup-resources/SKILL.md",
+          "description": "Curated index of startup books, courses, essays, tools and services (AI for founders, infra, analytics, legal/incorporation, banking, fundraising, accelerators, marketing, hiring, market research). Use when a founder asks \"what should I read/use for X\", wants tool or vendor options for a startup function, or needs a starting reading list. Not a framework \u2014 for diagnosis use startup-diagnose."
+        },
+        {
+          "name": "storybrand",
+          "path": "domains/business/workflows/storybrand/SKILL.md",
+          "description": "Applies the StoryBrand SB7 Framework from Building a StoryBrand by Donald Miller. Use when writing website copy, crafting brand messaging, creating marketing materials, building sales funnels, or designing email campaigns. The SB7 Framework positions the customer as the hero and the brand as the guide across 7 story elements. Triggers include 'how should we write our website', 'our messaging is confusing', 'customers don't understand what we do', 'how do I write a tagline', 'what should our homepage say', 'nobody reads our emails', 'how do I create a lead generator', 'our marketing isn't working but our product is good'. NOT for growth channel selection (use Traction), not for product positioning against competitors (use Obviously Awesome), not for pricing (use Monetizing Innovation)."
+        },
+        {
+          "name": "traction",
+          "path": "domains/business/workflows/traction/SKILL.md",
+          "description": "Applies the Bullseye Framework from Traction by Gabriel Weinberg and Justin Mares. Use when choosing growth channels, testing customer acquisition strategies, or deciding where to spend marketing effort. Covers all 19 traction channels with selection methodology, testing protocol, and phase-matched channel advice. Triggers include 'how do we get customers', 'which marketing channel should we use', 'we have a product but no users', 'our growth has stalled', 'should we do content marketing or paid ads', 'how do we test traction channels', 'what channels work at our stage'. NOT for product development (use Lean Startup), not for positioning/messaging (use Obviously Awesome), not for pricing (use Monetizing Innovation), not for enterprise sales methodology (use SPIN Selling)."
+        }
+      ],
+      "scripts": []
+    },
+    {
+      "domain": "data",
+      "router": "domains/data/SKILL.md",
+      "preload": "project",
+      "description": "Route data analysis, ML modeling, scientific writing, research methodology, geospatial, bio, and cheminformatics.",
+      "description_length": 113,
+      "workflows": [
+        {
+          "name": "bioinformatics",
+          "path": "domains/data/workflows/bioinformatics/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "cheminformatics",
+          "path": "domains/data/workflows/cheminformatics/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "data-analysis",
+          "path": "domains/data/workflows/data-analysis/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "design-scientist",
+          "path": "domains/data/workflows/design-scientist/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "geospatial-analysis",
+          "path": "domains/data/workflows/geospatial-analysis/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "machine-learning",
+          "path": "domains/data/workflows/machine-learning/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "ml-model-integration",
+          "path": "domains/data/workflows/ml-model-integration/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "research-methodology",
+          "path": "domains/data/workflows/research-methodology/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "scientific-writing",
+          "path": "domains/data/workflows/scientific-writing/SKILL.md",
+          "description": ">-"
+        }
+      ],
+      "scripts": []
+    },
+    {
+      "domain": "engineering",
+      "router": "domains/engineering/SKILL.md",
+      "preload": "global",
+      "description": "Route software planning, TDD, debugging, code review, Cloudflare Workers, React/RN, CI/CD, and web performance.",
+      "description_length": 111,
+      "workflows": [
+        {
+          "name": "batch-processing",
+          "path": "domains/engineering/workflows/batch-processing/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "brainstorming",
+          "path": "domains/engineering/workflows/brainstorming/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "ci-cd-pipelines",
+          "path": "domains/engineering/workflows/ci-cd-pipelines/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "cloudflare",
+          "path": "domains/engineering/workflows/cloudflare/SKILL.md",
+          "description": "Comprehensive Cloudflare platform skill covering Workers, Pages, storage (KV, D1, R2), AI (Workers AI, Vectorize, Agents SDK), feature flags (Flagship), networking (Tunnel, Spectrum), security (WAF, DDoS), and infrastructure-as-code (Terraform, Pulumi). Use for any Cloudflare development task. Biases towards retrieval from Cloudflare docs over pre-trained knowledge."
+        },
+        {
+          "name": "cloudflare-email-service",
+          "path": "domains/engineering/workflows/cloudflare-email-service/SKILL.md",
+          "description": "Send and receive transactional emails with Cloudflare Email Service (Email Sending + Email Routing). Use when building email sending (Workers binding or REST API), email routing, Agents SDK email handling, or integrating email into any app \u2014 Workers, Node.js, Python, Go, etc. Also use for email deliverability, SPF/DKIM/DMARC, wrangler email setup, MCP email tools, or when a coding agent needs to send emails. Even for simple requests like \"add email to my Worker\" \u2014 this skill has critical config details."
+        },
+        {
+          "name": "cloudflare-workers",
+          "path": "domains/engineering/workflows/cloudflare-workers/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "code-review",
+          "path": "domains/engineering/workflows/code-review/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "codeql-semgrep",
+          "path": "domains/engineering/workflows/codeql-semgrep/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "composition-patterns",
+          "path": "domains/engineering/workflows/composition-patterns/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "configuration-management",
+          "path": "domains/engineering/workflows/configuration-management/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "database-lookup",
+          "path": "domains/engineering/workflows/database-lookup/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "durable-objects",
+          "path": "domains/engineering/workflows/durable-objects/SKILL.md",
+          "description": "Create and review Cloudflare Durable Objects. Use when building stateful coordination (chat rooms, multiplayer games, booking systems), implementing RPC methods, SQLite storage, alarms, WebSockets, or reviewing DO code for best practices. Covers Workers integration, wrangler config, and testing with Vitest. Biases towards retrieval from Cloudflare docs over pre-trained knowledge."
+        },
+        {
+          "name": "edge-deployment",
+          "path": "domains/engineering/workflows/edge-deployment/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "edge-rendering",
+          "path": "domains/engineering/workflows/edge-rendering/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "engineering-debrief",
+          "path": "domains/engineering/workflows/engineering-debrief/SKILL.md",
+          "description": "End every coding task with a short engineering debrief for Reid, who is learning software engineering and wants to audit Claude's reasoning. The debrief says what was done, why, and how it works, explained in high-level engineering terms (the idea behind the change, not the code). Use this whenever Claude has written, changed, debugged, reviewed, migrated, deployed or configured code, schemas, queries, infrastructure or repos \u2014 even if Reid didn't ask for an explanation. Also use when Reid says \"debrief\", \"explain what you did\", \"why did you do it that way\", or \"teach me\". Skip it for non-coding work (sales, ads, writing, Notion, planning with no code) and for pure Q&A where nothing was built or changed."
+        },
+        {
+          "name": "executing-plans",
+          "path": "domains/engineering/workflows/executing-plans/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "five-step-algorithm",
+          "path": "domains/engineering/workflows/five-step-algorithm/SKILL.md",
+          "description": "Runs a process, system, test suite, pipeline or workflow through five ordered steps: question each requirement and name its owner, delete, simplify, speed up, and only then automate. Use when someone asks to speed something up, optimize it, automate it, cut steps, or says 'this process is slow', 'should we automate this', 'why do we do X', or 'how do we make this faster'. NOT for one-off bug fixes, for choosing between options that are already given (use highest-positive-sum), or for processes nobody can change."
+        },
+        {
+          "name": "git-worktrees",
+          "path": "domains/engineering/workflows/git-worktrees/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "low-code-generation",
+          "path": "domains/engineering/workflows/low-code-generation/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "observability",
+          "path": "domains/engineering/workflows/observability/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "react-best-practices",
+          "path": "domains/engineering/workflows/react-best-practices/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "react-native-guidelines",
+          "path": "domains/engineering/workflows/react-native-guidelines/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "secret-protection",
+          "path": "domains/engineering/workflows/secret-protection/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "service-discovery",
+          "path": "domains/engineering/workflows/service-discovery/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "siloh-ios-mainthread-hangs",
+          "path": "domains/engineering/workflows/siloh-ios-mainthread-hangs/SKILL.md",
+          "description": "Use for Siloh iOS App Hang / main-thread-blocked reports."
+        },
+        {
+          "name": "systematic-debugging",
+          "path": "domains/engineering/workflows/systematic-debugging/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "test-driven-development",
+          "path": "domains/engineering/workflows/test-driven-development/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "view-transitions",
+          "path": "domains/engineering/workflows/view-transitions/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "web-asset-generation",
+          "path": "domains/engineering/workflows/web-asset-generation/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "web-design-guidelines",
+          "path": "domains/engineering/workflows/web-design-guidelines/SKILL.md",
+          "description": ">-"
+        },
+        {
+          "name": "web-perf",
+          "path": "domains/engineering/workflows/web-perf/SKILL.md",
+          "description": "Analyzes web performance using Chrome DevTools MCP. Measures Core Web Vitals (LCP, INP, CLS) and supplementary metrics (FCP, TBT, Speed Index), identifies render-blocking resources, network dependency chains, layout shifts, caching issues, and accessibility gaps. Use when asked to audit, profile, debug, or optimize page load performance, Lighthouse scores, or site speed. Biases towards retrieval from current documentation over pre-trained knowledge."
+        },
+        {
+          "name": "workers-best-practices",
+          "path": "domains/engineering/workflows/workers-best-practices/SKILL.md",
+          "description": "Reviews and authors Cloudflare Workers code against production best practices. Load when writing new Workers, reviewing Worker code, configuring wrangler.jsonc, or checking for common Workers anti-patterns (streaming, floating promises, global state, secrets, bindings, observability). Biases towards retrieval from Cloudflare docs over pre-trained knowledge."
+        },
+        {
+          "name": "wrangler",
+          "path": "domains/engineering/workflows/wrangler/SKILL.md",
+          "description": "Cloudflare Workers CLI for deploying, developing, and managing Workers, KV, R2, D1, Vectorize, Hyperdrive, Workers AI, Containers, Queues, Workflows, Pipelines, and Secrets Store. Load before running wrangler commands to ensure correct syntax and best practices. Biases towards retrieval from Cloudflare docs over pre-trained knowledge."
+        },
+        {
+          "name": "writing-plans",
+          "path": "domains/engineering/workflows/writing-plans/SKILL.md",
+          "description": ">-"
+        }
+      ],
+      "scripts": []
+    },
+    {
+      "domain": "video",
+      "router": "domains/video/SKILL.md",
+      "preload": "project",
+      "description": "Route programmatic video compositions and deterministic ffmpeg batch clip cutting.",
+      "description_length": 82,
+      "workflows": [
+        {
+          "name": "programmatic-video",
+          "path": "domains/video/workflows/programmatic-video/SKILL.md",
+          "description": ">-"
+        }
+      ],
+      "scripts": [
+        "domains/video/scripts/batch-cut.mjs"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "domain": "agents",
+  "states": {
+    "draft": "Prompt or workflow spec in progress",
+    "verified": "Passed evals, security scan, and mutation checks",
+    "running": "Executing in parallel or overnight runner",
+    "blocked": "Escalated on safety, sandbox, or ambiguity gate",
+    "done": "Completed with verified verdict"
+  },
+  "presets": {
+    "fast-worker": {
+      "maxFilesPerUnit": 3,
+      "requireVerdict": true,
+      "sandbox": "read-write"
+    },
+    "overnight-batch": {
+      "maxConcurrent": 3,
+      "requireSpec": true,
+      "mutationGate": true
+    }
+  },
+  "outputs": {
+    "spec": ".harness/SPEC.md",
+    "taskCard": ".harness/TASK_CARD.md",
+    "stateLedger": "state.jsonl"
+  }
+}

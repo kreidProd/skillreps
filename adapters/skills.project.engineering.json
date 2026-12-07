@@ -1,0 +1,43 @@
+{
+  "domain": "engineering",
+  "skills": [
+    "./domains/engineering"
+  ],
+  "workflows": [
+    "./domains/engineering/workflows/batch-processing/SKILL.md",
+    "./domains/engineering/workflows/brainstorming/SKILL.md",
+    "./domains/engineering/workflows/ci-cd-pipelines/SKILL.md",
+    "./domains/engineering/workflows/cloudflare/SKILL.md",
+    "./domains/engineering/workflows/cloudflare-email-service/SKILL.md",
+    "./domains/engineering/workflows/cloudflare-workers/SKILL.md",
+    "./domains/engineering/workflows/code-review/SKILL.md",
+    "./domains/engineering/workflows/codeql-semgrep/SKILL.md",
+    "./domains/engineering/workflows/composition-patterns/SKILL.md",
+    "./domains/engineering/workflows/configuration-management/SKILL.md",
+    "./domains/engineering/workflows/database-lookup/SKILL.md",
+    "./domains/engineering/workflows/durable-objects/SKILL.md",
+    "./domains/engineering/workflows/edge-deployment/SKILL.md",
+    "./domains/engineering/workflows/edge-rendering/SKILL.md",
+    "./domains/engineering/workflows/engineering-debrief/SKILL.md",
+    "./domains/engineering/workflows/executing-plans/SKILL.md",
+    "./domains/engineering/workflows/five-step-algorithm/SKILL.md",
+    "./domains/engineering/workflows/git-worktrees/SKILL.md",
+    "./domains/engineering/workflows/low-code-generation/SKILL.md",
+    "./domains/engineering/workflows/observability/SKILL.md",
+    "./domains/engineering/workflows/react-best-practices/SKILL.md",
+    "./domains/engineering/workflows/react-native-guidelines/SKILL.md",
+    "./domains/engineering/workflows/secret-protection/SKILL.md",
+    "./domains/engineering/workflows/service-discovery/SKILL.md",
+    "./domains/engineering/workflows/siloh-ios-mainthread-hangs/SKILL.md",
+    "./domains/engineering/workflows/systematic-debugging/SKILL.md",
+    "./domains/engineering/workflows/test-driven-development/SKILL.md",
+    "./domains/engineering/workflows/view-transitions/SKILL.md",
+    "./domains/engineering/workflows/web-asset-generation/SKILL.md",
+    "./domains/engineering/workflows/web-design-guidelines/SKILL.md",
+    "./domains/engineering/workflows/web-perf/SKILL.md",
+    "./domains/engineering/workflows/workers-best-practices/SKILL.md",
+    "./domains/engineering/workflows/wrangler/SKILL.md",
+    "./domains/engineering/workflows/writing-plans/SKILL.md"
+  ],
+  "scripts": []
+}

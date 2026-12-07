@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "ads-audit-01",
+      "payload": {
+        "domain": "ads",
+        "action": "audit",
+        "account": "973-747-4674"
+      }
+    },
+    {
+      "id": "data-sync-02",
+      "payload": {
+        "domain": "data",
+        "action": "sync-views",
+        "dataset": "google_ads_mcc"
+      }
+    }
+  ]
+}

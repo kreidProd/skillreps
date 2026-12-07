@@ -1,0 +1,29 @@
+{
+  "domain": "ads",
+  "states": {
+    "pending": "Queued for audit or campaign build",
+    "audited": "Hygiene checks completed",
+    "blocked": "Policy or tracking gate failed",
+    "ready": "Approved for launch or bid update",
+    "live": "Active spend in Google Ads"
+  },
+  "presets": {
+    "roofing-search": {
+      "bidding": "Maximize Conversions",
+      "texas25pctGuard": true,
+      "rsaH1PinOnly": true,
+      "minNegativeKeywords": 15
+    },
+    "roofing-rescue": {
+      "bidding": "Manual CPC",
+      "texas25pctGuard": true,
+      "rsaH1PinOnly": true,
+      "minNegativeKeywords": 25
+    }
+  },
+  "outputs": {
+    "auditReport": "audit-report.json",
+    "stateLedger": "state.jsonl",
+    "negativeList": "negatives.csv"
+  }
+}
