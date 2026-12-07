@@ -1,0 +1,29 @@
+{
+  "domain": "ads",
+  "skills": [
+    "./domains/ads"
+  ],
+  "workflows": [
+    "./domains/ads/workflows/ad-copy-generation/SKILL.md",
+    "./domains/ads/workflows/audience-targeting/SKILL.md",
+    "./domains/ads/workflows/budget-optimization/SKILL.md",
+    "./domains/ads/workflows/competitor-analysis/SKILL.md",
+    "./domains/ads/workflows/conversion-tracking/SKILL.md",
+    "./domains/ads/workflows/google-ads-audit/SKILL.md",
+    "./domains/ads/workflows/google-ads-health-check/SKILL.md",
+    "./domains/ads/workflows/keyword-research/SKILL.md",
+    "./domains/ads/workflows/landing-page-audit/SKILL.md",
+    "./domains/ads/workflows/pmax-optimization/SKILL.md",
+    "./domains/ads/workflows/quality-score-optimization/SKILL.md",
+    "./domains/ads/workflows/reboot-roofing-google-ads/SKILL.md",
+    "./domains/ads/workflows/remarketing-strategy/SKILL.md",
+    "./domains/ads/workflows/roofer-ads-kickoff/SKILL.md",
+    "./domains/ads/workflows/roofer-seo-geo-kickoff/SKILL.md",
+    "./domains/ads/workflows/roofer-site-demo/SKILL.md",
+    "./domains/ads/workflows/roofing-ppc-ground-truth/SKILL.md",
+    "./domains/ads/workflows/shopping-ads/SKILL.md"
+  ],
+  "scripts": [
+    "./domains/ads/scripts/batch-audit.mjs"
+  ]
+}

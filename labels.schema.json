@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://skillreps.local/labels.schema.json",
+  "title": "Skillreps Labels Schema",
+  "description": "JSON Schema (draft-07) for root labels.json and domain labels.json.",
+  "type": "object",
+  "required": ["version"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1
+    },
+    "states": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/stateEntry"
+      }
+    },
+    "exit_codes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "domains": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/domainEntry"
+      }
+    },
+    "skills": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "definitions": {
+    "stateEntry": {
+      "type": "object",
+      "required": ["code", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": ["QUEUED", "RUNNING", "CUT", "SKIPPED", "BLOCKED", "DONE", "FAILED"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "domainEntry": {
+      "type": "object",
+      "required": ["router", "labels", "scripts", "preload", "triggers"],
+      "additionalProperties": false,
+      "properties": {
+        "router": {
+          "type": "string",
+          "pattern": "^domains/[a-z0-9-]+/SKILL\\.md$"
+        },
+        "labels": {
+          "type": "string",
+          "pattern": "^domains/[a-z0-9-]+/labels\\.json$"
+        },
+        "scripts": {
+          "type": "string",
+          "pattern": "^domains/[a-z0-9-]+/scripts$"
+        },
+        "preload": {
+          "type": "string",
+          "enum": ["global", "project"]
+        },
+        "triggers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "domain": "business",
+  "states": {
+    "discovery": "Customer interviews, positioning, or market validation",
+    "offer_draft": "Pricing, packaging, or messaging in progress",
+    "ready": "Validated playbook or sprint plan ready",
+    "active": "In market execution or ops cadence",
+    "archived": "Completed or superseded"
+  },
+  "presets": {
+    "offer-launch": {
+      "framework": "100m-offers",
+      "validation": "mom-test",
+      "positioning": "obviously-awesome"
+    },
+    "ops-cadence": {
+      "sync": "meeting-sync",
+      "call_prep": "reboot-call-prep",
+      "triage": "linear-sprint-cleanup"
+    }
+  },
+  "outputs": {
+    "brief": "brief.md",
+    "offer_doc": "offer.md",
+    "state_ledger": "state.jsonl"
+  }
+}

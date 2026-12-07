@@ -1,0 +1,18 @@
+{
+  "domain": "data",
+  "skills": [
+    "./domains/data"
+  ],
+  "workflows": [
+    "./domains/data/workflows/bioinformatics/SKILL.md",
+    "./domains/data/workflows/cheminformatics/SKILL.md",
+    "./domains/data/workflows/data-analysis/SKILL.md",
+    "./domains/data/workflows/design-scientist/SKILL.md",
+    "./domains/data/workflows/geospatial-analysis/SKILL.md",
+    "./domains/data/workflows/machine-learning/SKILL.md",
+    "./domains/data/workflows/ml-model-integration/SKILL.md",
+    "./domains/data/workflows/research-methodology/SKILL.md",
+    "./domains/data/workflows/scientific-writing/SKILL.md"
+  ],
+  "scripts": []
+}

@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "states": {
+    "HEALTHY": { "label": "Healthy", "tone": "emerald", "summary": "All thresholds passing." },
+    "MARINATING": { "label": "Marinating", "tone": "amber", "summary": "Recently updated; waiting 14d for QS re-score." },
+    "SICK": { "label": "Sick", "tone": "red", "summary": "Needs immediate structural or negative fix." },
+    "NEEDS_KENDALL": { "label": "Needs Kendall", "tone": "amber", "summary": "Waiting for owner approval before execution." },
+    "APPLIED": { "label": "Applied", "tone": "emerald", "summary": "Approved and executed." },
+    "DECLINED": { "label": "Declined", "tone": "red", "summary": "Declined — no changes were made." },
+    "STALE": { "label": "Stale", "tone": "slate", "summary": "Expired before sign-off — no changes were made." }
+  },
+  "codes": {
+    "QS_BELOW_7": { "label": "QS < 7", "tone": "red" },
+    "AD_STRENGTH_LOW": { "label": "Ad Strength < GOOD", "tone": "amber" },
+    "CTR_BELOW_FLOOR": { "label": "CTR < 1%", "tone": "red" }
+  },
+  "sources": {
+    "storm": "Storm Watch Automation",
+    "photo": "Photo Sync Automation",
+    "rebuild": "Account Rebuild Pipeline",
+    "default": "Automated Ops Monitor"
+  }
+}

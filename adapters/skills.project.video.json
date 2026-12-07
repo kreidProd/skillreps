@@ -1,0 +1,12 @@
+{
+  "domain": "video",
+  "skills": [
+    "./domains/video"
+  ],
+  "workflows": [
+    "./domains/video/workflows/programmatic-video/SKILL.md"
+  ],
+  "scripts": [
+    "./domains/video/scripts/batch-cut.mjs"
+  ]
+}

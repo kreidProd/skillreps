@@ -1,0 +1,27 @@
+{
+  "domain": "engineering",
+  "states": {
+    "planned": "Spec or plan written",
+    "implementing": "Code changes in progress",
+    "reviewing": "Code review, security, or perf check",
+    "verified": "Tests, lint, and typecheck passed",
+    "deployed": "Shipped to edge or production"
+  },
+  "presets": {
+    "cloudflare-worker": {
+      "runtime": "workers",
+      "deploy_tool": "wrangler",
+      "security_scan": true
+    },
+    "react-app": {
+      "tdd": true,
+      "perf_check": true,
+      "complexity_max": 10
+    }
+  },
+  "outputs": {
+    "plan": "plan.md",
+    "review_report": "review.md",
+    "state_ledger": "state.jsonl"
+  }
+}

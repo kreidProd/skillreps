@@ -1,0 +1,25 @@
+{
+  "domain": "data",
+  "states": {
+    "queued": "Dataset or experiment queued",
+    "analyzing": "Running exploratory or statistical analysis",
+    "training": "Model training or evaluation in progress",
+    "validated": "Metrics and reproducibility verified",
+    "published": "Report or model artifact exported"
+  },
+  "presets": {
+    "eda": {
+      "reproducible": true,
+      "export_summary": true
+    },
+    "ml-eval": {
+      "split_seed": 42,
+      "track_metrics": true
+    }
+  },
+  "outputs": {
+    "analysis_report": "analysis.md",
+    "metrics": "metrics.json",
+    "state_ledger": "state.jsonl"
+  }
+}
