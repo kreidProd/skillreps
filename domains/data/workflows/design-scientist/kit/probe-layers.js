@@ -38,7 +38,7 @@
 
   // Flags only the element where depth first exceeds max, so a deep chain reports once.
   rules['box-depth'] = (el, cs, cfg) => {
-    if (el.matches(cfg.floating) || !isBox(el)) return []
+    if (el.matches(cfg.floating) || (cfg.depthOk && el.matches(cfg.depthOk)) || !isBox(el)) return []
     let depth = 1
     for (let a = el.parentElement; a && a !== document.body && !a.matches(cfg.floating); a = a.parentElement) {
       if (isBox(a)) depth++
@@ -48,7 +48,7 @@
 
   // Any non-none box-shadow counts, including spread-only rings.
   rules.shadow = (el, cs, cfg) =>
-    cs.boxShadow === 'none' || /^(fixed|absolute)$/.test(cs.position) || within(el, cfg.floating)
+    cs.boxShadow === 'none' || /^(fixed|absolute)$/.test(cs.position) || within(el, cfg.floating) || (cfg.depthOk && within(el, cfg.depthOk))
       ? []
       : [viol('shadow', el, 'box-shadow', cs.boxShadow, 'fixed|absolute|floating')]
 
