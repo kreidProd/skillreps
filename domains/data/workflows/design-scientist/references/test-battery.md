@@ -116,6 +116,7 @@ A named scale (display/title/heading/body/label/caption/overline) with visible s
 - **Heuristic evaluation** — the scored Nielsen matrix above; the formal "UI test."
 - **Cognitive walkthrough** — step through a first-time user's task: will they know what to do, see how to do it, and understand the feedback at each step?
 - **Usability testing** — recommend protocol: 5 users, task-based, think-aloud; observe, don't lead.
+- **Automated web verification stack** — on web repos, combine the Design Kit (`references/design-kit.md`) with a full Navigation/Route Sweep (no `pageerror`, stub text, or empty `<main>`), Static + Runtime Style/Contrast Guardrails (dynamic brand color AA fitting, banned utilities), and Multi-Viewport checks (`375px` / `1024px`–`1236px` / `1440px`).
 
 ---
 
@@ -144,9 +145,9 @@ Grade the floor, not the average.
 
 ### Kit mapping (web)
 
-| Section | Kit rules |
+| Section | Kit rules & companion checks |
 |---|---|
-| §1 Accessibility | `axe/*`, `focus-ring` |
-| §2 Layout & spacing | `spacing`, `box-depth`, `divider` |
-| §3 Interaction & usability | `skeleton`, `empty-state` |
-| §4 Typography | `type-scale`, `tabular-nums` |
+| §1 Accessibility | `axe/*`, `focus-ring`, `reduced-motion`, dynamic brand AA contrast checks |
+| §2 Layout & spacing | `spacing`, `box-depth`, `divider`, `h-scroll`, multi-viewport (`375px` / `1236px` / `1440px`) |
+| §3 Interaction & usability | `skeleton`, `empty-state`, `prefetch`, `clickable`, `dead-link`, navigation sweep |
+| §4 Typography & polish | `type-scale`, `tabular-nums`, `table-num-align`, `transition-props`, `hover-media`, static style guardrails |

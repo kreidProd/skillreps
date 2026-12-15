@@ -56,8 +56,9 @@ async function skeletonState(page: Page, ready: string): Promise<'ok' | 'spinner
 
 async function skeleton(env: Env, route: Route): Promise<Violation[]> {
   const L = cfg.loading
+  const startPath = cfg.startPath || '/'
   return withPage(env, async (page) => {
-    await page.goto('/')
+    await page.goto(startPath)
     await settled(page, cfg.ready, 10_000)
     // Reach the click-from page undelayed, so only the target navigation is pending.
     if (route.click) {
@@ -69,7 +70,7 @@ async function skeleton(env: Env, route: Route): Promise<Violation[]> {
       await r.continue().catch(() => {})
     })
     if (route.click) await page.locator(route.click).first().click()
-    else if (route.path !== '/') await clientNav(page, route.path)
+    else if (route.path !== startPath) await clientNav(page, route.path)
     await sleep(L.atMs)
     const state = await skeletonState(page, readyOf(route))
     return state === 'ok' ? [] : [{ rule: 'skeleton', el: route.slug, value: state, want: `${L.skeleton} or ready at ${L.atMs}ms` }]
@@ -80,8 +81,9 @@ async function skeleton(env: Env, route: Route): Promise<Violation[]> {
 
 async function prefetchHrefs(env: Env): Promise<string[]> {
   const { links, rowLinks } = cfg.prefetch
+  const startPath = cfg.startPath || '/'
   return withPage(env, async (page) => {
-    await page.goto('/')
+    await page.goto(startPath)
     await settled(page, cfg.ready, 10_000)
     const attr = (sel: string) => page.locator(sel).evaluateAll((els) => els.filter((e) => (e as HTMLElement).offsetParent).map((e) => e.getAttribute('href') ?? ''))
     const row = (await attr(rowLinks)).slice(0, 1)
@@ -90,8 +92,9 @@ async function prefetchHrefs(env: Env): Promise<string[]> {
 }
 
 async function prefetchOne(env: Env, href: string): Promise<Violation[]> {
+  const startPath = cfg.startPath || '/'
   return withPage(env, async (page) => {
-    await page.goto('/')
+    await page.goto(startPath)
     await settled(page, cfg.ready, 10_000)
     const link = page.locator(`a[href=${JSON.stringify(href)}]`).first()
     await link.hover()

@@ -14,6 +14,7 @@ export type DesignKitConfig = {
   routes: Route[]
   themes: Record<string, { localStorage?: Record<string, string> }>
   ready: string
+  startPath?: string
   ignore: string
   maxElements: number
   titleGeneric: string
@@ -24,6 +25,7 @@ export type DesignKitConfig = {
   divider: { width: number; colorVars: string[]; except: string }
   maxBoxDepth: number
   floating: string
+  depthOk?: string
   brand: { vars: string[]; allowedWithin: string }
   motion: { properties: string[]; maxMs: number }
   viewports: number[]
@@ -38,22 +40,24 @@ export type DesignKitConfig = {
     network: { latency: number; download: number; upload: number }
     cpu: number
     entryGzipKb: number
-    totalGzipKb: number
+    totalGzipKb?: number
   }
 }
 
 export const DEFAULTS: Omit<DesignKitConfig, 'routes'> = {
   themes: { light: { localStorage: { theme: 'light' } }, dark: { localStorage: { theme: 'dark' } } },
   ready: 'main',
+  startPath: '/',
   ignore: '[data-dsk-ignore]',
   maxElements: 3000,
-  titleGeneric: 'Roofer CRM',
+  titleGeneric: 'App',
   axeTags: ['wcag2a', 'wcag2aa', 'wcag21aa'],
   spacing: { scale: [0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64], fine: [2], fineWithin: 'svg, [data-badge], [data-icon]' },
   radius: { allowed: [0, 4, 6], pillWithin: '[data-badge], [data-chip], [data-avatar], [role=switch]' },
   type: { sizes: [11, 12, 13, 14, 16, 20, 24, 32], weights: [400, 500, 600] },
   divider: { width: 1, colorVars: ['--line', '--gray-5', '--gray-6'], except: 'input, select, textarea' },
   maxBoxDepth: 1,
+  depthOk: '',
   floating: '[role=dialog],[role=menu],[role=listbox],[role=tooltip],[popover],[data-radix-popper-content-wrapper]',
   brand: { vars: ['--primary', '--brand-fg'], allowedWithin: 'button[data-variant=primary], a[aria-current=page]' },
   motion: {
@@ -72,7 +76,6 @@ export const DEFAULTS: Omit<DesignKitConfig, 'routes'> = {
     network: { latency: 40, download: 1310720, upload: 768000 },
     cpu: 1,
     entryGzipKb: 200,
-    totalGzipKb: 230,
   },
 }
 

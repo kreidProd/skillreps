@@ -1,8 +1,8 @@
 # Motion — rules, grading, and the before/after method
 
-Load when judging or building transitions, press feedback, loading states, or anything that moves. Distilled from the Siloh motion refresh (2026-09-26) and the transitions.dev / make-interfaces-feel-better / beautifului / shadcn / rare-ui references. The goal is **fluid and fast**: motion explains where things came from and confirms touch; it never makes the user wait.
+Load when judging or building transitions, press feedback, loading states, or anything that moves. Distilled from Apple HIG spring physics and modern web/native motion references. The goal is **fluid and fast**: motion explains where things came from and confirms touch; it never makes the user wait.
 
-## Default rules (Kendall's locked taste)
+## Default motion rules
 
 1. **Apple's spring table.** Springs are set by damping ratio + response (SwiftUI `.spring(response:dampingFraction:)`; Motion `bounce`/`duration`). Move/reposition `1.0 / 0.4`; drawer/sheet `0.8 / 0.3`; rotation `0.8 / 0.4`; everything else critically damped (`1.0`, response 0.3–0.4; CSS fallback `cubic-bezier(0.2, 0, 0, 1)`). Bounce (`~0.8`) also fits any flick/drag release that carried velocity; overshoot on something that merely appeared stays wrong. Physics, velocity handoff and projection: `fluid-interaction.md`.
 2. **Press feedback everywhere tappable.** Standalone cards/buttons scale to `0.96` (never below 0.95) on press, ~150ms, interruptible. Inside a bordered/grouped list, do **not** scale (it opens gaps) — highlight the row edge-to-edge and fade the dividers directly above and below it.
