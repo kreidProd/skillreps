@@ -18,6 +18,7 @@
     "./domains/ads/workflows/reboot-roofing-google-ads/SKILL.md",
     "./domains/ads/workflows/remarketing-strategy/SKILL.md",
     "./domains/ads/workflows/roofer-ads-kickoff/SKILL.md",
+    "./domains/ads/workflows/roofer-client-onboarding/SKILL.md",
     "./domains/ads/workflows/roofer-seo-geo-kickoff/SKILL.md",
     "./domains/ads/workflows/roofer-site-demo/SKILL.md",
     "./domains/ads/workflows/roofing-ppc-ground-truth/SKILL.md",

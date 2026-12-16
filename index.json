@@ -80,6 +80,11 @@
           "description": "Start the Google Ads setup for a newly signed roofer: confirm the signature and setup fee, then run the 4-phase playbook (Intake, Plan, Build, Launch) with K's gates. Use on 'roofer signed', 'start ads for X'."
         },
         {
+          "name": "roofer-client-onboarding",
+          "path": "domains/ads/workflows/roofer-client-onboarding/SKILL.md",
+          "description": "End-to-end onboarding, repo intake, 7-pillar website audit, and Reboot Ops wiring for a new roofer client or internal company. Use on 'new client', 'onboard roofer', 'clone and audit repo', or 'run client setup'."
+        },
+        {
           "name": "roofer-seo-geo-kickoff",
           "path": "domains/ads/workflows/roofer-seo-geo-kickoff/SKILL.md",
           "description": "Start the SEO/GEO setup for a newly signed roofer: confirm the signature and setup fee, then run the 6-stage setup (access, keyword map, Business Profile, site, citations, run) with K's checks. Use on 'roofer signed', 'start SEO for X'."
