@@ -405,6 +405,11 @@
           "name": "traction",
           "path": "domains/business/workflows/traction/SKILL.md",
           "description": "Applies the Bullseye Framework from Traction by Gabriel Weinberg and Justin Mares. Use when choosing growth channels, testing customer acquisition strategies, or deciding where to spend marketing effort. Covers all 19 traction channels with selection methodology, testing protocol, and phase-matched channel advice. Triggers include 'how do we get customers', 'which marketing channel should we use', 'we have a product but no users', 'our growth has stalled', 'should we do content marketing or paid ads', 'how do we test traction channels', 'what channels work at our stage'. NOT for product development (use Lean Startup), not for positioning/messaging (use Obviously Awesome), not for pricing (use Monetizing Innovation), not for enterprise sales methodology (use SPIN Selling)."
+        },
+        {
+          "name": "zero-dollar-social-engine",
+          "path": "domains/business/workflows/zero-dollar-social-engine/SKILL.md",
+          "description": "Build and run a $0/mo, zero-laptop, phased autonomous social media and inbound lead engine (X + developer/founder forums + YouTube comments -> human Yes/No approval queue -> inbound funnel). Trigger when setting up organic social growth, inbound community monitoring, or porting the SignalProof social engine to a new project."
         }
       ],
       "scripts": []
