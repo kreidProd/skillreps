@@ -82,7 +82,7 @@
         {
           "name": "roofer-client-onboarding",
           "path": "domains/ads/workflows/roofer-client-onboarding/SKILL.md",
-          "description": "End-to-end onboarding, repo intake, 7-pillar website audit, and Reboot Ops wiring for a new roofer client or internal company. Use on 'new client', 'onboard roofer', 'clone and audit repo', or 'run client setup'."
+          "description": "End-to-end onboarding, repo intake, 7-pillar website audit, CRO Phase 0-2 research, and Reboot Ops/CommandDesk wiring for a new roofer client or internal company. Use on 'new client', 'onboard roofer', 'clone and audit repo', or 'run client setup'."
         },
         {
           "name": "roofer-seo-geo-kickoff",
