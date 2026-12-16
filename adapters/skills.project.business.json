@@ -27,7 +27,8 @@
     "./domains/business/workflows/startup-diagnose/SKILL.md",
     "./domains/business/workflows/startup-resources/SKILL.md",
     "./domains/business/workflows/storybrand/SKILL.md",
-    "./domains/business/workflows/traction/SKILL.md"
+    "./domains/business/workflows/traction/SKILL.md",
+    "./domains/business/workflows/zero-dollar-social-engine/SKILL.md"
   ],
   "scripts": []
 }
