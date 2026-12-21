@@ -35,6 +35,11 @@
           "description": ">-"
         },
         {
+          "name": "reboot-googleads-audit",
+          "path": "domains/ads/workflows/reboot-googleads-audit/SKILL.md",
+          "description": "Run Reboot's read-only Google Ads & LP audit for residential roofing accounts using Reboot benchmarks ($228.15 CPL), Maximize Conversions, Rank+Budget Lost IS, TX legal copy sweep, ad-group consolidation, and SOP-10 marination gating."
+        },
+        {
           "name": "google-ads-audit",
           "path": "domains/ads/workflows/google-ads-audit/SKILL.md",
           "description": ">-"
