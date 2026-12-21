@@ -35,6 +35,46 @@
           "description": ">-"
         },
         {
+          "name": "google-ads-agent-api-setup",
+          "path": "domains/ads/workflows/google-ads-agent-api-setup/SKILL.md",
+          "description": "Prebuilt google-ads-agent /api-setup workflow (unmodified upstream). Connect Claude Code to Google Ads - Cloud project, Explorer today, Basic in minutes, then the connection itself"
+        },
+        {
+          "name": "google-ads-agent-audit",
+          "path": "domains/ads/workflows/google-ads-agent-audit/SKILL.md",
+          "description": "Prebuilt google-ads-agent /audit workflow (unmodified upstream). The account audit, find AND fix - find everything, the owner reviews the report, then one approval fixes it all. `/audit` reads; the owner's go on the report starts part two"
+        },
+        {
+          "name": "google-ads-agent-build-website",
+          "path": "domains/ads/workflows/google-ads-agent-build-website/SKILL.md",
+          "description": "Prebuilt google-ads-agent /build-website workflow (unmodified upstream). Turn the site in website/ into your site - style pick, eight facts, photos, four pages. Never a rebuild."
+        },
+        {
+          "name": "google-ads-agent-campaign-plan",
+          "path": "domains/ads/workflows/google-ads-agent-campaign-plan/SKILL.md",
+          "description": "Prebuilt google-ads-agent /campaign-plan workflow (unmodified upstream). Build the campaign through the API - the lead conversion actions first, then one campaign, three ad groups, everything PAUSED"
+        },
+        {
+          "name": "google-ads-agent-keywords",
+          "path": "domains/ads/workflows/google-ads-agent-keywords/SKILL.md",
+          "description": "Prebuilt google-ads-agent /keywords workflow (unmodified upstream). The service keywords worth bidding on - real volume and click costs for your whole service area, into keyword-list.md"
+        },
+        {
+          "name": "google-ads-agent-landing-page",
+          "path": "domains/ads/workflows/google-ads-agent-landing-page/SKILL.md",
+          "description": "Prebuilt google-ads-agent /landing-page workflow (unmodified upstream). A starter landing page for one ad group - the headline matches the search, one button, the form and the calls both counted"
+        },
+        {
+          "name": "google-ads-agent-publish",
+          "path": "domains/ads/workflows/google-ads-agent-publish/SKILL.md",
+          "description": "Prebuilt google-ads-agent /publish workflow (unmodified upstream). Ship it - GitHub and Vercel, your own domain, the live call check, then the final URLs on the ads"
+        },
+        {
+          "name": "google-ads-agent-write-ads",
+          "path": "domains/ads/workflows/google-ads-agent-write-ads/SKILL.md",
+          "description": "Prebuilt google-ads-agent /write-ads workflow (unmodified upstream). One ad group - the ad library + its two RSAs, written from your proof, culled by three gates, and CREATED in the account PAUSED, with their assets"
+        },
+        {
           "name": "google-ads-audit",
           "path": "domains/ads/workflows/google-ads-audit/SKILL.md",
           "description": ">-"
