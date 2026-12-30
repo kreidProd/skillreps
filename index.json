@@ -617,6 +617,11 @@
           "description": ">-"
         },
         {
+          "name": "grill-me",
+          "path": "domains/engineering/workflows/grill-me/SKILL.md",
+          "description": "Exhaustive doctor-patient diagnostic interview that eliminates 100% of ambiguity and assumptions before planning or building. Tracks a live Locked vs. Open board across systems, screens, components, buttons, states, data, and edge cases, asks for inspiration pictures/direction whenever visually ambiguous, and passes the Two-Engineer Determinism Test before exiting. Use whenever /grill-me is invoked or the user asks to be grilled, interviewed, or spec'd out. Supersedes any shorter built-in /grill-me prompt."
+        },
+        {
           "name": "low-code-generation",
           "path": "domains/engineering/workflows/low-code-generation/SKILL.md",
           "description": ">-"
