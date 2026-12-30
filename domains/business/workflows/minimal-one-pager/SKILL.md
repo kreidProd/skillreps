@@ -28,16 +28,16 @@ Company-agnostic design & PDF component library for every operational checklist,
 ### Mode A — Operational Checklist / SOP / Sales Playbook
 *Use for: setter/closer checklists, onboarding sheets, playbooks, standard operating criteria.*
 
-- **High-Contrast Top Stripe & Unified Running Bar (Matches Mode B):** Full-width `4px` primary brand bar at top edge (`#5B3A70` Reboot Plum or target company brand color), followed by a single crisp running header row above a `1.25px solid #D4D4D8` rule:
-  - **Left:** `[Logo mark (17px)]` | vertical divider | **`COMPANY`** `SUFFIX` (`8.2pt` bold `#09090B` primary word, unbold `#71717A` secondary word — e.g. **`REBOOT`** `PARTNERS`).
-  - **Right:** Bold uppercase mono document name + 4-digit revision ID ONLY (`DOCUMENT NAME • RP-0003` — **no date on Mode A**). **Increment the 4-digit ID on every revision of a document** (`RP-0001` -> `RP-0002` -> `RP-0003`).
-- **Bold Display Headline + 1-Line Operating Deck:** Give Mode A the same visual authority as Mode B — a bold `19.5pt` `#09090B` (`font-weight: 800`, `-0.03em` tracking) 1-line headline + `9pt` `#27272A` deck directly below the running bar.
-- **4-Step Bold Anchor Rail:** 4 equal columns anchored by a heavy **`2px solid #09090B`** top rule (`1.25px solid #D4D4D8` bottom, `1px solid #D4D4D8` vertical dividers); each step starts with a crisp bordered muted pastel pill (`01 • ...` through `04 • ...`), `9.5pt` `font-weight: 800` `#09090B` step title, `#3F3F46` subtext.
-- **High-Contrast Section Headers (EVERY section & sub-section):** Bold uppercase `9.4pt–9.5pt` (`font-weight: 800`) `#09090B` title left + right-aligned bordered pastel pill + **`1.75px solid #09090B`** hairline underneath. Never use whisper-thin `1px` rules or washed-out gray text.
-  - High-contrast pastel pill tokens (each includes a `1px` tinted border so pills snap cleanly off `#FFFFFF`):
+- **High-Contrast Structural Lines, Clean Restrained Typography:** Use bold structural rules for visual authority while keeping typography light and easy to scan (`font-weight: 600–700`, never heavy `800` black text everywhere). **No Mode B thesis headline or deck block** — Mode A goes straight from the top running bar into the bold-lined 4-step rail.
+- **Top Stripe & Unified Running Bar:** Full-width `4px` primary brand bar at top edge (`#5B3A70` Reboot Plum or target company brand color), followed by a single crisp running header row above a `1.25px solid #D4D4D8` rule:
+  - **Left:** `[Logo mark (17px)]` | vertical divider | **`COMPANY`** `SUFFIX` (`8.1pt` `font-weight: 700` `#18181B` primary word, unbold `#71717A` secondary word — e.g. **`REBOOT`** `PARTNERS`).
+  - **Right:** Uppercase mono document name + 4-digit revision ID ONLY (`DOCUMENT NAME • RP-0004` — **no date on Mode A**). **Increment the 4-digit ID on every revision of a document** (`RP-0001` -> `RP-0002` -> `RP-0003` -> `RP-0004`).
+- **4-Step Bold-Lined Rail:** 4 equal columns anchored by a strong **`2px solid #18181B`** top rule (`1.5px solid #D4D4D8` bottom, `1px solid #D4D4D8` vertical dividers); each step starts with a bordered muted pastel pill (`01 • ...` through `04 • ...`), `9.2pt` `font-weight: 600` `#18181B` step title, `#52525B` subtext.
+- **High-Contrast Section Headers (EVERY section & sub-section):** Clean uppercase `8.6pt` (`font-weight: 700`) `#18181B` title left + right-aligned bordered pastel pill + **`1.75px solid #18181B`** structural rule underneath.
+  - High-contrast pastel pill tokens (each includes a `1px` tinted border so pills pop crisply off `#FFFFFF`):
     - Plum: `#EFE6F7` / `#4A2D5E` (`#DCCCEB`) · Sky: `#E5F0FA` / `#244768` (`#C8DDF0`) · Sand: `#F4ECDA` / `#5C451E` (`#E3D4B4`) · Sage: `#E3F1E8` / `#1E4B34` (`#C2DFCD`) · Rose: `#F7E4E3` / `#782E29` (`#E8C5C3`)
-- **2-Column Grids:** Crisp `11px` square checkboxes (`border: 1.6px solid #09090B; border-radius: 2px;`) for required criteria; bold `#782E29` rose `×` marks (`font-weight: 800`) for disqualifiers/coaching flags. Body copy in `9pt` `#27272A` with bold `#09090B` lead-ins.
-- **Bold Minimal Footer:** `1.5px solid #09090B` top rule, bold/unbold text-only wordmark left (**`REBOOT`** `PARTNERS` — never repeat logo), clean domain right (`REBOOTMEDIA.US` — no extra slogan clutter like `ONE ROOFER PER CITY`).
+- **2-Column Grids:** Crisp `11px` square checkboxes (`border: 1.5px solid #18181B; border-radius: 2px;`) for required criteria; `#782E29` rose `×` marks for disqualifiers/coaching flags. Body copy in `9pt` `#3F3F46` with `font-weight: 600` `#18181B` lead-ins.
+- **Bold-Ruled Minimal Footer:** `1.5px solid #18181B` top rule, bold/unbold text-only wordmark left (**`REBOOT`** `PARTNERS` — never repeat logo), clean domain right (`REBOOTMEDIA.US` — no extra slogan clutter like `ONE ROOFER PER CITY`).
 
 ### Mode B — Executive / GTM / Economics / Deal Memo
 *Use for: go-to-market plans, unit economics breakdowns, partner memos, financial models, launch action plans.*
