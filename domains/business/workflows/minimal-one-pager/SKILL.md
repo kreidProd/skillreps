@@ -43,12 +43,14 @@ Company-agnostic design & PDF component library for every operational checklist,
 
 Mix and match these modular components in vertical sequence on a `0.42in 0.52in` US Letter grid:
 
-1. **Top Brand Bar + Non-Redundant Running Header:**
-   - Full-width `3px` solid brand accent rule at top edge, then a minimalist mono header row above a `1px solid #E4E4E7` rule: `[Logo mark (17px)]` | vertical divider | concise 1–2 word **Document Category** (`ECONOMICS`, `GTM PLAN`, `DEAL MEMO`) on left; right-aligned **4-digit revision ID + date** (`RP-0004 • DEC 30, 2026` — **increment the 4-digit ID on every iteration**).
-2. **Distinct Subline + Short Thesis Headline + 2-Line Deck:**
-   - **Non-redundant subline:** Never repeat words from the top running bar. Top bar = *what kind of document* (`ECONOMICS`); subline = *company + business unit + audience/status* (`REBOOT PARTNERS • 7-10 SETTER FLOOR   INTERNAL MEMO • PLANNING NUMBERS`).
-   - **Short, Punchy Thesis Headline** (`20pt–22pt`, bold, `line-height: 1.12`, `letter-spacing: -0.028em`, **8–12 words max**, 1–2 lines) stating the core conclusion outright — keep headlines tight and scannable, never wordy.
-   - **2-Line Deck** (`9pt`, `#3F3F46`, `line-height: 1.42`) summarizing the structure in plain English.
+1. **Unified Top Brand Bar + Running Header (Same Minimalist Lockup as Mode A):**
+   - Full-width `3px` solid brand accent rule at top edge, then a single minimalist running header row above a `1px solid #E4E4E7` rule:
+     - **Left:** `[Logo mark (17px)]` | vertical divider | **`COMPANY`** `SUFFIX` (bold primary word + unbold secondary word — e.g. **`REBOOT`** `PARTNERS`).
+     - **Right:** Expanded uppercase mono document title + incrementing 4-digit revision ID + date (`SETTER TEAM ECONOMICS • RP-0005 • DEC 30, 2026` — **increment the 4-digit ID on every iteration**).
+   - **No separate eyebrow/recipient subline below the running bar** (`MEMO TO ...` / repeated team labels are redundant when the running bar carries the brand left and the expanded document name right).
+2. **Short Thesis Headline + 2-Line Deck:**
+   - **Short, Punchy Thesis Headline** (`20pt–22pt`, bold, `line-height: 1.12`, `letter-spacing: -0.028em`, **8–12 words max**, 1–2 lines) directly under the running header rule, stating the core conclusion outright — keep headlines tight and scannable, never wordy.
+   - **2-Line Deck** (`9pt`, `#3F3F46`, `line-height: 1.44`) summarizing the structure in plain English.
 3. **4–5 Column Metadata Strip:**
    - Between two `1px solid #E4E4E7` rules, equal columns with light vertical hairlines: `6.5pt` uppercase mono label + `8.2pt` bold value (`OWNERSHIP | FIRST CALLS | CAPACITY | PAYOUTS`).
 4. **4-Column Big-Number KPI Strip:**
