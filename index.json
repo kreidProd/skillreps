@@ -357,6 +357,11 @@
           "description": "Universal 3-tier B2B cold email copywriting, vertical segmentation, 2x2 A/B testing (permission-first vs direct proof; peer-straight vs vertical-wit), Smart-AI structural personalization, and pre-holiday/quarter-end re-activation SOP for any offer or price point."
         },
         {
+          "name": "contract-drafting",
+          "path": "domains/business/workflows/contract-drafting/SKILL.md",
+          "description": "Draft, review, redline, or negotiate any commercial agreement or addendum via gated intake rounds, a 6-point pre-delivery stress test, and Kendall's standard plain black-and-white Times New Roman left-aligned contract layout. Use for any contract, agreement, addendum, clause, term sheet, redline, indemnity, 'look this over before I sign', or 'is this enforceable'."
+        },
+        {
           "name": "crossing-the-chasm",
           "path": "domains/business/workflows/crossing-the-chasm/SKILL.md",
           "description": "Applies Geoffrey Moore's chasm-crossing strategy for B2B tech products moving from visionary early adopters to pragmatist mainstream. Use when a product has early traction but stalls before mainstream adoption, when planning a beachhead/niche strategy, when designing whole-product offerings, when positioning against established competitors, or when scaling from innovator usage to industry standard. Triggers include 'stuck between early adopters and mainstream', 'we need a beachhead', 'pragmatist customers won't buy', 'how do we go from 10 to 1000 customers'. NOT for PLG/freemium SaaS (Slack, Notion, Cursor), pure consumer apps, two-sided marketplaces, or AI-native products with bottoms-up viral adoption - their dynamics break the visionary-to-pragmatist sequence."
@@ -395,6 +400,11 @@
           "name": "meeting-sync",
           "path": "domains/business/workflows/meeting-sync/SKILL.md",
           "description": "Pull finished meetings from Granola or Fathom (Pocket later) and file them into Kendall's per-venture systems \u2014 Notion canon, People Ledger, Linear/ClickUp tasks, Review Queue, Slack receipts \u2014 via the Jev meeting pipeline. Use when Kendall says \"pull from Granola\", \"process my meetings\", \"sync Fathom\", \"file that call\", \"run the meeting pipeline\", or names a specific meeting to process. Also use to dry-run or explain what a meeting would route to."
+        },
+        {
+          "name": "minimal-one-pager",
+          "path": "domains/business/workflows/minimal-one-pager/SKILL.md",
+          "description": "Design and render crisp, single-page minimal editorial one-pagers for any company \u2014 both Operational Checklists/SOPs (muted pastel pill accents) and Executive/GTM/Economics Memos (thesis headline, metadata rail, KPI strip, inline bar splits, crisp SVG flow diagrams, hairline financial & action tables). Use whenever creating or updating a one-pager, checklist, SOP sheet, GTM plan, deal memo, economics brief, or sales playbook PDF."
         },
         {
           "name": "mom-test",
