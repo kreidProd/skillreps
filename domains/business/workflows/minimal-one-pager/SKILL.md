@@ -30,7 +30,7 @@ Company-agnostic design & PDF component library for every operational checklist,
 
 - **Minimalist Top Stripe & Running Bar (Matches Mode B):** Full-width `3px` primary brand bar at top edge (`#5B3A70` Reboot Plum or target company brand color), followed by a single crisp mono running header row above a light `1px solid #E4E4E7` rule:
   - **Left:** `[Logo mark (17px)]` | vertical divider | uppercase mono **`COMPANY`** `SUFFIX` (bold primary word in brand color, unbold secondary word in `#71717A` — e.g. **`REBOOT`** `PARTNERS`).
-  - **Right:** Minimalist uppercase mono document name + 4-digit internal doc ID + date (`DOCUMENT NAME · RP-0001 · DEC 30, 2026`). **No extra eyebrow/memo subtitle line underneath on Mode A.**
+  - **Right:** Minimalist uppercase mono document name + 4-digit revision ID ONLY (`DOCUMENT NAME • RP-0001` — **no date on Mode A**). **Increment the 4-digit ID on every revision of a document** (`RP-0001` -> `RP-0002` -> `RP-0003`). **No extra eyebrow/memo subtitle line underneath on Mode A.**
 - **4-Step Hairline Rail:** 4 equal columns between `1px solid #E4E4E7` borders; each step starts with a muted pastel pill (`01 • ...` through `04 • ...`), bold step title, 1-line subtext.
 - **Uniform Section Headers (EVERY section & sub-section):** Bold uppercase `8.3pt` title left + right-aligned muted pastel pill + `1px solid #18181B` hairline underneath. Never style a sub-section differently with a top divider.
   - Pastel pill tokens (swap primary pill per brand):
@@ -43,12 +43,12 @@ Company-agnostic design & PDF component library for every operational checklist,
 
 Mix and match these modular components in vertical sequence on a `0.42in 0.52in` US Letter grid:
 
-1. **Top Brand Bar + Running Record Header:**
-   - Full-width `3px` solid brand accent rule at top edge, then a minimalist mono header row above a `1px solid #E4E4E7` rule: `[Logo mark (17px)]` | vertical divider | uppercase mono category (`OUTBOUND ECONOMICS & GTM`) on left; right-aligned 4-digit internal doc ID + date (`RP-0003 · DEC 30, 2026`, using `<COMPANY-PREFIX>-<4-DIGIT> · <DATE>` across companies: `RP-0001`, `SL-0001`, etc.).
-2. **Concise Thesis Headline + 2-Line Deck:**
-   - Small mono eyebrow (`COMPANY · LINE   MEMO TO <NAME> · CONTEXT`).
+1. **Top Brand Bar + Non-Redundant Running Header:**
+   - Full-width `3px` solid brand accent rule at top edge, then a minimalist mono header row above a `1px solid #E4E4E7` rule: `[Logo mark (17px)]` | vertical divider | concise 1–2 word **Document Category** (`ECONOMICS`, `GTM PLAN`, `DEAL MEMO`) on left; right-aligned **4-digit revision ID + date** (`RP-0004 • DEC 30, 2026` — **increment the 4-digit ID on every iteration**).
+2. **Distinct Subline + Short Thesis Headline + 2-Line Deck:**
+   - **Non-redundant subline:** Never repeat words from the top running bar. Top bar = *what kind of document* (`ECONOMICS`); subline = *company + business unit + audience/status* (`REBOOT PARTNERS • 7-10 SETTER FLOOR   INTERNAL MEMO • PLANNING NUMBERS`).
    - **Short, Punchy Thesis Headline** (`20pt–22pt`, bold, `line-height: 1.12`, `letter-spacing: -0.028em`, **8–12 words max**, 1–2 lines) stating the core conclusion outright — keep headlines tight and scannable, never wordy.
-   - **2-Line Deck** (`8.8pt`, `#3F3F46`, `line-height: 1.42`) summarizing the structure in plain English.
+   - **2-Line Deck** (`9pt`, `#3F3F46`, `line-height: 1.42`) summarizing the structure in plain English.
 3. **4–5 Column Metadata Strip:**
    - Between two `1px solid #E4E4E7` rules, equal columns with light vertical hairlines: `6.5pt` uppercase mono label + `8.2pt` bold value (`OWNERSHIP | FIRST CALLS | CAPACITY | PAYOUTS`).
 4. **4-Column Big-Number KPI Strip:**
@@ -111,4 +111,4 @@ table.editorial th.num, table.editorial td.num { text-align: right; white-space:
    - Exact `page_count="1"` (zero overflow onto page 2).
    - Crisp hierarchy: pure white canvas, sharp hairlines, zero noisy colored card fills.
    - No wrapping pills, no split numeric ranges, no overlapping SVG labels, no duplicate footer logo, zero em/en dashes.
-   - Balanced bottom alignment across columns and clean breathing room above the footer.
+   - Balanced bottom alignment across columns and zero dead whitespace gaps — if spare space appears near the bottom, **increase body/table text size and row breathing room** rather than leaving an empty gap.
