@@ -28,13 +28,15 @@ Company-agnostic design & PDF component library for every operational checklist,
 ### Mode A — Operational Checklist / SOP / Sales Playbook
 *Use for: setter/closer checklists, onboarding sheets, playbooks, standard operating criteria.*
 
-- **Unified Top Stripe & Running Header (Matches Mode B):** Full-width `3px` primary brand bar at top edge (`#5B3A70` Reboot Plum or target company brand color), followed by a single crisp running header row: `[Logo mark (19px)]` | vertical divider | uppercase mono `COMPANY NAME` (brand accent) on the left, and clean bold Document Title (`13pt`) on the right above a `1.25px solid #18181B` rule. **No extra eyebrow/memo subtitle line underneath on Mode A.**
+- **Minimalist Top Stripe & Running Bar (Matches Mode B):** Full-width `3px` primary brand bar at top edge (`#5B3A70` Reboot Plum or target company brand color), followed by a single crisp mono running header row above a light `1px solid #E4E4E7` rule:
+  - **Left:** `[Logo mark (17px)]` | vertical divider | uppercase mono **`COMPANY`** `SUFFIX` (bold primary word in brand color, unbold secondary word in `#71717A` — e.g. **`REBOOT`** `PARTNERS`).
+  - **Right:** Minimalist uppercase mono document name + 4-digit internal doc ID + date (`DOCUMENT NAME · RP-0001 · DEC 30, 2026`). **No extra eyebrow/memo subtitle line underneath on Mode A.**
 - **4-Step Hairline Rail:** 4 equal columns between `1px solid #E4E4E7` borders; each step starts with a muted pastel pill (`01 • ...` through `04 • ...`), bold step title, 1-line subtext.
 - **Uniform Section Headers (EVERY section & sub-section):** Bold uppercase `8.3pt` title left + right-aligned muted pastel pill + `1px solid #18181B` hairline underneath. Never style a sub-section differently with a top divider.
   - Pastel pill tokens (swap primary pill per brand):
     - Plum: `#F1EBF7` / `#5B3A70` · Sky: `#EAF2FA` / `#2F567A` · Sand: `#F5EFE0` / `#6D5428` · Sage: `#E8F3EC` / `#26593F` · Rose: `#F7E9E8` / `#873A34`
 - **2-Column Grids:** Open crisp `10.5px` square checkboxes (`border: 1.25px solid #18181B; border-radius: 2px;`) for required criteria; subtle `#71717A` `×` marks for disqualifiers. Keep left and right bottom columns aligned cleanly.
-- **Footer:** `1px solid #E4E4E7` top rule, text-only wordmark left (`REBOOT PARTNERS`), mono tagline/domain right (`ONE ROOFER PER CITY • REBOOTMEDIA.US`).
+- **Minimal Footer:** `1px solid #E4E4E7` top rule, bold/unbold text-only wordmark left (**`REBOOT`** `PARTNERS` — never repeat logo), clean domain right (`REBOOTMEDIA.US` — no extra slogan clutter like `ONE ROOFER PER CITY`).
 
 ### Mode B — Executive / GTM / Economics / Deal Memo
 *Use for: go-to-market plans, unit economics breakdowns, partner memos, financial models, launch action plans.*
@@ -42,11 +44,11 @@ Company-agnostic design & PDF component library for every operational checklist,
 Mix and match these modular components in vertical sequence on a `0.42in 0.52in` US Letter grid:
 
 1. **Top Brand Bar + Running Record Header:**
-   - Full-width `3px` solid brand accent rule at top edge, then a thin header row: small brand mark + vertical divider + uppercase mono category (`GO-TO-MARKET PLAN`, `ECONOMICS`) on left; right-aligned mono record & date (`RECORD <ID> · <DATE>`) above a `1px solid #18181B` rule.
-2. **Thesis Headline + 2-Line Deck:**
+   - Full-width `3px` solid brand accent rule at top edge, then a minimalist mono header row above a `1px solid #E4E4E7` rule: `[Logo mark (17px)]` | vertical divider | uppercase mono category (`OUTBOUND ECONOMICS & GTM`) on left; right-aligned 4-digit internal doc ID + date (`RP-0003 · DEC 30, 2026`, using `<COMPANY-PREFIX>-<4-DIGIT> · <DATE>` across companies: `RP-0001`, `SL-0001`, etc.).
+2. **Concise Thesis Headline + 2-Line Deck:**
    - Small mono eyebrow (`COMPANY · LINE   MEMO TO <NAME> · CONTEXT`).
-   - **Decisive Thesis Headline** (`21pt–23pt`, bold, `line-height: 1.12`, `letter-spacing: -0.025em`, max 2 lines) stating the core conclusion outright — never a vague label.
-   - **2-Line Deck** (`9pt`, `#3F3F46`, `line-height: 1.4`) summarizing the structure in plain English.
+   - **Short, Punchy Thesis Headline** (`20pt–22pt`, bold, `line-height: 1.12`, `letter-spacing: -0.028em`, **8–12 words max**, 1–2 lines) stating the core conclusion outright — keep headlines tight and scannable, never wordy.
+   - **2-Line Deck** (`8.8pt`, `#3F3F46`, `line-height: 1.42`) summarizing the structure in plain English.
 3. **4–5 Column Metadata Strip:**
    - Between two `1px solid #E4E4E7` rules, equal columns with light vertical hairlines: `6.5pt` uppercase mono label + `8.2pt` bold value (`OWNERSHIP | FIRST CALLS | CAPACITY | PAYOUTS`).
 4. **4-Column Big-Number KPI Strip:**
