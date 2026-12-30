@@ -28,7 +28,7 @@ Company-agnostic design & PDF component library for every operational checklist,
 ### Mode A — Operational Checklist / SOP / Sales Playbook
 *Use for: setter/closer checklists, onboarding sheets, playbooks, standard operating criteria.*
 
-- **Header:** Brand logo (`24px`) + wordmark + 1-line subtitle left; bold document title (`14pt`) right (no redundant eyebrow pill); `1.5px solid #18181B` bottom rule.
+- **Unified Top Stripe & Running Header (Matches Mode B):** Full-width `3px` primary brand bar at top edge (`#5B3A70` Reboot Plum or target company brand color), followed by a single crisp running header row: `[Logo mark (19px)]` | vertical divider | uppercase mono `COMPANY NAME` (brand accent) on the left, and clean bold Document Title (`13pt`) on the right above a `1.25px solid #18181B` rule. **No extra eyebrow/memo subtitle line underneath on Mode A.**
 - **4-Step Hairline Rail:** 4 equal columns between `1px solid #E4E4E7` borders; each step starts with a muted pastel pill (`01 • ...` through `04 • ...`), bold step title, 1-line subtext.
 - **Uniform Section Headers (EVERY section & sub-section):** Bold uppercase `8.3pt` title left + right-aligned muted pastel pill + `1px solid #18181B` hairline underneath. Never style a sub-section differently with a top divider.
   - Pastel pill tokens (swap primary pill per brand):
